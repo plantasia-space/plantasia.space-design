@@ -1,0 +1,102 @@
+/* Base styles — the plain-CSS equivalent of plantasia.space-root's Tailwind
+ * `@layer base` block, portable to any app. Everything here reads only tokens.css
+ * variables.
+ *
+ * The defaults below live in a real CSS cascade layer (`@layer base`) just like
+ * they did in root's globals.css: layered rules lose to unlayered/utility rules,
+ * so `border-transparent`-style utilities can override the `*` border-color
+ * default. Shipping them unlayered breaks every transparent-border badge/chip
+ * (white borders everywhere in dark mode) — that exact regression shipped in
+ * 0.1.0. Cascade layers are native CSS: no Tailwind required, and in Tailwind
+ * hosts this block merges into Tailwind's own `base` layer. */
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    background-color: var(--background);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-normal);
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role='button'][aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-title {
+    font-family: var(--font-title);
+  }
+}
+
+/* The rules below were unlayered in root's globals.css — they stay unlayered
+ * so their precedence is unchanged. */
+
+/* Prevent mobile browsers (iOS Safari) from auto-adjusting text size, which can
+ * trigger zoom on rotate; touch-action: manipulation disables double-tap zoom
+ * without blocking pinch-to-zoom. */
+html,
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+/* Balanced multi-line titles that still break anywhere on overflow. */
+.title-balance {
+  display: inline-block;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Theme-aware thin scrollbars, global + an explicit opt-in class. */
+*,
+.themed-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted-foreground) transparent;
+}
+
+*::-webkit-scrollbar,
+.themed-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track,
+.themed-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb,
+.themed-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--muted-foreground);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+.themed-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--foreground);
+}

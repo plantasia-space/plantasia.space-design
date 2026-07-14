@@ -1,0 +1,183 @@
+/* plantasia.space design tokens — the shared visual language as plain CSS custom
+ * properties. Source of truth extracted from plantasia.space-root globals.css
+ * (production values). No Tailwind, no framework: consumable from a plain
+ * <link>, an @import, or any bundler.
+ *
+ * Theming contract: hosts may override the brand primitives (--xplorer-col-1/2) and
+ * any semantic token at runtime by writing the custom property on :root or a subtree
+ * (this is what plantasia.space-root's theme-config and EW Studio's studioTheme.js do).
+ * Dark variant ships as a `.dark` class on <html> or any ancestor. */
+
+:root {
+  /* ── Brand primitives ─────────────────────────────────────────────────── */
+  --xplorer-col-1: #ffffff;
+  --xplorer-col-2: #000000;
+
+  /* ── Entity accents (Track square / Entangled World / Orbiter hexagon /
+        Collection / Clip) — one accent hue per entity type. The collection +
+        clip hues are PLACEHOLDERS chosen distinct from track(350)/world(230)/
+        orbiter(165); tune to brand. ───────────────────────────────────────── */
+  --ps-entity-track: oklch(0.78 0.12 350);
+  --ps-entity-world: oklch(0.78 0.1 230);
+  --ps-entity-orbiter: oklch(0.78 0.12 165);
+  --ps-entity-collection: oklch(0.78 0.12 300);
+  --ps-entity-clip: oklch(0.78 0.1 70);
+
+  /* ── Semantic colors — light ──────────────────────────────────────────── */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: var(--xplorer-col-2);
+  --primary-foreground: oklch(100% 0.00011 271.152);
+  --secondary: var(--xplorer-col-1);
+  --secondary-foreground: var(--xplorer-col-2);
+  --muted: oklch(1 0 0);
+  --muted-foreground: oklch(0 0 0);
+  --accent: oklch(0% 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(62.793% 0.25768 29.223);
+  --destructive-foreground: oklch(100% 0.00011 271.152);
+  --success: oklch(0.7 0.15 145);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.72 0.16 75);
+  --warning-foreground: oklch(0.28 0.06 75);
+  /* Ink for text on a SOFT tinted surface (see Badge `tone`). The fill tokens above are too light to
+   * read as small text on their own 18% tint. Mixed toward a fixed per-mode anchor (black in light,
+   * white in dark) — NOT toward `--foreground`: presets use mid-grey foregrounds (#333, #5b5b5b),
+   * which leaves the ink at ~2.4:1 and fails WCAG AA. Measured across the preset catalogue, the
+   * anchor holds a 5.4:1 floor (worst: retro-core light). */
+  --success-on-soft: color-mix(in oklab, var(--success) 55%, black 45%);
+  --warning-on-soft: color-mix(in oklab, var(--warning) 55%, black 45%);
+  --border: oklch(0 0 0);
+  /* Dividers only. `--border` is full-strength ink for inputs, cards and frames; a rule that merely
+   * separates two groups of content must whisper. DERIVED from `--border`, which every one of the 42
+   * presets sets — so a divider always follows its theme's border colour instead of a fixed grey.
+   * Theme vars are applied to documentElement, the same element that declares this, so the var()
+   * resolves against the preset's `--border`, not the package default. */
+  --divider: color-mix(in oklab, var(--border) 35%, transparent);
+  --border-2: var(--xplorer-col-2);
+  --input: oklch(0.9006 0 0);
+  --ring: oklch(0.8724 0.2723 143.4514);
+  --chart-1: var(--xplorer-col-1);
+  --chart-2: oklch(0.9006 0 0);
+  --chart-3: oklch(0 0 0);
+  --chart-4: oklch(0.8738 0.2755 142.1106);
+  --chart-5: var(--xplorer-col-2);
+  --sidebar: var(--background);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: var(--xplorer-col-1);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0 0 0);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0 0 0);
+  --sidebar-ring: oklch(0.8738 0.2755 142.1106);
+
+  /* ── Typography ───────────────────────────────────────────────────────── */
+  /* Body face is Inter (per DESIGN.md and what every app actually loads).
+   * plantasia.space-root's local tokens said 'Lato' for both sans and serif but never
+   * loaded it — both reconciled here to the font that really renders; serif stays an
+   * alias of sans exactly as in the source. */
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-title: 'Orbit', sans-serif;
+  --tracking-normal: normal;
+
+  /* ── Radius scale (sharp-corner brand: base radius is 0) ─────────────── */
+  --radius: 0px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* ── Button corner-bracket geometry (see styles/effects.css) ─────────── */
+  --btn-corner-size: 12px;
+  --btn-corner-offset: -4px;
+  --btn-corner-weight: 1.5px;
+
+  /* ── Frame thickness — the line weight of FourCornerCard / TwoCornerCard brackets. The theme
+        resolver overrides this per-preset from frameBorderWidth (clamped 0–12px); 2px is the base. */
+  --frame-border-width: 2px;
+  /* ── Frame shadow — a FILTER value (e.g. drop-shadow(0 2px 3px rgba(0,0,0,.4))) applied to the
+        bracket overlay so the shadow follows the corner LINES, never the full rectangle. Default
+        none keeps the borderless brand flat; a theme can opt in. */
+  --frame-shadow: none;
+
+  /* ── Shadows — all zero by design; depth comes from borders ───────────── */
+  --shadow-2xs: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-xs: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-sm: 0 0 0 0 hsl(0 0% 0% / 0), 0 1px 2px -1px hsl(0 0% 0% / 0);
+  --shadow: 0 0 0 0 hsl(0 0% 0% / 0), 0 1px 2px -1px hsl(0 0% 0% / 0);
+  --shadow-md: 0 0 0 0 hsl(0 0% 0% / 0), 0 2px 4px -1px hsl(0 0% 0% / 0);
+  --shadow-lg: 0 0 0 0 hsl(0 0% 0% / 0), 0 4px 6px -1px hsl(0 0% 0% / 0);
+  --shadow-xl: 0 0 0 0 hsl(0 0% 0% / 0), 0 8px 10px -1px hsl(0 0% 0% / 0);
+  --shadow-2xl: 0 0 0 0 hsl(0 0% 0% / 0);
+
+  /* ── Translucent surfaces (see .bg-blur-bg in styles/effects.css) ─────── */
+  --blur-bg: #ffffffeb;
+
+  /* ── Panel surface levels — the one source of truth for panel transparency. Consumed by
+     Panel/Sheet `surface="frosted|glass|clear"` via .surface-* in styles/effects.css. `solid` is just
+     --card (opaque). frosted = heavy ~92% blur (≡ --blur-bg); glass = light ~55% see-through;
+     clear = barely-there ~40% (most transparent; for chrome like the bottom nav over a live scene). */
+  --surface-frosted: var(--blur-bg);
+  --surface-glass: hsl(0 0% 100% / 0.55);
+  --surface-clear: hsl(0 0% 100% / 0.4);
+  --surface-border: hsl(0 0% 0% / 0.08);
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: var(--xplorer-col-1);
+  --primary-foreground: oklch(0% 0 0);
+  --secondary: var(--xplorer-col-2);
+  --secondary-foreground: var(--xplorer-col-1);
+  --muted: oklch(0 0 0);
+  --muted-foreground: oklch(1 0 0);
+  --accent: oklch(1 0 0);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.6489 0.237 26.9728);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.8724 0.2723 143.4514);
+  --success-foreground: oklch(100% 0.00011 271.152 / 0);
+  --warning: oklch(0.82 0.15 80);
+  --warning-foreground: oklch(0.25 0.05 80);
+  --success-on-soft: color-mix(in oklab, var(--success) 72%, white 28%);
+  --warning-on-soft: color-mix(in oklab, var(--warning) 72%, white 28%);
+  --border: oklch(1 0 0);
+  --divider: color-mix(in oklab, var(--border) 35%, transparent);
+  --border-2: var(--xplorer-col-1);
+  --input: oklch(0.5897 0 0);
+  --ring: oklch(0.8724 0.2723 143.4514);
+  --chart-1: var(--xplorer-col-2);
+  --chart-2: oklch(1 0 0);
+  --chart-3: oklch(0.9006 0 0);
+  --chart-4: oklch(0.8738 0.2755 142.1106);
+  --chart-5: var(--xplorer-col-1);
+  --sidebar: var(--background);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: var(--xplorer-col-2);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: oklch(0 0 0);
+  --sidebar-border: oklch(1 0 0);
+  --sidebar-ring: oklch(0.8738 0.2755 142.1106);
+
+  --blur-bg: #000000cf;
+
+  /* Panel surface levels, dark. glass = the hand-tuned default (black 34% + light 4px blur,
+     readable over a bright scene yet still see-through); clear = much more see-through (black ~8%)
+     for bottom-nav-style chrome over a live scene. */
+  --surface-frosted: var(--blur-bg);
+  --surface-glass: hsl(0 0% 0% / 0.34);
+  --surface-clear: hsl(0 0% 0% / 0.08);
+  --surface-border: hsl(0 0% 100% / 0.12);
+}

@@ -1,0 +1,9 @@
+/* Everything-in CSS entry: tokens + fonts + base + effects + entity frames.
+ * Vanilla apps can consume the whole visual language with one import; apps that
+ * want finer grain (e.g. tokens only during migration) import the pieces. */
+
+@import './tokens.css';
+@import './styles/fonts.css';
+@import './styles/base.css';
+@import './styles/effects.css';
+@import './styles/entity-frames.css';

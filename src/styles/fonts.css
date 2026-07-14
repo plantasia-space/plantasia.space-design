@@ -1,0 +1,9 @@
+/* Brand webfonts — Orbit (titles), Inter (body), JetBrains Mono (code/metadata).
+ * Weights match what plantasia.space-root ships in production. Apps that prefer
+ * <link rel="preconnect"> + <link rel="stylesheet"> in their own <head> (as the
+ * Next.js root app does) can skip this file and keep loading fonts themselves —
+ * the token names in tokens.css are the contract, not this loader. */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbit:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');

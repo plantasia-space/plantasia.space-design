@@ -1,0 +1,5 @@
+# No trailing slash: worktrees symlink these, and a `dir/` rule misses symlinks
+.certs
+node_modules
+dist/
+.ps-slot.json

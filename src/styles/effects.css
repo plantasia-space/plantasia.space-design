@@ -1,0 +1,416 @@
+/* Brand interaction effects — corner-bracket hovers, tab corner legs, segmented
+ * groups, filter rings, icon weight, motion, and translucency. Plain CSS keyed off
+ * data attributes, so it works for the React components, the EW Studio vanilla
+ * primitives, and any markup that adopts the same data-* conventions. */
+
+/* ── Button brand corner-bracket hover ──────────────────────────────────────
+   Four L-shaped bracket marks sit just outside the button's corners. At rest
+   they're invisible and nudged inward; on hover they fade in and slide out to
+   frame the button. Markup: four <span data-corner="tl|tr|bl|br"> children on a
+   relative, overflow-visible host. --corner-color may be set per-variant and
+   falls back to the text color. */
+[data-corner] {
+  position: absolute;
+  width: var(--btn-corner-size);
+  height: var(--btn-corner-size);
+  opacity: 0;
+  pointer-events: none;
+  border: 0 solid var(--corner-color, currentColor);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+[data-corner='tl'] {
+  top: var(--btn-corner-offset);
+  left: var(--btn-corner-offset);
+  border-top-width: var(--btn-corner-weight);
+  border-left-width: var(--btn-corner-weight);
+  border-top-left-radius: var(--radius-md);
+  transform: translate(4px, 4px);
+}
+[data-corner='tr'] {
+  top: var(--btn-corner-offset);
+  right: var(--btn-corner-offset);
+  border-top-width: var(--btn-corner-weight);
+  border-right-width: var(--btn-corner-weight);
+  border-top-right-radius: var(--radius-md);
+  transform: translate(-4px, 4px);
+}
+[data-corner='bl'] {
+  bottom: var(--btn-corner-offset);
+  left: var(--btn-corner-offset);
+  border-bottom-width: var(--btn-corner-weight);
+  border-left-width: var(--btn-corner-weight);
+  border-bottom-left-radius: var(--radius-md);
+  transform: translate(4px, -4px);
+}
+[data-corner='br'] {
+  bottom: var(--btn-corner-offset);
+  right: var(--btn-corner-offset);
+  border-bottom-width: var(--btn-corner-weight);
+  border-right-width: var(--btn-corner-weight);
+  border-bottom-right-radius: var(--radius-md);
+  transform: translate(-4px, -4px);
+}
+:hover > [data-corner] {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Pressed: brackets snap inward to flush with the button edge (offset 0), then
+   spring back out to the hover position on release. Translate is derived from
+   the offset so it always lands flush regardless of the offset value. */
+:active > [data-corner='tl'] {
+  transform: translate(calc(-1 * var(--btn-corner-offset)), calc(-1 * var(--btn-corner-offset)));
+}
+:active > [data-corner='tr'] {
+  transform: translate(var(--btn-corner-offset), calc(-1 * var(--btn-corner-offset)));
+}
+:active > [data-corner='bl'] {
+  transform: translate(calc(-1 * var(--btn-corner-offset)), var(--btn-corner-offset));
+}
+:active > [data-corner='br'] {
+  transform: translate(var(--btn-corner-offset), var(--btn-corner-offset));
+}
+
+/* ── Corner-frame buttons (ghost icon buttons that frame with brackets) ───────
+   <CornerButton kind="toggle|kick">. Reuses the [data-corner] geometry above and
+   adds the two stateful looks the dock needs: a toggle pins its brackets framed
+   in the active ink while on; a kick flashes them in on release (data-flash, set
+   for ~180ms by the component) and lets the base 0.22s transition fade them back
+   out. --corner-active is the highlight ink (default --foreground, overridable). */
+[data-slot='corner-button'][aria-pressed='true'],
+[data-slot='corner-button'][data-flash='true'] {
+  --corner-color: var(--corner-active);
+}
+[data-slot='corner-button'][data-flash='true'] {
+  color: var(--corner-active);
+}
+[data-slot='corner-button'][aria-pressed='true'] > [data-corner],
+[data-slot='corner-button'][data-flash='true'] > [data-corner] {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+/* SliderButton trigger: pin the brackets framed in the active ink while its
+   drop-up slider is open (Radix sets data-state="open" on the trigger). */
+[data-slot='slider-button-trigger'][data-state='open'] {
+  --corner-color: var(--corner-active);
+  color: var(--corner-active);
+}
+[data-slot='slider-button-trigger'][data-state='open'] > [data-corner] {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ── Hairline tab corner legs ───────────────────────────────────────────────
+   Two 1px vertical legs at the bottom corners of a tab trigger that fade in
+   (after the underline) to anchor the active underline to the track. Markup:
+   <span data-tab-leg="bl|br"> children; active state via [data-state="active"]
+   (Radix convention). */
+[data-tab-leg] {
+  position: absolute;
+  bottom: -1px;
+  width: 0;
+  height: 7px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease 0.18s;
+}
+[data-tab-leg='bl'] {
+  left: -4px;
+  border-left: 1px solid var(--primary);
+}
+[data-tab-leg='br'] {
+  right: -4px;
+  border-right: 1px solid var(--primary);
+}
+[data-state='active'] > [data-tab-leg] {
+  opacity: 1;
+}
+
+/* ── Segmented button group ─────────────────────────────────────────────────
+   Inside a segmented group the brackets must stay within the rail: offset flips
+   positive (inset just inside each button edge) and shrinks for compact items.
+   Children inherit the custom properties, so the same corner geometry
+   re-parameterizes with no per-corner overrides. Active (variant=default)
+   doesn't darken on hover; inactive (variant=ghost) text is muted and un-mutes
+   on hover with no background change. */
+[data-slot='button-group'] {
+  --btn-corner-offset: 1px;
+  --btn-corner-size: 9px;
+}
+[data-slot='button-group'] > [data-slot='button'] {
+  --corner-color: currentColor;
+}
+[data-slot='button-group'] > [data-slot='button'][data-variant='default']:hover {
+  background-color: var(--primary);
+}
+[data-slot='button-group'] > [data-slot='button'][data-variant='ghost'] {
+  color: color-mix(in oklch, var(--foreground) 38%, transparent);
+}
+[data-slot='button-group'] > [data-slot='button'][data-variant='ghost']:hover {
+  color: var(--foreground);
+  background-color: transparent;
+}
+
+/* Sidebar rows re-parameterize the corners: slightly negative offset so the
+   brackets frame the icon from just outside each edge; the row must carry
+   overflow-visible so the outward marks aren't clipped. */
+.sidebar-corner-host {
+  --btn-corner-offset: -1px;
+  --btn-corner-size: 9px;
+  --corner-color: currentColor;
+}
+
+/* ── Filter "ring" variant ──────────────────────────────────────────────────
+   Detached outlined chips, distinct from the segmented group: the active chip
+   reads as selected via primary text plus a faint primary wash — outline-led,
+   not a solid fill. Works for toggle-group items and filter items alike. */
+[data-slot='toggle-group-item'][data-variant='ring'][data-state='on'],
+[data-slot='filter-item'][data-variant='ring'][data-state='on'] {
+  color: var(--primary);
+  background-color: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+
+/* ── Icon weight ────────────────────────────────────────────────────────────
+   Lucide icons render at a uniform light stroke across the platform. */
+svg.lucide {
+  stroke-width: 1 !important;
+}
+
+/* ── Hairline borders on the secondary border color ───────────────────────── */
+.border-b-bottom {
+  border-bottom: 1px solid var(--border-2);
+}
+.border-b-right {
+  border-right: 1px solid var(--border-2);
+}
+.border-b-top {
+  border-top: 1px solid var(--border-2);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+/* Collapsible expand/collapse (height var follows the Radix convention; any
+   host can set --radix-collapsible-content-height before animating). */
+@keyframes collapsible-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+}
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.animate-collapsible-down {
+  animation: collapsible-down 0.3s ease-out;
+}
+.animate-collapsible-up {
+  animation: collapsible-up 0.3s ease-out;
+}
+
+/* ── Translucent blurred surface ────────────────────────────────────────────
+   Theme-aware glass panel (light/dark values come from --blur-bg in tokens.css). */
+.bg-blur-bg {
+  background: var(--blur-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  isolation: isolate; /* predictable backdrop in nested contexts */
+  background-clip: padding-box; /* avoid bleed through borders */
+}
+@supports not (backdrop-filter: blur(12px)) {
+  .bg-blur-bg {
+    background: var(--blur-bg);
+  }
+}
+
+/* ── Panel surface levels ────────────────────────────────────────────────────
+   Named transparency variants for Panel/Sheet (`surface="frosted|glass|clear"`), backed by the
+   --surface-* tokens (one source of truth, theme-aware). Same glass mechanics as .bg-blur-bg;
+   a subtle token border replaces the solid one so translucent edges read cleanly.
+   frosted (heaviest) → glass → clear (most see-through). */
+.surface-frosted,
+.surface-glass,
+.surface-clear {
+  isolation: isolate;
+  background-clip: padding-box;
+  border-color: var(--surface-border);
+}
+/* Per-level blur: glass uses a lighter 4px (hand-tuned default — crisper text, less smear over a
+   bright scene); frosted/clear keep the heavier 12px. */
+.surface-frosted { background: var(--surface-frosted); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.surface-glass { background: var(--surface-glass); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.surface-clear { background: var(--surface-clear); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+@supports not (backdrop-filter: blur(12px)) {
+  /* No blur → fall back to the heavier frosted fill so text stays readable. */
+  .surface-frosted,
+  .surface-glass,
+  .surface-clear { background: var(--surface-frosted); }
+}
+
+/* ── App chrome surface ──────────────────────────────────────────────────────
+   The site header's translucent treatment, promoted to a shared class so the
+   header, BottomNavBar, and the root mini player read as one material. Before
+   this, only the header used it (bg-background/88 + backdrop-blur-md); the nav
+   bar and mini player used the heavier, near-opaque --blur-bg and looked more
+   solid. Derived from the theme --background at ~88% so it tracks light/dark
+   automatically; 12px backdrop blur, matching Tailwind's backdrop-blur-md. */
+.surface-chrome {
+  background: color-mix(in oklab, var(--background) 88%, transparent);
+  /* Clip the translucent fill to the padding box so it doesn't bleed under the
+     top border on bordered chrome (nav bar / mini player), matching the surface-* family. */
+  background-clip: padding-box;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+@supports not (backdrop-filter: blur(12px)) {
+  /* No blur → fully opaque theme background so chrome text stays readable. */
+  .surface-chrome { background: var(--background); }
+}
+
+/* ── Glass reliability: forced-solid fallback ────────────────────────────────
+   `backdrop-filter` silently stops blurring when ANY ancestor establishes a
+   "backdrop root" — i.e. has a non-default `transform` / `translate` / `scale` /
+   `rotate` / `perspective`, `filter`, `opacity` < 1, `will-change` of any of
+   those, `mix-blend-mode` / `isolation: isolate`, `mask`, or
+   `contain: paint|layout|content|strict` — or when one glass surface is nested
+   inside another (the outer `isolation: isolate` confines the inner blur). In
+   those contexts the blur reads as a flat translucent wash with the busy scene
+   bleeding through unblurred (unreadable on the lighter `glass`/`clear` levels),
+   and `@supports` can't catch it — the property IS supported, it just can't
+   apply here. This is the "silent mid-support failure" this fallback exists to guard against.
+
+   The reliable fallback: mark the glass element — or any ancestor — with the
+   `data-glass-off` attribute. Its whole subtree then renders the glass surfaces
+   as their opaque frosted fill with NO backdrop-filter — the SAME deterministic
+   look as the no-support fallback above — so a known-breaking context degrades
+   to an intentional solid panel instead of a silent smear. Reach for it whenever
+   a glass surface sits under a transform/filter/will-change/contain ancestor you
+   can't remove (route-transition wrappers, framer-motion layers, a transformed
+   stage). Prefer fixing the structural cause; use this when you can't.
+
+   It's a data ATTRIBUTE, matching this file's convention (see the header: brand
+   effects are "plain CSS keyed off data attributes" so they work for the React
+   components, the EW Studio vanilla primitives, and any markup that adopts the
+   same data-* conventions — exactly like [data-corner] / [data-tab-leg]). */
+[data-glass-off] .bg-blur-bg,
+[data-glass-off] .surface-frosted,
+[data-glass-off] .surface-glass,
+[data-glass-off] .surface-clear,
+.bg-blur-bg[data-glass-off],
+.surface-frosted[data-glass-off],
+.surface-glass[data-glass-off],
+.surface-clear[data-glass-off] {
+  background: var(--surface-frosted);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-glass-off] .surface-chrome,
+.surface-chrome[data-glass-off] {
+  background: var(--background);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ── Attention cue ────────────────────────────────────────────────────────────
+   "This input needs you now": a breathing border + glow that draws the eye to the one control that
+   wants attention (ported from the EW studio combo's call-to-attention pulse). Opt-in via the
+   `.ps-attention` class — input-like components add it when their `attention` prop is set and the
+   field is still empty. Colour comes from `--attention` (falls back to the focus `--ring`) so a
+   consumer can theme it (e.g. the studio's green) by setting `--attention`. Stops while focused /
+   open (the user is already there) and honours reduced-motion. */
+@keyframes ps-attention-breathe {
+  0%, 100% {
+    border-color: var(--border);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    border-color: var(--attention, var(--ring));
+    box-shadow:
+      0 0 0 1px var(--attention, var(--ring)),
+      0 0 16px color-mix(in srgb, var(--attention, var(--ring)) 50%, transparent);
+  }
+}
+.ps-attention {
+  animation: ps-attention-breathe 2.4s ease-in-out infinite;
+}
+.ps-attention:focus,
+.ps-attention:focus-within,
+.ps-attention[aria-expanded="true"] {
+  animation: none;
+}
+/* Honour the OS "reduce motion" setting for THIS file's motion vocabulary:
+   the attention cue stops and the one-shot fade-in entrance resolves
+   instantly to its end state rather than sliding/fading. Functional transitions
+   (hover brackets, collapse height) are left intact — they convey state, not
+   flourish. The entity-frame loops (orbiter-glow / ps-frame-pulse) get the same
+   treatment co-located with their @keyframes in entity-frames.css, so each file
+   owns the reduced-motion rule for the animations it defines (no cross-file
+   class list to drift). */
+@media (prefers-reduced-motion: reduce) {
+  .ps-attention,
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* ── Themed scrollbars — GLOBAL, always on (ships in dist) ────────────────────
+   A token-tinted slim scrollbar applied to EVERY scrollable element, so consumers get a themed
+   scrollbar straight from the design system with no per-app patching. Keyed to --foreground and
+   re-resolved per element, so it adapts to light/dark AND to subtree theming (a dark studio panel
+   inside a light app gets the right shade). The `*` selector keeps specificity at zero, so an app
+   can still override a specific scroller. Modern engines honour the standard `scrollbar-color`
+   (and then ignore the `::-webkit-*` rules); the WebKit pseudo-elements are the fallback for older
+   Blink/WebKit. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
+
+/* ── Thin scrollbar ───────────────────────────────────────────────────────────
+   Back-compat opt-in alias — now redundant since the rule above themes every scroller globally, but
+   kept so existing `.ps-thin-scrollbar` usages keep resolving. Safe to remove once consumers drop it. */
+.ps-thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent) transparent;
+}
+.ps-thin-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.ps-thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.ps-thin-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+  border-radius: 8px;
+}
+.ps-thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
