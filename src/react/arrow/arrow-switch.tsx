@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "../utils"
 import { type ArrowGateProps, isInteractive } from "./types"
 import { LockOverlay, gateClasses, CornerBrackets } from "./arrow-overlay"
+import { chainHandlers, composeHandlers, resolveColors, useCanvasPaint, useThemeVersion, useWheelHandler } from "./arrow-shared"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // arrow Switch — the brand instrument switch (ported from wac-switch.js).
@@ -290,31 +291,6 @@ export type SwitchProps = {
 } & ArrowGateProps &
   Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue">
 
-function useThemeVersion() {
-  const [v, setV] = React.useState(0)
-  React.useEffect(() => {
-    if (typeof window === "undefined") return
-    const el = document.documentElement
-    const mo = new MutationObserver(muts => {
-      for (const m of muts) {
-        if (m.type === "attributes" && m.attributeName === "class") {
-          setV(x => x + 1)
-          break
-        }
-      }
-    })
-    mo.observe(el, { attributes: true, attributeFilter: ["class"] })
-    const mql = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)")
-    const onMql = () => setV(x => x + 1)
-    mql?.addEventListener?.("change", onMql)
-    return () => {
-      mo.disconnect()
-      mql?.removeEventListener?.("change", onMql)
-    }
-  }, [])
-  return v
-}
-
 export function Switch({
   className,
   kind = "toggle",
@@ -337,6 +313,10 @@ export function Switch({
   locked = false,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  onPointerDown: onPointerDownProp,
+  onKeyDown: onKeyDownProp,
+  onMouseEnter: onMouseEnterProp,
+  onMouseLeave: onMouseLeaveProp,
   ...rest
 }: SwitchProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null)
@@ -405,15 +385,7 @@ export function Switch({
     const parts = colors.split(";").map(s => s.trim())
     while (parts.length < 2) parts.push("#000")
     if (typeof window === "undefined") return parts
-    const anchor = scopeEl ?? document.body
-    return parts.map(c => {
-      const tmp = document.createElement("span")
-      tmp.style.color = c
-      anchor.appendChild(tmp)
-      const out = getComputedStyle(tmp).color || c
-      tmp.remove()
-      return out
-    })
+    return resolveColors(parts, scopeEl ?? document.body)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [colors, themeVersion, scopeEl])
 
@@ -514,23 +486,7 @@ export function Switch({
     }
   }, [coltab, kind, resolvedShape, direction, active, kickActive, current])
 
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-    const el = containerRef.current
-    if (!el) return
-    const ro = new ResizeObserver(() => {
-      setupMetrics()
-      draw()
-    })
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [setupMetrics, draw])
-
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-  }, [current, colors, active, kickActive, setupMetrics, draw])
+  useCanvasPaint(containerRef, setupMetrics, draw)
 
   // ── events ──────────────────────────────────────────────────────────────────
   const performAction = () => {
@@ -614,7 +570,7 @@ export function Switch({
     }
   }
 
-  const onWheel = (e: React.WheelEvent) => {
+  useWheelHandler(containerRef, (e) => {
     if (!interactive) return
     if (kind !== "sequential" && !(kind === "radio" && grouped)) return
     e.preventDefault()
@@ -623,7 +579,7 @@ export function Switch({
     if (e.shiftKey) delta *= 5
     if (kind === "sequential") cycle(delta)
     else group!.stepActive(delta)
-  }
+  })
 
   const role =
     kind === "radio" ? "radio" : kind === "kick" ? "button" : "switch"
@@ -652,12 +608,11 @@ export function Switch({
         className
       )}
       style={{ cursor: interactive ? "pointer" : undefined }}
-      onPointerDown={onPointerDown}
-      onKeyDown={onKeyDown}
-      onWheel={onWheel}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       {...rest}
+      onPointerDown={composeHandlers(onPointerDownProp, onPointerDown)}
+      onKeyDown={composeHandlers(onKeyDownProp, onKeyDown)}
+      onMouseEnter={chainHandlers(onMouseEnterProp, () => setHover(true))}
+      onMouseLeave={chainHandlers(onMouseLeaveProp, () => setHover(false))}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
       {interactive && <CornerBrackets />}

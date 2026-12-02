@@ -49,7 +49,7 @@ export function TrackGroup({
           type="button"
           aria-expanded={!collapsed}
           onClick={() => onToggle?.(!collapsed)}
-          className="flex flex-none items-center gap-2 border-r border-border bg-background px-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex flex-none items-center gap-2 border-r border-border bg-background px-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-highlight"
           // Opaque divider in the gutter's own z-layer so the playhead can't bleed through the row's
           // 1px border seam behind the frozen column (see TrackRow).
           style={{ width: gutter, position: 'sticky', left: 0, zIndex: 23, boxShadow: '0 1px 0 0 var(--border)' }}

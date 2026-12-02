@@ -7,8 +7,8 @@ import { buildThemeVars, getCatalogFonts, loadThemeCatalog } from '../../src/the
 // list and fetched the deprecated `GET /v1/system/design/theme-config` backend endpoint, so the
 // playground could drift from what apps actually render. It now imports the lib resolver directly:
 //
-//   loadThemeCatalog() → the baked catalog the package ships (offline; the same presets +
-//       brand the apps resolve). buildThemeVars(style, roundedCorners, frameBorderWidth) expands a
+//   loadThemeCatalog({ baseUrl }) → the catalog the dashboard publishes to the herbarium CDN (the
+//       only theme source; the dev CDN here unless VITE_HERBARIUM_BASE says otherwise). buildThemeVars(style, roundedCorners, frameBorderWidth) expands a
 //       preset's light/dark style into the full extended CSS var set, honoring border/sidebar tokens,
 //       the composed `--shadow-*` scale, `--frame-border-width`, and `--tracking-normal`.
 //
@@ -16,15 +16,18 @@ import { buildThemeVars, getCatalogFonts, loadThemeCatalog } from '../../src/the
 
 // Vars the lib resolver can emit, cleared before each apply so a switch never leaks stale values.
 // Mirrors clearThemeStyle in root's design-settings-applier.tsx (kept in sync manually).
+// The dashboard publishes the theme catalog to the herbarium CDN; the playground reads dev's.
+const HERBARIUM_BASE = import.meta.env.VITE_HERBARIUM_BASE || 'https://dev-herbarium.plantasia.space';
+
 const CLEARABLE_VARS = [
   '--background', '--foreground', '--card', '--card-foreground',
   '--popover', '--popover-foreground', '--primary', '--primary-foreground',
   '--secondary', '--secondary-foreground', '--muted', '--muted-foreground',
   '--accent', '--accent-foreground', '--destructive', '--destructive-foreground',
-  '--border', '--border-2', '--input', '--ring',
+  '--border', '--border-2', '--input', '--highlight',
   '--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5',
   '--sidebar', '--sidebar-foreground', '--sidebar-primary', '--sidebar-primary-foreground',
-  '--sidebar-accent', '--sidebar-accent-foreground', '--sidebar-border', '--sidebar-ring',
+  '--sidebar-accent', '--sidebar-accent-foreground', '--sidebar-border', '--sidebar-highlight',
   '--success', '--success-foreground', '--warning', '--warning-foreground',
   '--shadow-color', '--shadow-opacity', '--shadow-blur', '--shadow-spread',
   '--shadow-offset-x', '--shadow-offset-y',
@@ -35,6 +38,8 @@ const CLEARABLE_VARS = [
   // Tailwind v4 scale base, so a leak shifts layout app-wide) — always clear both.
   '--letter-spacing', '--spacing',
   '--radius', '--blur-bg', '--bottom-bar-bg',
+  // Entity colours are per preset and mode.
+  '--ps-entity-orbiter', '--ps-entity-track', '--ps-entity-world', '--ps-entity-clip', '--ps-entity-collection',
 ];
 
 const root = () => document.documentElement;
@@ -103,13 +108,13 @@ export function ThemePanel({ dark }) {
     setStatus('loading…');
     (async () => {
       try {
-        const catalog = await loadThemeCatalog();
+        const catalog = await loadThemeCatalog({ baseUrl: HERBARIUM_BASE });
         const presets = (catalog.presets ?? []).filter((p) => p?.id && p?.styles);
         if (!presets.length) throw new Error('no presets in catalog');
         if (!active) return;
         setThemes(presets);
         setFonts(getCatalogFonts(catalog));
-        setStatus(`${presets.length} themes · lib catalog v${catalog.version}`);
+        setStatus(`${presets.length} themes · catalog v${catalog.version} from ${HERBARIUM_BASE.replace(/^https?:\/\//, "")}`);
       } catch (err) {
         if (!active) return;
         setThemes([]);

@@ -148,8 +148,13 @@ function SidebarProvider({
 
   // Toggle sidebar between expanded and collapsed
   const toggleSidebar = React.useCallback(() => {
+    // On a phone the sidebar is a sheet with its own open state: the trigger opens and closes that.
+    if (isMobile) {
+      setOpenMobile((o) => !o)
+      return
+    }
     // Disable toggle on desktop when locked (icon-only)
-    if (lockDesktopCollapsed && !isMobile) return
+    if (lockDesktopCollapsed) return
     onOpenChange(!currentOpen)
   }, [currentOpen, onOpenChange, isMobile, lockDesktopCollapsed])
 
@@ -198,7 +203,7 @@ function SidebarProvider({
       {/* Radix tooltips require a Provider ancestor; ship one so the sidebar's
           collapsed-mode tooltips work standalone (nesting under an app-level
           TooltipProvider is fine). */}
-      <TooltipProvider delayDuration={0}>
+      <TooltipProvider>
         <div
           data-state={contextValue.state}
           style={
@@ -566,7 +571,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "text-sidebar-foreground/70 ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-6 [&>svg]:shrink-0",
+        "text-sidebar-foreground/70 ring-sidebar-highlight flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-6 [&>svg]:shrink-0",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
       )}
@@ -596,7 +601,7 @@ function SidebarGroupAction({
       data-slot="sidebar-group-action"
       data-sidebar="group-action"
       className={cn(
-        "text-sidebar-foreground ring-sidebar-ring hover:bg-[color:var(--color-sidebar-foreground)] hover:text-[color:var(--color-sidebar)] absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-6 [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-highlight hover:bg-[color:var(--color-sidebar-foreground)] hover:text-[color:var(--color-sidebar)] absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-6 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 md:after:hidden",
         "group-data-[collapsible=icon]:hidden",
@@ -687,7 +692,7 @@ const sidebarMenuButtonVariants = cva(
   // row gets NO fill on hover — the brackets fading in ARE the affordance. The
   // active item and an open-dropdown trigger keep the accent background so they
   // stay distinct from a plain hover.
-  `peer/menu-button sidebar-corner-host relative flex w-full items-center gap-2 overflow-visible rounded-md px-2 ${SIDEBAR_ITEM_HEIGHT} text-left text-sm outline-hidden ring-sidebar-ring focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span:last-child]:sr-only [&>span:last-child]:min-w-0 [&>span:last-child]:truncate [&>svg]:size-6 [&>svg]:shrink-0`,
+  `peer/menu-button sidebar-corner-host relative flex w-full items-center gap-2 overflow-visible rounded-md px-2 ${SIDEBAR_ITEM_HEIGHT} text-left text-sm outline-hidden ring-sidebar-highlight focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span:last-child]:sr-only [&>span:last-child]:min-w-0 [&>span:last-child]:truncate [&>svg]:size-6 [&>svg]:shrink-0`,
   {
     variants: {
       variant: {
@@ -835,7 +840,7 @@ function SidebarMenuAction({
       data-slot="sidebar-menu-action"
       data-sidebar="menu-action"
       className={cn(
-        "text-sidebar-foreground ring-sidebar-ring hover:bg-[color:var(--color-sidebar-foreground)] hover:text-[color:var(--color-sidebar)] peer-hover/menu-button:text-[color:var(--color-sidebar)] absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-6 [&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-highlight hover:bg-[color:var(--color-sidebar-foreground)] hover:text-[color:var(--color-sidebar)] peer-hover/menu-button:text-[color:var(--color-sidebar)] absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-6 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 md:after:hidden",
         "peer-data-[size=sm]/menu-button:top-1",
@@ -969,7 +974,7 @@ function SidebarMenuSubButton({
       data-size={size}
       data-active={isActive}
       className={cn(
-        "text-sidebar-foreground ring-sidebar-ring hover:bg-[color:var(--color-sidebar-foreground)] hover:text-[color:var(--color-sidebar)]",
+        "text-sidebar-foreground ring-sidebar-highlight hover:bg-[color:var(--color-sidebar-foreground)] hover:text-[color:var(--color-sidebar)]",
         // inject SIDEBAR_SUB_ITEM_HEIGHT here:
         `flex items-center gap-2 overflow-hidden rounded-md px-2 ${SIDEBAR_SUB_ITEM_HEIGHT}`,
         "outline-hidden focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50",

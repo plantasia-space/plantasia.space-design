@@ -51,7 +51,7 @@ export function TransportButton({
         "size-[clamp(28px,8vmin,38px)] text-foreground/90",
         "[&_svg]:pointer-events-none [&_svg]:size-[55%]",
         "hover:bg-accent hover:text-accent-foreground",
-        "focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+        "focus-visible:ring-highlight/50 focus-visible:ring-[3px]",
         "disabled:pointer-events-none disabled:opacity-40",
         // Pressed (toggle on) — accent fill.
         isToggle && pressed && "bg-accent text-accent-foreground",

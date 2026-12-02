@@ -52,8 +52,9 @@ function FilterGroup({ className, variant = "default", ...props }: FilterGroupPr
       type="multiple"
       variant={TOGGLE_VARIANT[variant]}
       data-slot="filter-group"
-      // wrap so a long filter row reflows instead of overflowing its container
-      className={cn("flex-wrap", className)}
+      // wrap so a long filter row reflows instead of overflowing its container — unless the caller
+      // chose how it fits (`fit="scroll"` must stay on one row)
+      className={cn(props.fit ? undefined : "flex-wrap", className)}
       {...props}
     />
   )

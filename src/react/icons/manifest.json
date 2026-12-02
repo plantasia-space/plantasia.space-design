@@ -1,470 +1,1405 @@
 {
-  "version": "2026-06-13",
+  "version": "2026-10-08T16-00-38-905Z",
   "baseUrl": "https://herbarium.plantasia.space",
   "iconPrefix": "/assets/icons",
-  "conventions": {
-    "model": "FLAT namespace: every icon is a unique kebab-case key. No categories — grouping is `tags`. Storage is decoupled: bytes migrate to one canonical prefix (iconPrefix + '/' + key + '.svg'); `path` records the TRANSITIONAL legacy location until that migration runs.",
-    "url": "baseUrl + path",
-    "notes": "This is a copy of the published CDN manifest, baked for codegen. Renamed keys (8) live only on the CDN as deprecated aliases; the typed API exposes canonical names only."
-  },
   "icons": {
-    "home": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity"
-      ]
-    },
-    "collection": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity"
-      ]
-    },
-    "entangled-world": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity",
-        "orbiter"
-      ]
-    },
-    "orbiter": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity",
-        "orbiter"
-      ]
-    },
-    "release": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity"
-      ]
-    },
-    "track": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity",
-        "orbiter"
-      ]
-    },
-    "xplorer": {
-      "colorMode": "currentColor",
-      "tags": [
-        "entity",
-        "orbiter"
-      ]
-    },
-    "xplorer-plus": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter",
-        "action"
-      ]
-    },
-    "xplorer-check": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter",
-        "action"
-      ]
-    },
-    "plantasia-space-logo": {
-      "colorMode": "currentColor",
-      "tags": [
-        "brand"
-      ]
-    },
     "arrow-up": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/arrow-up.svg",
       "tags": [
         "navigation"
-      ]
+      ],
+      "colorMode": "mask",
+      "viewBox": "0 0 100 100"
     },
     "balance": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/balance.svg",
       "tags": [
         "orbiter"
-      ]
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 96 106"
     },
     "calibrate": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/calibrate.svg",
       "tags": [
         "orbiter"
-      ]
-    },
-    "circle": {
+      ],
       "colorMode": "currentColor",
-      "tags": []
-    },
-    "close": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "close-dynamic": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "control-monitor": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "cosmic-lfo": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "exo-a": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "exo-b": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "exo-c": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "ext-mobile-connect": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "ext-mobile-disconnect": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "frequency-cpd": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "fullscreen": {
-      "colorMode": "currentColor",
-      "tags": [
-        "navigation"
-      ]
-    },
-    "jam": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "knob": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "lock": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "lock-open": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "loop": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "loop-2": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "manual-frequency": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "mass": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "midi": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter",
-        "action"
-      ]
-    },
-    "more": {
-      "colorMode": "currentColor",
-      "tags": [
-        "navigation"
-      ]
-    },
-    "motion-sensor": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "pause": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "pause-circle": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "play": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "play-circle": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "playback": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "playback-infinite": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "playback-loop": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "playback-selector": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "playback-zoom": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "rec-circle": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "save": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "seek-to": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "share": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "square": {
-      "colorMode": "currentColor",
-      "tags": []
-    },
-    "square-arrow-out-up-right": {
-      "colorMode": "currentColor",
-      "tags": [
-        "navigation"
-      ]
-    },
-    "stellar-luminosity": {
-      "colorMode": "currentColor",
-      "tags": [
-        "orbiter"
-      ]
-    },
-    "stop": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "stop-circle": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "time": {
-      "colorMode": "currentColor",
-      "tags": [
-        "playback"
-      ]
-    },
-    "toggle": {
-      "colorMode": "currentColor",
-      "tags": [
-        "action"
-      ]
-    },
-    "tooltip": {
-      "colorMode": "currentColor",
-      "tags": []
-    },
-    "waveform-down": {
-      "colorMode": "currentColor",
-      "tags": [
-        "waveform",
-        "orbiter"
-      ]
-    },
-    "waveform-random": {
-      "colorMode": "currentColor",
-      "tags": [
-        "waveform",
-        "orbiter"
-      ]
-    },
-    "waveform-sine": {
-      "colorMode": "currentColor",
-      "tags": [
-        "waveform",
-        "orbiter"
-      ]
-    },
-    "waveform-square": {
-      "colorMode": "currentColor",
-      "tags": [
-        "waveform",
-        "orbiter"
-      ]
-    },
-    "waveform-up": {
-      "colorMode": "currentColor",
-      "tags": [
-        "waveform",
-        "orbiter"
-      ]
-    },
-    "waveform-updown": {
-      "colorMode": "currentColor",
-      "tags": [
-        "waveform",
-        "orbiter"
-      ]
-    },
-    "zoom": {
-      "colorMode": "currentColor",
-      "tags": [
-        "navigation"
-      ]
-    },
-    "zoom-in": {
-      "colorMode": "currentColor",
-      "tags": [
-        "navigation"
-      ]
-    },
-    "zoom-out": {
-      "colorMode": "currentColor",
-      "tags": [
-        "navigation"
-      ]
+      "viewBox": "0 0 100 100",
+      "needsNormalize": true
     },
     "cc-heart": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/cc-heart.svg",
       "tags": [
         "brand",
         "legal"
-      ]
-    },
-    "fungi": {
+      ],
       "colorMode": "currentColor",
+      "viewBox": "0 0 46296.26 40689.13"
+    },
+    "circle": {
+      "path": "/assets/icons/circle.svg",
+      "colorMode": "currentColor",
+      "viewBox": "0 0 138 138"
+    },
+    "close": {
+      "path": "/assets/icons/close.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "mask",
+      "viewBox": "0 0 40 40"
+    },
+    "close-dynamic": {
+      "path": "/assets/icons/close-dynamic.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 40 40",
+      "needsNormalize": true
+    },
+    "collection": {
+      "path": "/assets/icons/collection.svg",
       "tags": [
         "entity"
-      ]
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "control-monitor": {
+      "path": "/assets/icons/control-monitor.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 66 56"
+    },
+    "cosmic-lfo": {
+      "path": "/assets/icons/cosmic-lfo.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 97 97"
+    },
+    "ent-space-logo-white-background": {
+      "path": "/assets/icons/ent-space-logo-white-background.svg",
+      "tags": [
+        "brand"
+      ],
+      "colorMode": "multicolor",
+      "viewBox": "0 0 662 662"
+    },
+    "entangled-world": {
+      "path": "/assets/icons/entangled-world.svg",
+      "tags": [
+        "entity",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "exo-a": {
+      "path": "/assets/icons/exo-a.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "exo-b": {
+      "path": "/assets/icons/exo-b.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "exo-c": {
+      "path": "/assets/icons/exo-c.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "ext-mobile-connect": {
+      "path": "/assets/icons/ext-mobile-connect.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 79 100"
+    },
+    "ext-mobile-disconnect": {
+      "path": "/assets/icons/ext-mobile-disconnect.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "frequency-cpd": {
+      "path": "/assets/icons/frequency-cpd.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "fullscreen": {
+      "path": "/assets/icons/fullscreen.svg",
+      "tags": [
+        "navigation"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 90 90"
+    },
+    "fungi": {
+      "path": "/assets/icons/fungi.svg",
+      "tags": [
+        "entity"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 128 128"
+    },
+    "home": {
+      "path": "/assets/icons/home.svg",
+      "tags": [
+        "entity"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "jam": {
+      "path": "/assets/icons/jam.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "knob": {
+      "path": "/assets/icons/knob.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 101"
+    },
+    "lock": {
+      "path": "/assets/icons/lock.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "lock-open": {
+      "path": "/assets/icons/lock-open.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "loop": {
+      "path": "/assets/icons/loop.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "loop-2": {
+      "path": "/assets/icons/loop-2.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "manual-freq": {
+      "aliasOf": "manual-frequency",
+      "deprecated": true
+    },
+    "manual-frequency": {
+      "path": "/assets/icons/manual-frequency.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "mass": {
+      "path": "/assets/icons/mass.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "midi": {
+      "path": "/assets/icons/midi.svg",
+      "tags": [
+        "orbiter",
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 98 98"
+    },
+    "module-add": {
+      "path": "/assets/icons/module-add.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-analog": {
+      "path": "/assets/icons/module-analog.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-audio-effect": {
+      "path": "/assets/icons/module-audio-effect.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-axes": {
+      "path": "/assets/icons/module-axes.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-backward": {
+      "path": "/assets/icons/module-backward.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-bell": {
+      "path": "/assets/icons/module-bell.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-block": {
+      "path": "/assets/icons/module-block.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-bp": {
+      "path": "/assets/icons/module-bp.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-clean": {
+      "path": "/assets/icons/module-clean.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-clip": {
+      "path": "/assets/icons/module-clip.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-curve-exp": {
+      "path": "/assets/icons/module-curve-exp.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-curve-lin": {
+      "path": "/assets/icons/module-curve-lin.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-curve-log": {
+      "path": "/assets/icons/module-curve-log.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-down": {
+      "path": "/assets/icons/module-down.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-dynamics": {
+      "path": "/assets/icons/module-dynamics.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-eraser": {
+      "path": "/assets/icons/module-eraser.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-fold": {
+      "path": "/assets/icons/module-fold.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-follow": {
+      "path": "/assets/icons/module-follow.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-formant": {
+      "path": "/assets/icons/module-formant.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-forward": {
+      "path": "/assets/icons/module-forward.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-high-shelf": {
+      "path": "/assets/icons/module-high-shelf.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-hp": {
+      "path": "/assets/icons/module-hp.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-hp-24": {
+      "path": "/assets/icons/module-hp-24.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-instrument": {
+      "path": "/assets/icons/module-instrument.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-keys": {
+      "path": "/assets/icons/module-keys.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lanes": {
+      "path": "/assets/icons/module-lanes.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-saw-down": {
+      "path": "/assets/icons/module-lfo-saw-down.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-saw-up": {
+      "path": "/assets/icons/module-lfo-saw-up.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-sh-mono": {
+      "path": "/assets/icons/module-lfo-sh-mono.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-sh-stereo": {
+      "path": "/assets/icons/module-lfo-sh-stereo.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-sine": {
+      "path": "/assets/icons/module-lfo-sine.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-square": {
+      "path": "/assets/icons/module-lfo-square.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lfo-tri": {
+      "path": "/assets/icons/module-lfo-tri.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-loop": {
+      "path": "/assets/icons/module-loop.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-low-shelf": {
+      "path": "/assets/icons/module-low-shelf.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-lp": {
+      "path": "/assets/icons/module-lp.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-midi-effect": {
+      "path": "/assets/icons/module-midi-effect.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-morph": {
+      "path": "/assets/icons/module-morph.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-mute": {
+      "path": "/assets/icons/module-mute.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-nearest": {
+      "path": "/assets/icons/module-nearest.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-notch": {
+      "path": "/assets/icons/module-notch.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-chord": {
+      "path": "/assets/icons/module-ord-chord.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-down": {
+      "path": "/assets/icons/module-ord-down.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-insideout": {
+      "path": "/assets/icons/module-ord-insideout.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-outsidein": {
+      "path": "/assets/icons/module-ord-outsidein.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-pairs": {
+      "path": "/assets/icons/module-ord-pairs.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-pinky": {
+      "path": "/assets/icons/module-ord-pinky.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-random": {
+      "path": "/assets/icons/module-ord-random.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-shuffle": {
+      "path": "/assets/icons/module-ord-shuffle.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-threes": {
+      "path": "/assets/icons/module-ord-threes.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-thumb": {
+      "path": "/assets/icons/module-ord-thumb.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-up": {
+      "path": "/assets/icons/module-ord-up.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-upanddown": {
+      "path": "/assets/icons/module-ord-upanddown.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-ord-updown": {
+      "path": "/assets/icons/module-ord-updown.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-padlock": {
+      "path": "/assets/icons/module-padlock.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-pingpong": {
+      "path": "/assets/icons/module-pingpong.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-power": {
+      "path": "/assets/icons/module-power.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-quantize": {
+      "path": "/assets/icons/module-quantize.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-random": {
+      "path": "/assets/icons/module-random.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-reverse": {
+      "path": "/assets/icons/module-reverse.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-slope-12": {
+      "path": "/assets/icons/module-slope-12.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-slope-24": {
+      "path": "/assets/icons/module-slope-24.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-soft": {
+      "path": "/assets/icons/module-soft.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-stretch": {
+      "path": "/assets/icons/module-stretch.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-tape": {
+      "path": "/assets/icons/module-tape.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-tube": {
+      "path": "/assets/icons/module-tube.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-up": {
+      "path": "/assets/icons/module-up.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-warm": {
+      "path": "/assets/icons/module-warm.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-wrap": {
+      "path": "/assets/icons/module-wrap.svg",
+      "tags": [
+        "modules"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "more": {
+      "path": "/assets/icons/more.svg",
+      "tags": [
+        "navigation"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 70 8"
+    },
+    "motion-sensor": {
+      "path": "/assets/icons/motion-sensor.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 101 101"
+    },
+    "orbiter": {
+      "path": "/assets/icons/orbiter.svg",
+      "tags": [
+        "entity",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "pause": {
+      "path": "/assets/icons/pause.svg",
+      "tags": [
+        "playback",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "pause-circle": {
+      "path": "/assets/icons/pause-circle.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 101 101"
+    },
+    "plantasia-space-logo": {
+      "path": "/assets/icons/plantasia-space-logo.svg",
+      "tags": [
+        "brand"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 512 512"
+    },
+    "play": {
+      "path": "/assets/icons/play.svg",
+      "tags": [
+        "playback",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "play-circle": {
+      "path": "/assets/icons/play-circle.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "playback": {
+      "path": "/assets/icons/playback.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 96 100"
+    },
+    "playback-infinite": {
+      "path": "/assets/icons/playback-infinite.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 78 34"
+    },
+    "playback-keys": {
+      "path": "/assets/icons/playback-keys.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "playback-loop": {
+      "path": "/assets/icons/playback-loop.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 61 50"
+    },
+    "playback-selector": {
+      "path": "/assets/icons/playback-selector.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "playback-zoom": {
+      "path": "/assets/icons/playback-zoom.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "rec-circle": {
+      "path": "/assets/icons/rec-circle.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 101 101",
+      "needsNormalize": true
+    },
+    "release": {
+      "path": "/assets/icons/release.svg",
+      "tags": [
+        "entity"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "save": {
+      "path": "/assets/icons/save.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "seek-to": {
+      "path": "/assets/icons/seek-to.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "share": {
+      "path": "/assets/icons/share.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "square": {
+      "path": "/assets/icons/square.svg",
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "square-arrow-out-up-right": {
+      "path": "/assets/icons/square-arrow-out-up-right.svg",
+      "tags": [
+        "navigation"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "stellar-luminosity": {
+      "path": "/assets/icons/stellar-luminosity.svg",
+      "tags": [
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "stop": {
+      "path": "/assets/icons/stop.svg",
+      "tags": [
+        "playback",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "stop-circle": {
+      "path": "/assets/icons/stop-circle.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "time": {
+      "path": "/assets/icons/time.svg",
+      "tags": [
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 100 100"
+    },
+    "toggle": {
+      "path": "/assets/icons/toggle.svg",
+      "tags": [
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 101 100"
+    },
+    "toggle-icon": {
+      "aliasOf": "toggle",
+      "deprecated": true
+    },
+    "tooltip": {
+      "path": "/assets/icons/tooltip.svg",
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "track": {
+      "path": "/assets/icons/track.svg",
+      "tags": [
+        "entity",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
     },
     "track-music": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/track-music.svg",
       "tags": [
         "track-type"
-      ]
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
     },
     "track-music-off": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/track-music-off.svg",
       "tags": [
         "track-type"
-      ]
-    },
-    "track-soundscape": {
+      ],
       "colorMode": "currentColor",
-      "tags": [
-        "track-type"
-      ]
-    },
-    "track-soundscape-off": {
-      "colorMode": "currentColor",
-      "tags": [
-        "track-type"
-      ]
-    },
-    "track-voice": {
-      "colorMode": "currentColor",
-      "tags": [
-        "track-type"
-      ]
-    },
-    "track-voice-off": {
-      "colorMode": "currentColor",
-      "tags": [
-        "track-type"
-      ]
+      "viewBox": "0 -960 960 960"
     },
     "track-other": {
-      "colorMode": "currentColor",
+      "path": "/assets/icons/track-other.svg",
       "tags": [
         "track-type"
-      ]
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "track-soundscape": {
+      "path": "/assets/icons/track-soundscape.svg",
+      "tags": [
+        "track-type"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "track-soundscape-off": {
+      "path": "/assets/icons/track-soundscape-off.svg",
+      "tags": [
+        "track-type"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "track-voice": {
+      "path": "/assets/icons/track-voice.svg",
+      "tags": [
+        "track-type"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "track-voice-off": {
+      "path": "/assets/icons/track-voice-off.svg",
+      "tags": [
+        "track-type"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 -960 960 960"
+    },
+    "video": {
+      "path": "/assets/icons/video.svg",
+      "tags": [
+        "orbiter",
+        "playback"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "visual-mapping": {
+      "path": "/assets/icons/visual-mapping.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 30 22"
+    },
+    "visual-screen": {
+      "path": "/assets/icons/visual-screen.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 30 22"
+    },
+    "waveform-down": {
+      "path": "/assets/icons/waveform-down.svg",
+      "tags": [
+        "waveform",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 104 50"
+    },
+    "waveform-random": {
+      "path": "/assets/icons/waveform-random.svg",
+      "tags": [
+        "waveform",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 104 40"
+    },
+    "waveform-sine": {
+      "path": "/assets/icons/waveform-sine.svg",
+      "tags": [
+        "waveform",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 104 51"
+    },
+    "waveform-square": {
+      "path": "/assets/icons/waveform-square.svg",
+      "tags": [
+        "waveform",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 104 49"
+    },
+    "waveform-up": {
+      "path": "/assets/icons/waveform-up.svg",
+      "tags": [
+        "waveform",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 104 50"
+    },
+    "waveform-updown": {
+      "path": "/assets/icons/waveform-updown.svg",
+      "tags": [
+        "waveform",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 104 50"
+    },
+    "wf-down": {
+      "aliasOf": "waveform-down",
+      "deprecated": true
+    },
+    "wf-random": {
+      "aliasOf": "waveform-random",
+      "deprecated": true
+    },
+    "wf-sine": {
+      "aliasOf": "waveform-sine",
+      "deprecated": true
+    },
+    "wf-square": {
+      "aliasOf": "waveform-square",
+      "deprecated": true
+    },
+    "wf-up": {
+      "aliasOf": "waveform-up",
+      "deprecated": true
+    },
+    "wf-updown": {
+      "aliasOf": "waveform-updown",
+      "deprecated": true
+    },
+    "xplorer": {
+      "path": "/assets/icons/xplorer.svg",
+      "tags": [
+        "entity",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "xplorer-check": {
+      "path": "/assets/icons/xplorer-check.svg",
+      "tags": [
+        "orbiter",
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 171 182",
+      "needsNormalize": true
+    },
+    "xplorer-plus": {
+      "path": "/assets/icons/xplorer-plus.svg",
+      "tags": [
+        "orbiter",
+        "action"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 171 182",
+      "needsNormalize": true
+    },
+    "zoom": {
+      "path": "/assets/icons/zoom.svg",
+      "tags": [
+        "navigation"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "zoom-in": {
+      "path": "/assets/icons/zoom-in.svg",
+      "tags": [
+        "navigation"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "zoom-out": {
+      "path": "/assets/icons/zoom-out.svg",
+      "tags": [
+        "navigation"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 24"
+    },
+    "module-alg-1": {
+      "path": "/assets/icons/module-alg-1.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-2": {
+      "path": "/assets/icons/module-alg-2.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-3": {
+      "path": "/assets/icons/module-alg-3.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-4": {
+      "path": "/assets/icons/module-alg-4.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-5": {
+      "path": "/assets/icons/module-alg-5.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-6": {
+      "path": "/assets/icons/module-alg-6.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-7": {
+      "path": "/assets/icons/module-alg-7.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-alg-8": {
+      "path": "/assets/icons/module-alg-8.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-wave-half": {
+      "path": "/assets/icons/module-wave-half.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-wave-abs": {
+      "path": "/assets/icons/module-wave-abs.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-wave-alt": {
+      "path": "/assets/icons/module-wave-alt.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-velocity": {
+      "path": "/assets/icons/module-velocity.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-bend": {
+      "path": "/assets/icons/module-bend.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-pressure": {
+      "path": "/assets/icons/module-pressure.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
+    },
+    "module-wheel": {
+      "path": "/assets/icons/module-wheel.svg",
+      "tags": [
+        "modules",
+        "orbiter"
+      ],
+      "colorMode": "currentColor",
+      "viewBox": "0 0 24 16"
     }
   }
 }

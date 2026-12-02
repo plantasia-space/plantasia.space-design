@@ -1,5 +1,18 @@
 // AUTHORING SOURCE for the font catalog. Relocated verbatim (logic unchanged) from the
 // backend (ps-be .../config/design/fonts.js). Edit fonts HERE, then `npm run theme:generate`.
+//
+// `importUrl` is null for every family, deliberately and permanently. It used to hand out a
+// third-party font-host stylesheet, and each consumer app turned that into a <link> — so every
+// visitor's IP reached that host before they interacted with anything, on every app at once.
+// This package now SHIPS the bytes: `src/styles/fonts.css` declares every family from woff2
+// files in `src/styles/fonts/`, and an app that imports it needs no font request at all.
+//
+// The field stays in the shape because the endpoint contract and every consumer's normalizer
+// still read it; null simply means "nothing to fetch". Adding a family means adding it here AND
+// regenerating the stylesheet (`npm run fonts:generate`) — a family with no local face would
+// silently fall back to a system font, which is exactly the failure this replaced. Add its
+// copyright line to FONT-LICENSES.md in the same pass: every font here is OFL-1.1, which allows
+// this redistribution precisely on condition that the notice ships with the files.
 export function buildFontsConfig({
   latestVersion = "1.1"
 } = {}) {
@@ -13,7 +26,7 @@ export function buildFontsConfig({
         description: "Friendly, futuristic accent headings.",
         category: "display",
         weights: ["400"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Orbit&display=swap"
+        importUrl: null
       },
       {
         id: "inter",
@@ -22,7 +35,7 @@ export function buildFontsConfig({
         description: "Ultra-legible, perfect base UI font.",
         category: "sans",
         weights: ["600"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+        importUrl: null
       },
       {
         id: "jetBrainsMono",
@@ -31,7 +44,7 @@ export function buildFontsConfig({
         description: "Techy monospace for code/data readouts.",
         category: "mono",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "lato",
@@ -40,7 +53,7 @@ export function buildFontsConfig({
         description: "Neutral but warm sans; great for menus and labels.",
         category: "sans",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "ibmPlexSans",
@@ -49,7 +62,7 @@ export function buildFontsConfig({
         description: "Professional, highly legible — feels slightly technical.",
         category: "sans",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "chakraPetch",
@@ -58,7 +71,7 @@ export function buildFontsConfig({
         description: "Keeps a light futuristic flavor without losing readability.",
         category: "display",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "exo2",
@@ -67,7 +80,7 @@ export function buildFontsConfig({
         description: "Futuristic but still usable for body & UI.",
         category: "sans",
         weights: ["400","600"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&display=swap"
+        importUrl: null
       },
       {
         id: "sourceSerif4",
@@ -76,7 +89,7 @@ export function buildFontsConfig({
         description: "Elegant serif for long text or narrative panels.",
         category: "serif",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "spaceMono",
@@ -85,7 +98,7 @@ export function buildFontsConfig({
         description: "Clean monospace with subtle retro space vibe.",
         category: "mono",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "merriweather",
@@ -94,7 +107,7 @@ export function buildFontsConfig({
         description: "Classic, comfortable serif; readable on screens.",
         category: "serif",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap"
+        importUrl: null
       },
       {
         id: "orbitron",
@@ -103,7 +116,7 @@ export function buildFontsConfig({
         description: "Geometric, futuristic headlines and UI accents.",
         category: "display",
         weights: ["400","700"],
-        importUrl: "https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap"
+        importUrl: null
       }
     ];
 
@@ -116,7 +129,7 @@ export function buildFontsConfig({
           description: "Calligraphic script for ornate headings and flourishes.",
           category: "display",
           weights: ["400"],
-          importUrl: "https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap"
+          importUrl: null
         },
         {
           id: "cormorantGaramond",
@@ -125,7 +138,7 @@ export function buildFontsConfig({
           description: "Refined editorial serif with a classic literary feel.",
           category: "serif",
           weights: ["400","600","700"],
-          importUrl: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap"
+          importUrl: null
         },
         {
           id: "tangerine",
@@ -134,7 +147,7 @@ export function buildFontsConfig({
           description: "Elegant script for romantic titles and decorative accents.",
           category: "display",
           weights: ["400","700"],
-          importUrl: "https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap"
+          importUrl: null
         },
         {
           id: "plusJakartaSans",
@@ -143,7 +156,7 @@ export function buildFontsConfig({
           description: "Modern geometric sans that stays friendly and clear.",
           category: "sans",
           weights: ["400","600","700"],
-          importUrl: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+          importUrl: null
         },
         {
           id: "nunitoSans",
@@ -152,7 +165,7 @@ export function buildFontsConfig({
           description: "Soft rounded sans with strong readability for playful themes.",
           category: "sans",
           weights: ["400","600","700"],
-          importUrl: "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap"
+          importUrl: null
         },
         {
           id: "outfit",
@@ -161,7 +174,7 @@ export function buildFontsConfig({
           description: "Contemporary geometric sans for clean futuristic UI.",
           category: "sans",
           weights: ["400","600","700"],
-          importUrl: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+          importUrl: null
         },
         {
           id: "dmSerifDisplay",
@@ -170,7 +183,25 @@ export function buildFontsConfig({
           description: "High-contrast display serif for elegant, dramatic titles.",
           category: "display",
           weights: ["400"],
-          importUrl: "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap"
+          importUrl: null
+        },
+        {
+          id: "hankenGrotesk",
+          family: "'Hanken Grotesk', sans-serif",
+          label: "Hanken Grotesk",
+          description: "Light, open grotesk for calm titles and text.",
+          category: "sans",
+          weights: ["300","400","600"],
+          importUrl: null
+        },
+        {
+          id: "fraunces",
+          family: "'Fraunces', serif",
+          label: "Fraunces",
+          description: "Sharp, high-contrast serif with organic curves; adjusts its shapes from small text to big titles.",
+          category: "serif",
+          weights: ["300","400","600","700"],
+          importUrl: null
         }
       );
     }

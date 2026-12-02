@@ -248,6 +248,97 @@ function CarouselNext({
   )
 }
 
+/** How long the points stay after the carousel comes to rest, in `moving` mode, ms. */
+const DOTS_HOLD_MS = 1500
+
+/**
+ * One point per page, the page in view brighter. `reveal="always"` keeps them; `"moving"` shows them only
+ * while a hand presses or the page changes, and lets them fade a moment after the carousel settles, so at
+ * rest nothing is drawn. They show only: a touch passes through. Their colour is the text's (`currentColor`).
+ */
+function CarouselDots({
+  reveal = "always",
+  className,
+  ...props
+}: React.ComponentProps<"div"> & { reveal?: "always" | "moving" }) {
+  const { api } = useCarousel()
+  const [count, setCount] = React.useState(0)
+  const [selected, setSelected] = React.useState(0)
+  const [moving, setMoving] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!api) return
+    const read = () => {
+      setCount(api.scrollSnapList().length)
+      setSelected(api.selectedScrollSnap())
+    }
+    read()
+    api.on("reInit", read)
+    api.on("select", read)
+    return () => {
+      api.off("reInit", read)
+      api.off("select", read)
+    }
+  }, [api])
+
+  // Only `moving` listens to the hand: `always` never re-renders on a press.
+  React.useEffect(() => {
+    if (!api || reveal !== "moving") return
+    let rest: ReturnType<typeof setTimeout> | undefined
+    const show = () => {
+      if (rest) clearTimeout(rest)
+      setMoving(true)
+    }
+    const settle = () => {
+      if (rest) clearTimeout(rest)
+      rest = setTimeout(() => setMoving(false), DOTS_HOLD_MS)
+    }
+    // A page change shows them, then holds them a moment (`settle` clears any earlier hold).
+    const select = () => {
+      setMoving(true)
+      settle()
+    }
+    api.on("select", select)
+    api.on("pointerDown", show)
+    api.on("settle", settle)
+    api.on("pointerUp", settle)
+    return () => {
+      if (rest) clearTimeout(rest)
+      setMoving(false)
+      api.off("select", select)
+      api.off("pointerDown", show)
+      api.off("settle", settle)
+      api.off("pointerUp", settle)
+    }
+  }, [api, reveal])
+
+  if (count < 2) return null
+  const shown = reveal === "always" || moving
+  return (
+    <div
+      data-slot="carousel-dots"
+      data-shown={shown || undefined}
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none flex items-center justify-center gap-1.5 py-1.5 transition-opacity",
+        shown ? "opacity-100 duration-150" : "opacity-0 duration-700",
+        className
+      )}
+      {...props}
+    >
+      {Array.from({ length: count }, (_, at) => (
+        <span
+          key={at}
+          className={cn(
+            "size-1 rounded-full bg-current transition-all duration-200",
+            at === selected ? "scale-[1.35] opacity-100" : "opacity-35"
+          )}
+        />
+      ))}
+    </div>
+  )
+}
+
 export {
   type CarouselApi,
   Carousel,
@@ -255,4 +346,5 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  CarouselDots,
 }

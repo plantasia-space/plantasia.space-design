@@ -4,10 +4,13 @@ import * as React from "react"
 import { cn } from "../utils"
 import { type ArrowGateProps, type ArrowValueCallbacks, isInteractive } from "./types"
 import { LockOverlay, gateClasses } from "./arrow-overlay"
+import { composeHandlers, acceptedSpan, stepOn, useWheelHandler } from "./arrow-shared"
+import { useOptionalNumericKeyboard } from "../numeric-keyboard/numeric-keyboard-provider"
 
 export type ParamProps = {
   className?: string
-  /** Readout treatment. `chip` (default) is the bordered black box of the synth UI. `ghost` drops the
+  /** Readout treatment. `chip` (default) is the bordered number box of the synth UI, drawn from the
+   *  theme (foreground text on a lifted fill), so it reads in light and dark. `ghost` drops the
    *  box and the fill so the NUMBER is the control — for a bar of borderless tools, where a chip reads
    *  as a form field wedged into the row. Ghost still shows a hover wash: the value is drag-to-adjust
    *  and click-to-type, and needs to say so. Colours follow the theme, not the synth's black. */
@@ -21,6 +24,18 @@ export type ParamProps = {
   step?: number
   precision?: number
   log?: boolean
+  /**
+   * A rule every value lands on after the step (semitone ratios, say). A key or wheel step that would
+   * land back where it started carries on to the next value the rule gives.
+   */
+  snap?: (value: number) => number
+  /** The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the nearest end. */
+  limit?: readonly [number, number] | null
+  /**
+   * Show `-∞` once the value reaches `min` — the convention for a control whose floor means "off"
+   * (a fader at the bottom). Defaults to the `log` scale, which is how it has always behaved; pass
+   * it explicitly to opt a LINEAR control in (e.g. a dB fader) or a log one out.
+   */
   showInfinityAtMin?: boolean
   /** Allow click-to-type numeric entry. `false` = display-only entry (still
    *  adjustable by wheel/keys unless `readOnly`). For a true monitor, use
@@ -34,6 +49,12 @@ export type ParamProps = {
    * live (it only swaps the text-entry affordance). No-op when readOnly/disabled/locked.
    */
   onRequestEdit?: () => void
+  /**
+   * Type the value on the app's numeric keypad (`NumericKeyboardProvider`) instead of the inline
+   * `<input>`, which on a phone raises the system keyboard. Without a provider the inline editor
+   * stays; an `onRequestEdit` wins over it. The entry lands like a typed one (clamp, step, snap).
+   */
+  keypad?: boolean
   label?: React.ReactNode
   format?: (x: number) => string
   onChange?: (value: number) => void
@@ -55,6 +76,11 @@ export type ParamProps = {
    * overlapping padlock is dropped.
    */
   showLockIcon?: boolean
+  /**
+   * The box at exactly this many px, the number centred in it, whatever its length: cells in a
+   * column that read as equal whether they hold one digit or three. Without it the box sizes to its text.
+   */
+  width?: number
 } & ArrowGateProps &
   ArrowValueCallbacks &
   Omit<React.HTMLAttributes<HTMLDivElement>, "onChange">
@@ -71,9 +97,12 @@ export function Param({
   step = 0.01,
   precision = 2,
   log = false,
-  showInfinityAtMin = true,
+  snap,
+  limit = null,
+  showInfinityAtMin,
   editable = true,
   onRequestEdit,
+  keypad = false,
   label,
   format,
   onChange,
@@ -85,6 +114,11 @@ export function Param({
   locked = false,
   showLockIcon = true,
   colors,
+  width,
+  onKeyDown: onKeyDownProp,
+  onPointerDown: onPointerDownProp,
+  onClick: onClickProp,
+  onDoubleClick: onDoubleClickProp,
   ...rest
 }: ParamProps) {
   // Param defaults to LIVE for wheel/key adjustment (do not force
@@ -94,7 +128,10 @@ export function Param({
   const canAdjust = isInteractive({ readOnly, disabled, locked })
   // An external editor (e.g. on-screen numeric keyboard) takes over text entry when
   // provided: the inline `<input>` is never opened; click/Enter/Space delegate to it.
-  const requestEdit = canAdjust && onRequestEdit ? onRequestEdit : null
+  // With `keypad`, the app's numeric keypad is that editor wherever a provider is mounted.
+  const keypadApi = useOptionalNumericKeyboard()
+  const openKeypadRef = React.useRef<() => void>(() => {})
+  const requestEdit = !canAdjust ? null : onRequestEdit ?? (keypad && editable && keypadApi ? () => openKeypadRef.current() : null)
   // Inline text entry is suppressed while an external editor owns it.
   const canEdit = canAdjust && editable && !requestEdit
   const isControlled = value !== undefined
@@ -120,7 +157,13 @@ export function Param({
   // Set when a drag actually moved, so the trailing click doesn't open the editor.
   const justDraggedRef = React.useRef(false)
 
-  const clamp = (v: number) => Math.min(max, Math.max(min, v))
+  const span = acceptedSpan(min, max, limit)
+  const clamp = (v: number) => Math.min(span[1], Math.max(span[0], v))
+  // Every rule a value passes; the snap rule applies to a drag too, the step doesn't.
+  const land = (v: number, stepped = true) => {
+    const c = stepped ? clamp(applyStep(clamp(v))) : clamp(v)
+    return snap ? clamp(snap(c)) : c
+  }
 
   const applyStep = (v: number) => {
     if (!step || step <= 0) return v
@@ -131,10 +174,10 @@ export function Param({
   }
 
   const setValue = React.useCallback(
-    (v: number, shouldFire = true, snap = true) => {
-      // Drag-to-adjust passes snap=false so the digit-column granularity isn't
+    (v: number, shouldFire = true, stepped = true) => {
+      // Drag-to-adjust passes stepped=false so the digit-column granularity isn't
       // re-quantized to `step` (matches WAC: step drives display digits, not drag).
-      const clamped = snap ? applyStep(clamp(v)) : clamp(v)
+      const clamped = land(v, stepped)
       if (!isControlled) setInternalValue(clamped)
       if (shouldFire) {
         onValueChange?.(clamped)
@@ -142,13 +185,21 @@ export function Param({
       }
       return clamped
     },
-    [isControlled, onChange, onValueChange]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isControlled, onChange, onValueChange, snap, span[0], span[1]]
   )
+  // A key or wheel step: it carries on past a snap that would hold it (see stepOn).
+  const nudge = (delta: number) => {
+    const next = stepOn(current, delta, land, span)
+    if (next !== null) scheduleCommit(setValue(next, true))
+  }
 
   // display formatting
   const display = React.useMemo(() => {
+    // `-∞` is not a formatting of the number, it is a different statement about it — "this is off",
+    // not "this is -60". So it wins over `format`, which never has to special-case its own floor.
+    if ((showInfinityAtMin ?? log) && current <= min) return "-∞"
     if (format) return format(current)
-    if (log && showInfinityAtMin && current <= min) return "-∞"
     return Number.isFinite(current) ? current.toFixed(precision) : String(current)
   }, [current, format, log, showInfinityAtMin, min, precision])
 
@@ -182,6 +233,19 @@ export function Param({
   )
   const fireCommitRef = React.useRef(fireCommit)
   fireCommitRef.current = fireCommit
+  // The keypad's entry lands as a typed one does. Through a ref: the keypad may stay open across renders.
+  const submitRef = React.useRef<(v: number) => void>(() => {})
+  submitRef.current = (v) => fireCommit(setValue(v, true))
+  openKeypadRef.current = () =>
+    keypadApi?.open({
+      title: typeof label === "string" ? label : rest["aria-label"],
+      value: current,
+      min: span[0],
+      max: span[1],
+      step,
+      defaultValue,
+      onSubmit: ({ targetValue }) => submitRef.current(targetValue),
+    })
   // Keyboard steps and wheel ticks preview live, but they have no release/blur moment to hang a
   // commit on — commit once after a short idle instead, so a run of ticks lands as ONE commit.
   const KEY_WHEEL_COMMIT_MS = 250
@@ -315,17 +379,17 @@ export function Param({
     switch (e.key) {
       case "ArrowUp":
       case "ArrowRight":
-        scheduleCommit(setValue(current + inc, true))
+        nudge(inc)
         break
       case "ArrowDown":
       case "ArrowLeft":
-        scheduleCommit(setValue(current - inc, true))
+        nudge(-inc)
         break
       case "PageUp":
-        scheduleCommit(setValue(current + base * 5, true))
+        nudge(base * 5)
         break
       case "PageDown":
-        scheduleCommit(setValue(current - base * 5, true))
+        nudge(-base * 5)
         break
       case "Home":
         scheduleCommit(setValue(min, true))
@@ -340,7 +404,7 @@ export function Param({
         } else if (canEdit) {
           setEditing(true)
           setInputVal(
-            log && showInfinityAtMin && current <= min ? "" : String(current)
+            (showInfinityAtMin ?? log) && current <= min ? "" : String(current)
           )
           setTimeout(() => inputRef.current?.select(), 0)
         }
@@ -355,13 +419,13 @@ export function Param({
   }
 
   // wheel control
-  const onWheel = (e: React.WheelEvent) => {
+  useWheelHandler(containerRef, (e) => {
     if (!canAdjust) return
     e.preventDefault()
     const dir = e.deltaY < 0 ? 1 : -1
     const inc = step || (max - min) / 100
-    scheduleCommit(setValue(current + dir * inc, true))
-  }
+    nudge(dir * inc)
+  })
 
   // click to edit (suppressed right after a drag — the trailing click isn't an edit)
   const onClick = () => {
@@ -376,7 +440,7 @@ export function Param({
     if (!canEdit) return
     setEditing(true)
     setInputVal(
-      log && showInfinityAtMin && current <= min ? "" : String(current)
+      (showInfinityAtMin ?? log) && current <= min ? "" : String(current)
     )
     setTimeout(() => inputRef.current?.select(), 0)
   }
@@ -385,10 +449,8 @@ export function Param({
   const commit = () => {
     const parsed = parseFloat(inputVal)
     if (!isNaN(parsed)) {
-      setValue(parsed, true)
-      // mirror setValue's clamp+step so the committed value matches what's shown
-      const committed = applyStep(clamp(parsed))
-      fireCommit(committed)
+      // setValue lands it (clamp, step, snap, limit): the commit is the value shown.
+      fireCommit(setValue(parsed, true))
     }
     setEditing(false)
   }
@@ -404,20 +466,21 @@ export function Param({
   }, [editing])
 
   const displayStyles: React.CSSProperties | undefined = React.useMemo(() => {
-    if (!coltab.length) return undefined
-    const style: React.CSSProperties = {}
+    if (!coltab.length && width === undefined) return undefined
+    const style: React.CSSProperties = width === undefined ? {} : { boxSizing: "border-box", width, overflow: "hidden", textAlign: "center", whiteSpace: "nowrap" }
     if (coltab[0]) style.color = coltab[0]
     if (coltab[1]) style.backgroundColor = coltab[1]
     if (coltab[2]) style.borderColor = coltab[2]
     return style
-  }, [coltab])
+  }, [coltab, width])
 
   const inputStyles: React.CSSProperties | undefined = React.useMemo(() => {
-    if (!coltab.length) return undefined
-    const style: React.CSSProperties = {}
+    if (!coltab.length && width === undefined) return undefined
+    // A fixed box: the edit field fills it instead of its own 80 px.
+    const style: React.CSSProperties = width === undefined ? {} : { width: "100%", minWidth: 0, textAlign: "center" }
     if (coltab[0]) style.color = coltab[0]
     return style
-  }, [coltab])
+  }, [coltab, width])
 
   return (
     <div
@@ -439,10 +502,13 @@ export function Param({
         gateClasses({ readOnly, disabled, locked }),
         className
       )}
-      onKeyDown={onKeyDown}
-      onWheel={onWheel}
-      onDoubleClick={canAdjust ? resetToDefault : undefined}
       {...rest}
+      onKeyDown={composeHandlers(onKeyDownProp, onKeyDown)}
+      onDoubleClick={composeHandlers(onDoubleClickProp, canAdjust ? resetToDefault : undefined)}
+      // The display handles its own press and click, composed below so the app's run first;
+      // here the app's run only for the rest of the control, so each fires once.
+      onPointerDown={onPointerDownProp && ((e) => { if (!displayRef.current?.contains(e.target as Node)) onPointerDownProp(e) })}
+      onClick={onClickProp && ((e) => { if (!displayRef.current?.contains(e.target as Node)) onClickProp(e) })}
     >
       <LockOverlay locked={showLockIcon && locked} disabled={disabled} />
       {label ? (
@@ -458,12 +524,12 @@ export function Param({
           "font-mono text-sm leading-none select-none touch-none",
           variant === "ghost"
             ? "border border-transparent bg-transparent text-foreground hover:bg-[color:color-mix(in_srgb,var(--foreground)_10%,transparent)]"
-            : "border border-black/60 bg-black text-white shadow-sm hover:border-black/40",
+            : "border border-[color:color-mix(in_oklab,var(--foreground)_28%,transparent)] bg-[color:color-mix(in_oklab,var(--foreground)_7%,var(--background))] text-foreground shadow-sm hover:border-[color:color-mix(in_oklab,var(--foreground)_45%,transparent)]",
           canAdjust ? "cursor-ns-resize" : "cursor-default"
         )}
         style={displayStyles}
-        onPointerDown={onPointerDown}
-        onClick={onClick}
+        onPointerDown={composeHandlers(onPointerDownProp, onPointerDown)}
+        onClick={composeHandlers(onClickProp, onClick)}
       >
         {editing ? (
           <input
@@ -473,9 +539,8 @@ export function Param({
             inputMode="decimal"
             className={cn(
               "w-20 bg-transparent outline-none",
-              // The chip is always black, so its text is always white. A ghost readout sits on the
-              // host's own surface and must follow the theme.
-              variant === "ghost" ? "text-foreground caret-current" : "text-white caret-white"
+              // Both treatments follow the theme.
+              "text-foreground caret-current"
             )}
             style={inputStyles}
             value={inputVal}

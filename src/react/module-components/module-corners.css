@@ -1,0 +1,42 @@
+/*
+ * Corners inside a module. The module rounds with the theme's --radius, capped by
+ * --module-radius-max (9px by default; MODULE_RADIUS); what sits inside it rounds half as much, so a part never looks square in a round
+ * card nor as round as the card around it. A 0px theme keeps everything square. Knobs and dots stay
+ * round: these rules sit in the components layer, so a part's own `rounded-full` (a utility) wins.
+ */
+@layer components {
+  [data-slot="module-panel"] {
+    /* Everything inside (the screen, group frames, tiles, buttons): half the card's capped corner. */
+    --module-inner-radius: calc(min(var(--radius, 0px), var(--module-radius-max, 9px)) / 2);
+    --module-control-radius: var(--module-inner-radius);
+  }
+
+  [data-slot="module-panel"] :is(
+    [data-slot="module-screen"],
+    [data-slot="module-panel-screen"],
+    [data-slot="module-panel-group"],
+    [data-slot="module-panel-tile"],
+    [data-slot="module-screen-tile"],
+    [data-slot="module-rows"]
+  ) {
+    border-radius: var(--module-inner-radius);
+  }
+
+  [data-slot="module-panel"] :is(
+    button,
+    [data-slot="module-panel-power"],
+    [data-slot="module-panel-header-button"],
+    [data-slot="module-panel-arm"],
+    [data-slot="module-panel-tab"],
+    [data-slot="module-panel-tab-toggle"],
+    [data-slot="module-panel-strip-tab"],
+    [data-slot="module-panel-strip-toggle"],
+    [data-slot="module-panel-group-fold"],
+    [data-slot="module-panel-tag"],
+    [data-slot="module-panel-pad"],
+    [data-slot="module-rows-switch"],
+    [data-slot="module-rows-cycle"]
+  ) {
+    border-radius: var(--module-control-radius);
+  }
+}

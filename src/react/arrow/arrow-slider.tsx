@@ -4,52 +4,84 @@ import * as React from "react"
 import { cn } from "../utils"
 import { type ArrowGateProps, type ArrowValueCallbacks, isInteractive } from "./types"
 import { LockOverlay, gateClasses } from "./arrow-overlay"
+import { chainHandlers, composeHandlers, acceptedSpan, localBox, resolveColors, stepOn, useCanvasPaint, useThemeVersion, useWheelHandler } from "./arrow-shared"
 
 type Direction = "horz" | "vert"
 type Tracking = "rel" | "abs"
 
-function useThemeVersion(): number {
-  const [themeVersion, setThemeVersion] = React.useState(0)
-  React.useEffect(() => {
-    if (typeof window === "undefined") return
-    const el = document.documentElement
-    const mo = new MutationObserver(muts => {
-      for (const m of muts) {
-        if (m.type === "attributes" && m.attributeName === "class") {
-          setThemeVersion(v => v + 1)
-          break
-        }
-      }
-    })
-    mo.observe(el, { attributes: true, attributeFilter: ["class"] })
-    const mql = window.matchMedia?.("(prefers-color-scheme: dark)")
-    const onMql = () => setThemeVersion(v => v + 1)
-    mql?.addEventListener?.("change", onMql)
-    return () => { mo.disconnect(); mql?.removeEventListener?.("change", onMql) }
-  }, [])
-  return themeVersion
+/**
+ * Where the track and the triangle knob sit inside a slider's box.
+ *
+ * Exported because anything drawing INTO a slider's track — the audio slider's meter — has to land
+ * on exactly the same pixels the canvas paints on. One definition, used by both, so the two can
+ * never drift apart.
+ */
+export interface SliderTrackMetrics {
+  /** Inset at each end of the track, leaving room for the knob to reach the extremes. */
+  padding: number
+  /** Length of the usable track, along the slider's direction. */
+  trackLength: number
+  /** Thickness of the track, across it. */
+  trackThickness: number
+  /** Side length of the equilateral triangle knob. */
+  knobSide: number
 }
 
-function useResolvedColors(colors: string, themeVersion: number, scopeEl: HTMLElement | null): string[] {
+export function sliderTrackMetrics(
+  width: number,
+  height: number,
+  direction: Direction,
+  pointerSize: number | undefined,
+  /** A painted track (see `trackColors`) is drawn thicker, so its colours can be read. */
+  painted = false,
+): SliderTrackMetrics {
+  const isHorizontal = direction !== "vert"
+  // pointerSize <= 1 => proportion of the short dimension; >= 2 => absolute pixel size
+  const shortDim = isHorizontal ? height : width
+  const sized = pointerSize && pointerSize >= 2 ? pointerSize : shortDim * (pointerSize ?? 0.2)
+  // On a painted track the knob sits beside the strip, pointing at it, and must be big enough to find.
+  const knobSide = painted && !(pointerSize && pointerSize >= 2) ? Math.max(sized, 9) : sized
+  return {
+    padding: knobSide,
+    // Keep a thin visible track regardless of container size
+    // A painted strip shares the short side with the knob beside it: it gives way before the knob is cut.
+    trackThickness: painted
+      ? Math.max(2, Math.min(10, shortDim * 0.3, shortDim - (Math.sqrt(3) / 2) * knobSide - 3))
+      : Math.max(2, Math.min(2, shortDim * 0.2)),
+    trackLength: Math.max(1, (isHorizontal ? width : height) - 2 * knobSide),
+    knobSide,
+  }
+}
+
+/** A colour the canvas reads as written: nothing in it depends on the theme or the scope. */
+const isLiteralColor = (color: string) =>
+  /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\(\s*[\d.]+%?(\s*[,\s]\s*[\d.]+%?){2}(\s*[,/]\s*[\d.]+%?)?\s*\))$/i.test(color)
+const NO_COLORS: string[] = []
+
+/**
+ * `colors` (semicolon-separated) as the canvas can paint them, at least `pad` long.
+ *
+ * `var(--…)` and relative colours are resolved against the widget's OWN DOM scope, not
+ * `document.body`: a widget mounted inside a themed portal (a per-voice theme container) must read
+ * that scope's tokens, not whatever theme lives on the host page. Falls back to body before mount.
+ *
+ * Asking the DOM costs a style recalculation, so each such part is asked once per theme and scope
+ * and kept; a literal colour (hex, rgb) is never asked. A slider whose colours follow something
+ * live (a light's colour, many times a second) then repaints without touching the DOM.
+ */
+function useResolvedColors(colors: string, themeVersion: number, scopeEl: HTMLElement | null, pad = 5): string[] {
+  const kept = React.useRef<{ anchor: HTMLElement; theme: number; seen: Map<string, string> } | null>(null)
   return React.useMemo(() => {
+    if (!colors) return NO_COLORS
     const parts = colors.split(";").map(s => s.trim())
-    while (parts.length < 5) parts.push("#000")
+    while (parts.length < pad) parts.push("#000")
     if (typeof window === "undefined") return parts
-    // Resolve `var(--…)` / relative colors against the widget's OWN DOM scope, not `document.body`.
-    // A widget mounted inside a themed portal (e.g. a per-voice theme container) must read that
-    // scope's tokens, not whatever theme lives on the host page. Falls back to body before mount /
-    // when no scope is available; for literal (hex) colors the anchor makes no difference.
     const anchor = scopeEl ?? document.body
-    const resolveColor = (c: string) => {
-      const tmp = document.createElement("span")
-      tmp.style.color = c
-      anchor.appendChild(tmp)
-      const out = getComputedStyle(tmp).color || c
-      tmp.remove()
-      return out
-    }
-    return parts.map(resolveColor)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (kept.current?.anchor !== anchor || kept.current.theme !== themeVersion) kept.current = { anchor, theme: themeVersion, seen: new Map() }
+    const { seen } = kept.current
+    const asked = parts.filter(part => !isLiteralColor(part) && !seen.has(part))
+    if (asked.length) resolveColors(asked, anchor).forEach((color, i) => seen.set(asked[i], color))
+    return parts.map(part => seen.get(part) ?? part)
   }, [colors, themeVersion, scopeEl])
 }
 
@@ -62,6 +94,13 @@ type SliderProps = {
   step?: number
   direction?: Direction
   log?: boolean
+  /**
+   * A rule every value lands on after the step (semitone ratios, say). A key or wheel step that would
+   * land back where it started carries on to the next value the rule gives.
+   */
+  snap?: (value: number) => number
+  /** The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the nearest end. */
+  limit?: readonly [number, number] | null
   /**
    * Semicolon-separated colors for the slider visuals. Accepts any CSS color,
    * including theme tokens via `var(--token)` (resolved live, re-resolves on
@@ -78,6 +117,13 @@ type SliderProps = {
    *  (dim, at the low end) to the filled color (bright, at the high end), so more
    *  value reads as more colour. Off by default. */
   gradient?: boolean
+  /**
+   * Paint the WHOLE track with these colours, evenly spaced from the low end to the high end (any
+   * CSS colour, `var(--token)` included): a temperature strip, a hue strip, a mix from one colour to
+   * another. The track says what each value looks like, so no filled part is drawn over it, and it
+   * is drawn thicker than a plain track. One colour paints it solid. Takes over from `gradient`.
+   */
+  trackColors?: readonly string[]
   sensitivity?: number // rel tracking sensitivity multiplier
   pointerSize?: number // 0..1 proportion of shorter dimension (default 0.2)
   tracking?: Tracking // "rel" | "abs"
@@ -102,8 +148,11 @@ export function Slider({
   step = 1,
   direction = "horz",
   log = false,
+  snap,
+  limit = null,
   colors = "var(--primary);var(--input);var(--primary);var(--primary);var(--input)",
   gradient = false,
+  trackColors,
   sensitivity = 0.5,
   pointerSize = 0.2,
   tracking = "rel",
@@ -120,6 +169,10 @@ export function Slider({
   format,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  onPointerDown: onPointerDownProp,
+  onKeyDown: onKeyDownProp,
+  onMouseEnter: onMouseEnterProp,
+  onMouseLeave: onMouseLeaveProp,
   ...rest
 }: SliderProps) {
   const interactive = isInteractive({ readOnly, disabled, locked })
@@ -173,11 +226,24 @@ export function Slider({
     trackThickness: 1,
     knobSide: 10,
   })
-  const resizeObserverRef = React.useRef<ResizeObserver | null>(null)
 
   const coltab = useResolvedColors(colors, themeVersion, scopeEl)
+  const paintedColors = useResolvedColors(trackColors?.join(";") ?? "", themeVersion, scopeEl, 0)
+  const painted = paintedColors.length > 0 ? paintedColors : null
+  const isPainted = painted !== null
 
-  const clamp = (v: number) => Math.min(max, Math.max(min, v))
+  const span = acceptedSpan(min, max, limit)
+  const clamp = (v: number) => Math.min(span[1], Math.max(span[0], v))
+  // Every rule a value passes, clamped again last, so a snap never leaves the limit.
+  const land = (v: number) => {
+    const stepped = clamp(applyStep(clamp(v)))
+    return snap ? clamp(snap(stepped)) : stepped
+  }
+  // A key or wheel step: it carries on past a snap that would hold it (see stepOn).
+  const nudge = (delta: number) => {
+    const next = stepOn(currentValue, delta, land, span)
+    if (next !== null) setValue(next, true)
+  }
 
   const applyStep = (v: number) => {
     if (!step || step <= 0) return v
@@ -214,7 +280,7 @@ export function Slider({
 
   const setValue = React.useCallback(
     (v: number, shouldFire = true) => {
-      const clamped = applyStep(clamp(v))
+      const clamped = land(v)
       latestValueRef.current = clamped
       if (!isControlled) {
         setInternalValue(clamped)
@@ -256,7 +322,7 @@ export function Slider({
     const ctx = ctxRef.current
     if (!el || !canvas || !ctx) return
 
-    const rect = el.getBoundingClientRect()
+    const rect = localBox(el)
     const width = Math.max(1, rect.width)
     const height = Math.max(1, rect.height)
     const dpr = window.devicePixelRatio || 1
@@ -269,17 +335,18 @@ export function Slider({
     // Reset transform each time to avoid accumulating scale
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-    // Geometry like the original slider
-    // pointerSize <= 1 => proportion of the short dimension
-    // pointerSize >= 2 => absolute pixel size
-    const shortDim = isHorizontal ? height : width
-    const side = pointerSize && pointerSize >= 2 ? pointerSize : (shortDim * (pointerSize ?? 0.2))
-    const padding = side
-    // Keep a thin visible track regardless of container height
-    const trackThickness = Math.max(2, Math.min(2, shortDim * 0.2))
-    const trackLength = isHorizontal ? Math.max(1, width - 2 * padding) : Math.max(1, height - 2 * padding)
-    const trackX = isHorizontal ? padding : (width - trackThickness) / 2
-    const trackY = isHorizontal ? (height - trackThickness) / 2 : padding
+    // Geometry like the original slider — shared with anything drawing into the same track.
+    const { padding, trackThickness, trackLength, knobSide: side } = sliderTrackMetrics(
+      width,
+      height,
+      isHorizontal ? "horz" : "vert",
+      pointerSize,
+      isPainted,
+    )
+    // A painted track shares its box with the knob beside it: strip and knob are centred together.
+    const knobDepth = isPainted ? (Math.sqrt(3) / 2) * side : 0
+    const trackX = isHorizontal ? padding : (width - trackThickness + knobDepth) / 2
+    const trackY = isHorizontal ? (height - trackThickness + knobDepth) / 2 : padding
 
     metricsRef.current = {
       width,
@@ -290,7 +357,7 @@ export function Slider({
       trackThickness,
       knobSide: side,
     }
-  }, [isHorizontal, pointerSize])
+  }, [isHorizontal, pointerSize, isPainted])
 
   // Draw the slider
   const draw = React.useCallback(() => {
@@ -307,8 +374,17 @@ export function Slider({
 
     ctx.clearRect(0, 0, width, height)
 
-    // Track (center line) - base
-    ctx.strokeStyle = coltab[1] || "#ffffff"
+    // Track (center line) - base, or the painted colours along it
+    if (painted) {
+      const g = isHorizontal
+        ? ctx.createLinearGradient(trackX, 0, trackX + trackLength, 0)
+        : ctx.createLinearGradient(0, trackY + trackLength, 0, trackY)
+      painted.forEach((c, i) => g.addColorStop(painted.length === 1 ? 0 : i / (painted.length - 1), c))
+      if (painted.length === 1) g.addColorStop(1, painted[0])
+      ctx.strokeStyle = g
+    } else {
+      ctx.strokeStyle = coltab[1] || "#ffffff"
+    }
     ctx.lineWidth = trackThickness
     ctx.lineCap = 'round'
     ctx.beginPath()
@@ -325,31 +401,34 @@ export function Slider({
 
     // Ratio and filled portion
     const ratio = Math.max(0, Math.min(1, ratioFromValue(currentValue)))
-    if (gradient) {
-      // Degradé along the whole track: dim (base) at the low end → bright (fill)
-      // at the high end. Horizontal runs left→right, vertical runs bottom→top.
-      const g = isHorizontal
-        ? ctx.createLinearGradient(trackX, 0, trackX + trackLength, 0)
-        : ctx.createLinearGradient(0, trackY + trackLength, 0, trackY)
-      g.addColorStop(0, coltab[1] || "#555")
-      g.addColorStop(1, coltab[0] || "#e00")
-      ctx.strokeStyle = g
-    } else {
-      ctx.strokeStyle = coltab[0] || "#e00"
+    // A painted track already says what each value looks like: no filled part over it.
+    if (!painted) {
+      if (gradient) {
+        // Degradé along the whole track: dim (base) at the low end → bright (fill)
+        // at the high end. Horizontal runs left→right, vertical runs bottom→top.
+        const g = isHorizontal
+          ? ctx.createLinearGradient(trackX, 0, trackX + trackLength, 0)
+          : ctx.createLinearGradient(0, trackY + trackLength, 0, trackY)
+        g.addColorStop(0, coltab[1] || "#555")
+        g.addColorStop(1, coltab[0] || "#e00")
+        ctx.strokeStyle = g
+      } else {
+        ctx.strokeStyle = coltab[0] || "#e00"
+      }
+      ctx.lineWidth = trackThickness
+      ctx.lineCap = 'round'
+      ctx.beginPath()
+      if (isHorizontal) {
+        const centerY = trackY + trackThickness / 2
+        ctx.moveTo(trackX, centerY)
+        ctx.lineTo(trackX + trackLength * ratio, centerY)
+      } else {
+        const centerX = trackX + trackThickness / 2
+        ctx.moveTo(centerX, trackY + trackLength * (1 - ratio))
+        ctx.lineTo(centerX, trackY + trackLength)
+      }
+      ctx.stroke()
     }
-    ctx.lineWidth = trackThickness
-    ctx.lineCap = 'round'
-    ctx.beginPath()
-    if (isHorizontal) {
-      const centerY = trackY + trackThickness / 2
-      ctx.moveTo(trackX, centerY)
-      ctx.lineTo(trackX + trackLength * ratio, centerY)
-    } else {
-      const centerX = trackX + trackThickness / 2
-      ctx.moveTo(centerX, trackY + trackLength * (1 - ratio))
-      ctx.lineTo(centerX, trackY + trackLength)
-    }
-    ctx.stroke()
 
     // Triangle knob (equilateral)
     const side = knobSide
@@ -359,7 +438,24 @@ export function Slider({
     ctx.lineWidth = 1
     ctx.beginPath()
 
-    if (isHorizontal) {
+    if (painted) {
+      // Beside the strip, its tip on the strip's edge, so the colour under the value stays visible:
+      // above it pointing down when horizontal, left of it pointing right when vertical.
+      if (isHorizontal) {
+        const tipX = trackX + trackLength * ratio
+        const tipY = trackY - 1
+        ctx.moveTo(tipX, tipY)
+        ctx.lineTo(tipX - side / 2, tipY - h)
+        ctx.lineTo(tipX + side / 2, tipY - h)
+      } else {
+        const tipX = trackX - 1
+        const tipY = trackY + trackLength * (1 - ratio)
+        ctx.moveTo(tipX, tipY)
+        ctx.lineTo(tipX - h, tipY - side / 2)
+        ctx.lineTo(tipX - h, tipY + side / 2)
+      }
+      ctx.closePath()
+    } else if (isHorizontal) {
       const knobX = trackX + trackLength * ratio
       const knobY = trackY + trackThickness / 2
       // Tip at knobX,knobY; base left by h
@@ -388,41 +484,21 @@ export function Slider({
     }
     ctx.fill()
     ctx.stroke()
-  }, [isHorizontal, currentValue, coltab, gradient])
+  }, [isHorizontal, currentValue, coltab, gradient, painted])
 
-  // Resize observer
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-    if (!containerRef.current) return
-    const ro = new ResizeObserver(() => {
-      setupMetrics()
-      draw()
-    })
-    ro.observe(containerRef.current)
-    resizeObserverRef.current = ro
-    return () => {
-      ro.disconnect()
-      resizeObserverRef.current = null
-    }
-  }, [setupMetrics, draw])
-
-  // Redraw when value/props change
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-  }, [currentValue, colors, isHorizontal, pointerSize, setupMetrics, draw])
+  // Size on mount/resize, repaint when what's drawn changes
+  useCanvasPaint(containerRef, setupMetrics, draw)
 
   // Pointer utils
   const getRatioFromPointerAbs = (clientX: number, clientY: number) => {
-    const { left, top } = canvasRef.current!.getBoundingClientRect()
+    const { left, top, scaleX, scaleY } = localBox(canvasRef.current!)
     const { trackX, trackY, trackLength, trackThickness: _trackThickness } = metricsRef.current
     if (isHorizontal) {
-      let x = clientX - left
+      let x = (clientX - left) / scaleX
       x = Math.max(trackX, Math.min(trackX + trackLength, x))
       return (x - trackX) / trackLength
     } else {
-      let y = clientY - top
+      let y = (clientY - top) / scaleY
       y = Math.max(trackY, Math.min(trackY + trackLength, y))
       return 1 - (y - trackY) / trackLength
     }
@@ -487,15 +563,20 @@ export function Slider({
   // drag follows the cursor anywhere and ALWAYS ends on release — even when the
   // button is let go outside the control. (Pointer capture could silently drop
   // the up and leave the slider stuck in a pressed/dragging state.)
+  // The listeners bind once per drag, so they reach this render's handlers through a ref: a new
+  // onChange, limit or range given mid-drag applies to the next move instead of the one the drag
+  // started with.
+  const dragRef = React.useRef({ updateFromPointerAbs, updateFromPointerRel, commit })
+  dragRef.current = { updateFromPointerAbs, updateFromPointerRel, commit }
   React.useEffect(() => {
     if (!dragging) return
     const onMove = (e: PointerEvent) => {
       e.preventDefault()
-      if (tracking === "abs") updateFromPointerAbs(e)
-      else updateFromPointerRel(e)
+      if (tracking === "abs") dragRef.current.updateFromPointerAbs(e)
+      else dragRef.current.updateFromPointerRel(e)
     }
     const onUp = () => {
-      commit()
+      dragRef.current.commit()
       setDragging(false)
     }
     window.addEventListener("pointermove", onMove, { passive: false })
@@ -512,14 +593,14 @@ export function Slider({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dragging, tracking])
 
-  const onWheel = (e: React.WheelEvent) => {
+  useWheelHandler(containerRef, (e) => {
     if (!interactive) return
     e.preventDefault()
     const dir = e.deltaY < 0 ? 1 : -1
     const inc = step || (max - min) / 100
-    setValue(currentValue + dir * inc, true)
+    nudge(dir * inc)
     commit()
-  }
+  })
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!interactive) return
@@ -528,11 +609,11 @@ export function Slider({
     switch (e.key) {
       case "ArrowUp":
       case "ArrowRight":
-        setValue(currentValue + inc, true)
+        nudge(inc)
         break
       case "ArrowDown":
       case "ArrowLeft":
-        setValue(currentValue - inc, true)
+        nudge(-inc)
         break
       case "Home":
         setValue(min, true)
@@ -592,12 +673,11 @@ export function Slider({
       style={{
         cursor: interactive ? "pointer" : undefined,
       }}
-      onPointerDown={onPointerDown}
-      onKeyDown={onKeyDown}
-      onWheel={onWheel}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       {...rest}
+      onPointerDown={composeHandlers(onPointerDownProp, onPointerDown)}
+      onKeyDown={composeHandlers(onKeyDownProp, onKeyDown)}
+      onMouseEnter={chainHandlers(onMouseEnterProp, () => setHover(true))}
+      onMouseLeave={chainHandlers(onMouseLeaveProp, () => setHover(false))}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
       <LockOverlay locked={locked} disabled={disabled} />
@@ -685,6 +765,10 @@ export function SegmentSlider({
   onPlayheadChange,
   showPlayhead = true,
   "aria-label": ariaLabel,
+  onPointerDown: onPointerDownProp,
+  onPointerMove: onPointerMoveProp,
+  onPointerUp: onPointerUpProp,
+  onPointerCancel: onPointerCancelProp,
   ...rest
 }: SegmentSliderProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null)
@@ -838,19 +922,7 @@ export function SegmentSlider({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [start, end, playhead, showPlayhead, coltab, min, max])
 
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-    if (!containerRef.current) return
-    const ro = new ResizeObserver(() => { setupMetrics(); draw() })
-    ro.observe(containerRef.current)
-    return () => ro.disconnect()
-  }, [setupMetrics, draw])
-
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-  }, [start, end, playhead, showPlayhead, colors, min, max, setupMetrics, draw])
+  useCanvasPaint(containerRef, setupMetrics, draw)
 
   // Pick which thumb a clientX lands on. Priority: thumbs within hitRadius > segment body > playhead
   const pickThumb = (clientX: number): Exclude<ActiveThumb, null> => {
@@ -983,6 +1055,13 @@ export function SegmentSlider({
     containerRef.current?.releasePointerCapture(e.pointerId)
   }
 
+  // A cancelled touch ends the drag without counting as a click (the capture is already gone).
+  const onPointerCancel = () => {
+    activeThumbRef.current = null
+    segDragRef.current = null
+    setDragging(false)
+  }
+
   return (
     <div
       data-slot="segment-slider"
@@ -995,10 +1074,11 @@ export function SegmentSlider({
         className
       )}
       style={{ cursor: dragging ? "grabbing" : "pointer" }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
       {...rest}
+      onPointerDown={composeHandlers(onPointerDownProp, onPointerDown)}
+      onPointerMove={composeHandlers(onPointerMoveProp, onPointerMove)}
+      onPointerUp={chainHandlers(onPointerUpProp, onPointerUp)}
+      onPointerCancel={chainHandlers(onPointerCancelProp, onPointerCancel)}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
     </div>

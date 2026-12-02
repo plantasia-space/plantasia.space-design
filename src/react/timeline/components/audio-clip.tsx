@@ -68,7 +68,7 @@ export function AudioClip({ clip, viewport, onSelect, onMove, onTrim, trimHandle
         'h-[calc(100%-16px)]',
         onMove && 'cursor-grab data-[dragging]:cursor-grabbing',
         clip.selected ? 'border-primary' : 'border-primary/25',
-        'bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring',
+        'bg-primary/5 focus-visible:ring-2 focus-visible:ring-highlight',
         className,
       )}
       style={{ left, width, ...style }}

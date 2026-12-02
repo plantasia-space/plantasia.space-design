@@ -76,3 +76,21 @@ export type { QuantizeSelectProps } from './quantize-select'
 
 export { QuantizeMenu } from './quantize-menu'
 export type { QuantizeMenuProps } from './quantize-menu'
+
+export { PianoRoll } from './piano-roll'
+export { SurfaceCaption, SurfaceTitle, SurfaceTitleRow, surfaceCaptionNode, surfaceTitleGroup } from './surface-title'
+export type { SurfaceTitleProps, SurfaceTitleRowProps, SurfaceOption, SurfacePick } from './surface-title'
+export { FoldRow, pickFold, foldStates, splitRoom } from './fold-row'
+export type { FoldRowProps, FoldGroup, FoldState } from './fold-row'
+export type { PianoRollProps, PianoRollTab, PianoRollMode, PianoRollSource } from './piano-roll'
+
+export {
+  AutomationLane,
+  AutomationShapeMenu,
+  EMPTY_AUTOMATION_LANE,
+  insertLaneShape,
+  laneCycle,
+  laneValueAt,
+  shapeRange,
+} from './automation-lane'
+export type { AutomationLaneProps, AutomationLaneValue, AutomationControl, AutomationShapeMenuProps } from './automation-lane'

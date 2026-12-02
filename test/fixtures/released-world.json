@@ -1,0 +1,106 @@
+{
+  "worldId": "68c9188355f3736dcc6a16dd",
+  "release": {
+    "version": 9,
+    "metadata": {
+      "step_one": {
+        "astronomical_body": {
+          "a": 0.0903,
+          "angularSepArcsec": 0.0015192556824873396,
+          "astronomicalBody": "TOI-815 Ab",
+          "decDecimal": -43.83495555555555,
+          "discoveryYear": 2024,
+          "equilibriumTempK": 627.1179008065242,
+          "exoplanetId": "epe:obs:8949",
+          "frequencyCpd": 0.08930757071886967,
+          "lightTravelTimeYr": 193.85734172,
+          "mass": 0.0239,
+          "minimumCosmicLfo": 0.016935361558541213,
+          "raDecimal": 155.871875,
+          "radius": 0.2623,
+          "starName": "TOI-815 A",
+          "stellarLuminosityLsun": 0.2989719186254172,
+          "transitProbabilityPct": 3.9655170542635654,
+          "period": 0
+        },
+        "worldbuilding_roots": {
+          "artisticName": "Miel"
+        },
+        "worldbuilding_elementals": {
+          "fauna": "{\"diversity\":5,\"intelligence\":\"sentient\",\"relationship\":\"worship\"}",
+          "flora": "{\"abundance\":5,\"types\":[\"symbiotic\",\"bioluminescent\"],\"culturalValue\":\"spiritual\"}",
+          "geography": "{\"planetType\":\"Ocean Worlds\",\"terrestrialBiomes\":[],\"freshwaterBiomes\":[\"Rivers\",\"Estuaries\"],\"marineBiomes\":[\"Open Ocean (Pelagic Zone)\",\"Coral Reefs\",\"Coastal / Neritic Zone\"]}",
+          "history": "{\"age\":\"ancient\",\"foundingEvent\":\"consciousness expansion\",\"majorConflict\":\"consciousness integration\"}",
+          "society": "{\"civilization\":\"symbiotic\",\"beliefs\":\"shared consciousness\",\"techLevel\":\"harmony-tech\",\"energy\":\"organic\"}",
+          "styleMatrix": {
+            "x": 0.8179871610332854,
+            "y": -0.015936550160241758
+          }
+        },
+        "worldbuilding_monitor": {
+          "organizationMetrics": {
+            "elemental": {
+              "water": 5,
+              "fire": 45,
+              "earth": 25,
+              "air": 25
+            },
+            "indices": {
+              "geography": {
+                "richness": 97,
+                "balance": 60,
+                "score": 82
+              },
+              "flora": {
+                "richness": 100,
+                "endemism": 50,
+                "score": 50
+              },
+              "fauna": {
+                "trophicEvenness": 100,
+                "score": 100
+              },
+              "society": {
+                "organization": 50,
+                "coherence": 65,
+                "score": 38
+              }
+            },
+            "radar": [
+              {
+                "category": "Geography",
+                "value": 82,
+                "fill": "var(--chart-4)"
+              },
+              {
+                "category": "Flora",
+                "value": 50,
+                "fill": "var(--chart-4)"
+              },
+              {
+                "category": "Fauna",
+                "value": 100,
+                "fill": "var(--chart-5)"
+              },
+              {
+                "category": "Society",
+                "value": 38,
+                "fill": "var(--secondary)"
+              },
+              {
+                "category": "History",
+                "value": 25,
+                "fill": "var(--chart-1)"
+              },
+              {
+                "category": "Narrative",
+                "value": 25,
+                "fill": "var(--primary)"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

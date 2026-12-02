@@ -4,7 +4,14 @@
  * self-contained, and any Tailwind consumer can `@import` this instead of copy-pasting the block.
  * Pairs with tokens.css (the raw custom properties this maps onto Tailwind utility tokens). */
 
-@custom-variant dark (&:is(.dark *));
+/* Dark is the DEFAULT (see tokens.css): `dark:` utilities apply unless <html> explicitly carries
+ * `light`. This MUST match the token selector — if the variant kept keying off `.dark` alone while
+ * the tokens defaulted to dark, a document with no theme class would paint dark surfaces with
+ * light-mode utilities on top. `.dark` stays supported for hosts that pin the class themselves. */
+/* A `light` subtree (below <html>) is light inside a dark document, so `dark:` stops at it — and
+ * starts again under a `.dark` inside that subtree (a dialog that stays dark on a light page), as
+ * the tokens do. Deeper alternations are not supported. */
+@custom-variant dark (&:is(:is(:root:not(.light) *, .dark *):not(.light:not(:root), .light:not(:root) *), .light .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -31,7 +38,7 @@
   --color-divider: var(--divider);
   --color-border-2: var(--border-2);
   --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -44,7 +51,7 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-highlight: var(--sidebar-highlight);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);

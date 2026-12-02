@@ -17,10 +17,6 @@
   border-radius: 0 !important;
 }
 
-.user-square-frame:hover {
-  transform: scale(1.05);
-}
-
 .user-square-frame,
 .user-square-frame * {
   box-shadow: none !important;
@@ -28,7 +24,7 @@
 }
 
 .user-landscape-frame {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
@@ -38,24 +34,19 @@
   position: relative;
   border-radius: 0;
   border: none;
-  background: linear-gradient(135deg, var(--background) 0%, var(--muted) 100%);
+  /* No background of its own: the frame is the shape, the surface it sits on (or the app's own
+     fill) shows through. It used to paint a gradient to --muted, a grey wash on any theme whose
+     muted is not the background — and, unlayered, it beat every bg-* utility an app set. */
   overflow: hidden;
   transition: all 0.3s ease;
 }
 
-.track-square-frame:hover {
-  transform: scale(1.05);
-}
-
 .collection-square-frame {
   clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-  border: 3px solid var(--chart-1);
+  /* No border: a diamond clip only meets the box at its four tips, so a border never draws an
+     outline. It painted a coloured sliver at each tip instead. */
+  border: none;
   background: radial-gradient(circle at center, var(--background) 0%, var(--muted) 70%);
-  transition: transform 0.3s ease;
-}
-
-.collection-square-frame:hover {
-  transform: scale(1.05);
 }
 
 .diamond-frame {
@@ -69,24 +60,13 @@
   position: relative;
 }
 
-.diamond-wrapper::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--chart-1);
-  clip-path: inherit;
-  pointer-events: none;
-}
-
 .orbiter-square-frame {
   clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%);
   border: none;
   animation: orbiter-glow 3s ease-in-out infinite alternate;
-  transition: transform 0.3s ease;
 }
 
 .orbiter-square-frame:hover {
-  transform: scale(1.05);
   animation-play-state: paused;
 }
 
@@ -100,7 +80,7 @@
 }
 
 .entangled-world-square-frame {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   border: 2px solid var(--destructive);
   background:
     linear-gradient(45deg, var(--background) 25%, transparent 25%),
@@ -112,18 +92,9 @@
   transition: all 0.3s ease;
 }
 
-.entangled-world-square-frame:hover {
-  transform: scale(1.05);
-}
-
 .entangledworld-adaptive-frame {
   clip-path: circle(50% at 50% 50%);
   overflow: hidden;
-  transition: transform 0.3s ease;
-}
-
-.entangledworld-adaptive-frame:hover {
-  transform: scale(1.05);
 }
 
 .hexagon-mask,
@@ -154,8 +125,55 @@
 }
 
 .entity-mini-card-orbiter.orbiter-square-frame:hover {
-  transform: scale(1.05);
   animation-play-state: paused;
+}
+
+/* The corner card. The card itself stays transparent — it sits on whatever background it lands on,
+ * and its only mark is the four brackets, muted and revealed on hover. No fill and no box-shadow:
+ * a shadow on a transparent card would paint a rectangle in mid-air where there is no card edge.
+ * Colour and geometry come from the --corner-card-* tokens, which flip with the theme like every
+ * other token in the package; this file owns only what Tailwind utilities can't express: the corner
+ * reveal, and the promise that a card never presses like a button. */
+.ps-corner-card {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.ps-corner-card [data-corner-frame] {
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+
+/* focus-within so keyboard users get the same reveal as a pointer hover. */
+.ps-corner-card:hover [data-corner-frame],
+.ps-corner-card:focus-within [data-corner-frame] {
+  opacity: 1;
+}
+
+/* Touch devices have no hover to reveal anything, so the brackets simply stay on there. */
+@media (hover: none) {
+  .ps-corner-card [data-corner-frame] {
+    opacity: 1;
+  }
+}
+
+/* Corners that carry meaning — a focus or selection marker, a drop target, a validation state —
+ * opt out of the reveal and stay on. Without this they can be unreachable rather than merely
+ * hidden: a card that is `pointer-events: none`, or that has no focusable child, never receives
+ * hover or focus at all, so the brackets would never appear on a pointer device. */
+.ps-corner-card[data-corners="always"] [data-corner-frame] {
+  opacity: 1;
+}
+
+/* It's a card, not a button — nothing moves on press, even inside a pressable ancestor. */
+.ps-corner-card:active {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-corner-card [data-corner-frame] {
+    transition: none;
+  }
 }
 
 /* Loading state — self-contained pulse (matches Tailwind's animate-pulse curve
@@ -186,8 +204,7 @@
 }
 
 /* Reduced motion: halt the looping frame animations defined in this file —
-   the orbiter-glow brightness pulse and the ps-frame-pulse loading shimmer. The hover
-   `transform: scale(1.05)` transitions stay (they convey interaction, not flourish).
+   the orbiter-glow brightness pulse and the ps-frame-pulse loading shimmer.
    Co-located with the @keyframes above so this list can't drift from them. */
 @media (prefers-reduced-motion: reduce) {
   .orbiter-square-frame,

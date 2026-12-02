@@ -5,8 +5,18 @@ import * as RechartsPrimitive from "recharts"
 
 import { cn } from "./utils"
 
-// Format: { THEME_NAME: CSS_SELECTOR }
-const THEMES = { light: "", dark: ".dark" } as const
+// Format: { THEME_NAME: CSS_SELECTOR } — the ancestor prefix each theme's chart vars are scoped to.
+//
+// These MUST track the token law in tokens.css: dark is the default, light is an explicit `light`
+// class. Light used to be the empty prefix — i.e. unscoped — so its chart colours applied to every
+// document that had not said otherwise. With bare `:root` now resolving dark, that left charts
+// painting their LIGHT palette on a dark page.
+//
+// Both prefixes are wrapped so they stay ONE compound selector: the emitted rule is
+// `${prefix} [data-chart=…]`, so a bare comma would split it and leak the vars onto `:root` itself.
+// `:is()` also keeps the modes mutually exclusive — under `.light` the dark prefix matches nothing,
+// so its higher specificity never comes into play.
+const THEMES = { light: ".light", dark: ":is(:root:not(.light), .dark)" } as const
 
 export type ChartConfig = {
   [k in string]: {

@@ -1,6 +1,6 @@
 {
   "name": "plantasia.space-design",
-  "version": "0.22.11",
+  "version": "0.98.0",
   "description": "Shared design system for plantasia.space — design tokens, base styles, and React UI components. React-first, framework-agnostic: no Next.js, SSR-only, or bundler assumptions.",
   "license": "MIT",
   "type": "module",
@@ -9,13 +9,16 @@
   ],
   "files": [
     "src/**/*",
-    "dist/**/*"
+    "dist/**/*",
+    "FONT-LICENSES.md",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
     "./tokens.css": "./src/tokens.css",
     "./index.css": "./src/index.css",
     "./styles/*": "./src/styles/*",
     "./styles.css": "./dist/styles.css",
+    "./components.css": "./dist/components.css",
     "./react": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
@@ -33,9 +36,50 @@
       "types": "./dist/arrow/index.d.ts",
       "import": "./dist/arrow/index.js"
     },
+    "./react/module-components": {
+      "types": "./dist/module-components/index.d.ts",
+      "import": "./dist/module-components/index.js"
+    },
+    "./react/module-drawer": {
+      "types": "./dist/module-components/module-drawer.d.ts",
+      "import": "./dist/module-components/module-drawer.js"
+    },
+    "./react/kingdoms": {
+      "types": "./dist/kingdoms.d.ts",
+      "import": "./dist/kingdoms.js"
+    },
     "./react/timeline": {
       "types": "./dist/timeline/index.d.ts",
       "import": "./dist/timeline/index.js"
+    },
+    "./dna": {
+      "types": "./dist/dna-core.d.ts",
+      "import": "./dist/dna-core.js"
+    },
+    "./dna-pictures": {
+      "types": "./dist/dna-pictures.d.ts",
+      "import": "./dist/dna-pictures.js"
+    },
+    "./loaders": {
+      "types": "./dist/loaders-core.d.ts",
+      "import": "./dist/loaders-core.js"
+    },
+    "./react/dna": {
+      "types": "./dist/dna/index.d.ts",
+      "import": "./dist/dna/index.js"
+    },
+    "./anatomy": {
+      "types": "./dist/anatomy-runtime.d.ts",
+      "import": "./dist/anatomy-runtime.js"
+    },
+    "./anatomy/build": {
+      "types": "./dist/anatomy-build.d.ts",
+      "import": "./dist/anatomy-build.js"
+    },
+    "./anatomy/iso.css": "./src/anatomy/iso.css",
+    "./react/anatomy": {
+      "types": "./dist/anatomy/index.d.ts",
+      "import": "./dist/anatomy/index.js"
     },
     "./react/timeline/*": {
       "types": "./dist/timeline/*.d.ts",
@@ -51,24 +95,33 @@
     },
     "./components.json": "./src/react/components.generated.json"
   },
+  "bin": {
+    "ps-anatomy": "dist/anatomy-cli.js"
+  },
   "scripts": {
     "build": "npm run components:generate && npm run theme:generate && npm run clean:dist && tsup && npm run css:build",
     "clean:dist": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "css:build": "tailwindcss -i src/styles/_build.css -o dist/styles.css --minify",
+    "css:build": "tailwindcss -i src/styles/_build.css -o dist/styles.css --minify && tailwindcss -i src/styles/_build-components.css -o dist/components.css --minify",
     "watch": "tsup --watch & tailwindcss -i src/styles/_build.css -o dist/styles.css --watch",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.anatomy.json",
     "icons:generate": "node scripts/generate-icons.mjs",
     "components:generate": "node scripts/generate-components.mjs",
     "components:check": "node scripts/generate-components.mjs --check",
     "theme:generate": "node scripts/generate-themes.mjs",
+    "fonts:generate": "python3 scripts/generate-fonts.py src/theme/source/fonts.source.js src/styles/fonts src/styles/fonts.css",
+    "fonts:previews": "python3 scripts/generate-font-previews.py src/theme/source/fonts.source.js src/styles/fonts src/styles/font-previews.css",
     "theme:check": "node scripts/generate-themes.mjs --check",
-    "test": "esbuild test/svg-transform.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/icon-test.mjs && node node_modules/.cache/icon-test.mjs && esbuild test/icon-resolve.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/icon-resolve-test.mjs && node node_modules/.cache/icon-resolve-test.mjs && esbuild test/timeline.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/timeline-test.mjs && node node_modules/.cache/timeline-test.mjs",
+    "theme:entity-colours": "node scripts/derive-entity-colours.mjs",
+    "test": "npm run test:icons && npm run test:react",
     "guard": "npm run build && node test/peer-dep-guard.mjs && node test/tree-shake-tracks.mjs",
     "test:guard": "node test/peer-dep-guard.mjs && node test/tree-shake-tracks.mjs",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test:icons": "esbuild test/svg-transform.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/icon-test.mjs && node node_modules/.cache/icon-test.mjs && esbuild test/icon-resolve.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/icon-resolve-test.mjs && node node_modules/.cache/icon-resolve-test.mjs && esbuild test/timeline.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/timeline-test.mjs && node node_modules/.cache/timeline-test.mjs && esbuild test/dna.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/dna-test.mjs && node node_modules/.cache/dna-test.mjs && esbuild test/dna-release.test.ts --bundle --format=esm --platform=node --loader:.json=json --outfile=node_modules/.cache/dna-release-test.mjs && node node_modules/.cache/dna-release-test.mjs && esbuild test/anatomy.test.ts --bundle --format=esm --platform=node --outfile=node_modules/.cache/anatomy-test.mjs && node node_modules/.cache/anatomy-test.mjs",
+    "test:react": "vitest run",
+    "test:react:watch": "vitest"
   },
   "peerDependencies": {
-    "entangled-worlds-orbiters-shared": "^1.2.1 || ^2.0.0",
+    "entangled-worlds-orbiters-shared": "^2.13.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0",
     "react": ">=18",
     "react-hook-form": ">=7.62"
   },
@@ -107,7 +160,9 @@
     "cmdk": "^1.1.1",
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.18.0",
+    "qr-code-styling": "^1.9.2",
     "react-day-picker": "^9.14.0",
+    "react-easy-crop": "^5.4.2",
     "recharts": "^2.15.4",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.0.0",
@@ -115,13 +170,20 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.1",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^20.19.43",
     "@types/react": "^19.1.0",
-    "entangled-worlds-orbiters-shared": "^1.2.1",
-    "react": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "entangled-worlds-orbiters-shared": "^4.0.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "react-hook-form": "^7.78.0",
     "tailwindcss": "^4.3.1",
     "tsup": "^8.4.0",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.7"
   },
   "repository": {
     "type": "git",

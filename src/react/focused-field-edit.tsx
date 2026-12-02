@@ -26,7 +26,7 @@ import { cn } from './utils'
 // is used directly — not the <Input> component — so the body can hold a ref for focus + select-all.
 const FIELD_CLASS = cn(
   'flex w-full rounded-md border border-input bg-background px-3 py-2 text-base shadow-sm',
-  'placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+  'placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-highlight',
 )
 
 export interface FocusedFieldEditRequest {

@@ -1,0 +1,96 @@
+/* FloatingDock: fixed in a corner; what it holds stacks away from the edge it sits on. */
+.ps-floating-dock {
+  --floating-dock-inset: 16px;
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  gap: 10px;
+}
+.ps-floating-dock[data-dock-corner^='top'] {
+  top: calc(var(--floating-dock-inset) + var(--floating-dock-top, 0px) + env(safe-area-inset-top, 0px));
+  flex-direction: column;
+}
+.ps-floating-dock[data-dock-corner^='bottom'] {
+  bottom: calc(var(--floating-dock-inset) + var(--floating-dock-bottom, 0px) + env(safe-area-inset-bottom, 0px));
+  flex-direction: column-reverse;
+}
+.ps-floating-dock[data-dock-corner$='left'] {
+  left: calc(var(--floating-dock-inset) + env(safe-area-inset-left, 0px));
+  align-items: flex-start;
+}
+.ps-floating-dock[data-dock-corner$='right'] {
+  right: calc(var(--floating-dock-inset) + env(safe-area-inset-right, 0px));
+  align-items: flex-end;
+}
+.ps-floating-dock[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+.ps-floating-dock [data-floating-dock-handle] {
+  cursor: grab;
+  touch-action: none;
+}
+/* placement="free": the handle stays where it was dropped, kept on screen and clear of the edges'
+   clearances (a header, a bottom bar), even after the window shrinks. */
+.ps-floating-dock[data-dock-free][data-dock-corner^='top'] {
+  top: clamp(
+    calc(var(--floating-dock-inset) + var(--floating-dock-top, 0px) + env(safe-area-inset-top, 0px)),
+    var(--floating-dock-y),
+    calc(100dvh - var(--floating-dock-bottom, 0px) - 88px)
+  );
+}
+.ps-floating-dock[data-dock-free][data-dock-corner^='bottom'] {
+  bottom: clamp(
+    calc(var(--floating-dock-inset) + var(--floating-dock-bottom, 0px) + env(safe-area-inset-bottom, 0px)),
+    var(--floating-dock-y),
+    calc(100dvh - var(--floating-dock-top, 0px) - 88px)
+  );
+}
+.ps-floating-dock[data-dock-free][data-dock-corner$='left'] {
+  left: clamp(calc(var(--floating-dock-inset) + env(safe-area-inset-left, 0px)), var(--floating-dock-x), calc(100vw - 88px));
+}
+.ps-floating-dock[data-dock-free][data-dock-corner$='right'] {
+  right: clamp(calc(var(--floating-dock-inset) + env(safe-area-inset-right, 0px)), var(--floating-dock-x), calc(100vw - 88px));
+}
+/* At home (`home` + a FloatingDockHome on screen): the handle sits exactly over the home, measured
+   from the quarter's edges, with no inset or clamp of its own. */
+.ps-floating-dock[data-dock-home][data-dock-corner^='top'] {
+  top: var(--floating-dock-home-y);
+}
+.ps-floating-dock[data-dock-home][data-dock-corner^='bottom'] {
+  bottom: var(--floating-dock-home-y);
+}
+.ps-floating-dock[data-dock-home][data-dock-corner$='left'] {
+  left: var(--floating-dock-home-x);
+}
+.ps-floating-dock[data-dock-home][data-dock-corner$='right'] {
+  right: var(--floating-dock-home-x);
+}
+/* The home: an empty box the dock pins its handle over. Away, it shows a dot that calls it back. */
+.ps-floating-dock-home {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.ps-floating-dock-home-return {
+  pointer-events: auto;
+  width: 66%;
+  height: 66%;
+  border: 0;
+  padding: 0;
+  border-radius: 9999px;
+  /* currentColor where the page has no theme tokens (a host's own sidebar). */
+  background: color-mix(in oklab, var(--foreground, currentColor) 18%, transparent);
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.ps-floating-dock-home-return:hover,
+.ps-floating-dock-home-return:focus-visible {
+  background: color-mix(in oklab, var(--foreground, currentColor) 30%, transparent);
+}
+/* The stand-in home in the default corner: only its dot takes the pointer. */
+.ps-floating-dock-stand-in {
+  pointer-events: none;
+}

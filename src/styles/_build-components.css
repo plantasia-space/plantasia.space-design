@@ -1,0 +1,8 @@
+/* Build input for dist/components.css: the same components as dist/styles.css, WITHOUT Tailwind's
+ * preflight reset. For a site that keeps its own look (the docs): styles.css would reset its lists,
+ * images and margins on every page. The components then rely on the site, or a reset scoped to
+ * where they render, for the few preflight defaults they assume (border style, box sizing). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./_parts.css";

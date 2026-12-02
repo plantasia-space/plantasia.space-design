@@ -108,7 +108,7 @@ export function DownbeatMarker({
             aria-valuemax={Math.round(vp.durationSec)}
             aria-valuenow={Math.round(shownSec * 100) / 100}
             className={cn(
-              'pointer-events-auto absolute top-0 -left-2 flex h-4 w-4 cursor-grab touch-none items-start justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'pointer-events-auto absolute top-0 -left-2 flex h-4 w-4 cursor-grab touch-none items-start justify-center outline-none focus-visible:ring-2 focus-visible:ring-highlight',
               drag.dragging && 'cursor-grabbing',
             )}
           >

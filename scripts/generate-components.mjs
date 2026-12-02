@@ -35,7 +35,10 @@ const srcRoot = join(root, 'src');
 const ENTRIES = [
   { file: join(root, 'src/react/index.ts'), subpath: 'plantasia.space-design/react' },
   { file: join(root, 'src/react/arrow/index.ts'), subpath: 'plantasia.space-design/react/arrow' },
+  { file: join(root, 'src/react/module-components/index.ts'), subpath: 'plantasia.space-design/react/module-components' },
   { file: join(root, 'src/react/timeline/index.ts'), subpath: 'plantasia.space-design/react/timeline' },
+  { file: join(root, 'src/react/dna/index.ts'), subpath: 'plantasia.space-design/react/dna' },
+  { file: join(root, 'src/react/anatomy/index.ts'), subpath: 'plantasia.space-design/react/anatomy' },
 ];
 
 // ── TS program ───────────────────────────────────────────────────────────────
@@ -120,17 +123,38 @@ function describeType(type) {
   return { kind: 'other', type: s };
 }
 
+/**
+ * A union of prop shapes (a component with modes) only exposes the props every member shares, which
+ * would drop each mode's own props from the manifest. The shared ones stay exactly as the union reads
+ * them; a prop only some members declare is added after them, optional — no single mode is the whole
+ * contract, so the union as a whole never requires it.
+ */
+function propsOf(paramType) {
+  const shared = paramType.getProperties().map((sym) => ({ sym, optional: false }));
+  if (!paramType.isUnion()) return shared;
+  const seen = new Set(shared.map(({ sym }) => sym.getName()));
+  const modeOnly = [];
+  for (const member of paramType.types) {
+    for (const sym of member.getProperties()) {
+      if (seen.has(sym.getName())) continue;
+      seen.add(sym.getName());
+      modeOnly.push({ sym, optional: true });
+    }
+  }
+  return [...shared, ...modeOnly];
+}
+
 function extractProps(componentDecl, paramType) {
   const own = [];
   const variants = [];
-  for (const sym of paramType.getProperties()) {
+  for (const { sym, optional: optionalInUnion } of propsOf(paramType)) {
     const decls = sym.declarations || [];
     // Inherited DOM / Radix passthrough — summarized by forwardsTo, not listed.
     if (decls.length && decls.every((d) => inNodeModules(d.getSourceFile().fileName))) continue;
     const loc = decls[0] || componentDecl;
     const t = checker.getTypeOfSymbolAtLocation(sym, loc);
     const desc = describeType(t);
-    const optional = !!(sym.flags & ts.SymbolFlags.Optional);
+    const optional = optionalInUnion || !!(sym.flags & ts.SymbolFlags.Optional);
     const doc = ts.displayPartsToString(sym.getDocumentationComment(checker)).replace(/\s+/g, ' ').trim();
     const name = sym.getName();
     if (desc.kind === 'enum') {
@@ -291,10 +315,14 @@ for (const n of sortedNames) {
 }
 
 // Date stamp: this is a plain node script (not a workflow), so Date is allowed.
-const version = new Date().toISOString().slice(0, 10);
+// The stamp says when the manifest last CHANGED: when everything but the date
+// matches the committed file, the committed date stays. Otherwise every build
+// rewrites the file and `--check` fails on any day after the last commit.
+const today = new Date().toISOString().slice(0, 10);
+const jsonOut = join(srcRoot, 'react/components.generated.json');
 
 const manifest = {
-  version,
+  version: today,
   conventions: {
     model:
       'Generated from the TypeScript component sources (the source of truth). `slot` is the data-slot attribute. `variants` are string-literal-union props (cva variant/size + inline unions) with their options and cva default. `props` are package-OWNED props only — inherited DOM/Radix props are summarized by `forwardsTo`, not listed. `compoundGroups` lists modules that export more than one component (the composition families).',
@@ -303,6 +331,17 @@ const manifest = {
   components: sortedComponents,
   compoundGroups,
 };
+try {
+  const committed = JSON.parse(readFileSync(jsonOut, 'utf8'));
+  if (
+    typeof committed.version === 'string' &&
+    JSON.stringify({ ...committed, version: today }) === JSON.stringify(manifest)
+  ) {
+    manifest.version = committed.version;
+  }
+} catch {
+  // No committed manifest yet (or unreadable): stamp today.
+}
 
 // --check: fail (exit 1) if the committed output is stale, instead of writing.
 // Used by `npm run components:check` so CI catches a forgotten regenerate
@@ -327,7 +366,6 @@ function emit(path, content) {
   writeFileSync(path, content);
 }
 
-const jsonOut = join(srcRoot, 'react/components.generated.json');
 emit(jsonOut, JSON.stringify(manifest, null, 2) + '\n');
 
 const tsOut = join(srcRoot, 'react/components.generated.ts');

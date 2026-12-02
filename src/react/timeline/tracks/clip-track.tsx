@@ -227,7 +227,7 @@ function EditableName({ name, onRename, icon }: { name: string; onRename?: (name
         onPointerDown={(e) => e.stopPropagation()}
         // Opt back into text selection — the timeline marquee surface is select-none, but the rename
         // field must allow selecting/editing its text.
-        className="w-full min-w-0 select-text rounded-sm border border-input bg-background px-1 text-xs outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="w-full min-w-0 select-text rounded-sm border border-input bg-background px-1 text-xs outline-none focus-visible:ring-1 focus-visible:ring-highlight"
         aria-label="Track name"
       />
     )

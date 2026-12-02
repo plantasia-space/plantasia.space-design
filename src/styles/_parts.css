@@ -1,0 +1,12 @@
+/* What both bundles hold besides Tailwind itself (see _build.css). Not shipped directly. */
+@source "../react";
+@import "../tokens.css";
+@import "./theme.css";
+@import "./effects.css";
+@import "./entity-frames.css";
+@import "../react/numeric-keyboard/numeric-keyboard.css";
+@import "../react/chat-rail/chat-rail.css";
+@import "../react/orchidea-chat/orchidea-chat.css";
+@import "../react/orchidea/orchidea.css";
+@import "../react/floating-dock.css";
+@import "../react/module-components/module-corners.css";

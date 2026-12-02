@@ -7,18 +7,23 @@ npm package: design tokens, base styles, brand effects, React UI components, ico
 and a composable timeline kit, shared by every Plantasia Space frontend. React-first,
 framework-agnostic — no Next.js, SSR-only, or package-manager assumptions.
 
-![The playground — the component kit with live themes from the design-config API](docs/playground.gif)
+It is the look of [plantasia.space](https://plantasia.space), [Orbiters](https://github.com/plantasia-space/orbiters) and [Entangled Worlds](https://github.com/plantasia-space/entangled-worlds).
+
+<p align="center">
+  <img src="docs/playground-loaders.jpg" alt="The playground, the developer UI kit: loaders and orbs, the four plant loaders in the orbiter colour" width="720" />
+</p>
 
 ## What's inside
 
 | Path | What |
 |---|---|
-| `src/tokens.css` | All design tokens as plain CSS custom properties (light + `.dark`). Zero-build consumption. |
+| `src/tokens.css` | All design tokens as plain CSS custom properties (dark by default, light under `.light`). Zero-build consumption. |
 | `src/styles/fonts.css` | Brand webfonts: Orbit (titles), Inter (body), JetBrains Mono. |
 | `src/styles/base.css` | Portable base styles (backgrounds, type, cursors, scrollbars). |
 | `src/styles/effects.css` | Brand interactions: corner-bracket hovers, tab legs, segmented groups, filter rings, glass surfaces, motion. |
 | `src/styles/entity-frames.css` | Entity shapes: circle (xPlorer), square (Track), diamond (Collection), hexagon (Orbiter), bordered rect (Entangled World). |
 | `src/index.css` | Everything-in barrel import. |
+| `src/anatomy/` | Anatomy figures: the isometric figure kit (geometry, tones, `iso.css`), the machine's parts (one drawing per entity), the stage helpers (entity colours from `--ps-entity-*`, decks, perches, taps), the writer, the page runtime, and the `ps-anatomy` checks. See [Anatomy figures](#anatomy-figures). |
 | `src/react/` | The React component library (buttons through drawers, `arrow/` parameter controls, `icons/`, `timeline/` kit). Built with Radix primitives + cva variants; every component self-describes in the generated manifest. |
 | `playground/` | Vite + React app: the developer UI kit (`cd playground && npm i && npm run dev` → http://localhost:5180). |
 | `src/react/components.generated.{json,ts}` | *Generated* component manifest — every component's slot, variants, owned props, composition. The self-describing layer for CLIs / generators. See `docs/COMPONENT-MANIFEST.md`. |
@@ -60,15 +65,28 @@ file first:
 ```css
 @import 'tailwindcss';
 @import 'plantasia.space-design/tokens.css';
+@import 'plantasia.space-design/styles/theme.css'; /* or copy its @custom-variant dark */
 /* app-local @theme inline { --color-background: var(--background); … } */
 ```
 
-When the React components land, Tailwind hosts also add
+Importing the tokens alone is no longer enough: the `dark:` variant must use the SAME selector as
+the token block (`&:is(:root:not(.light) *, .dark *)`). A host still compiling `dark:` against a
+bare `.dark` rule — or against Tailwind's default `prefers-color-scheme` — will render dark
+surfaces with light-mode component states on a document that carries no theme class.
+
+Tailwind hosts that use the React components also add
 `@source "../node_modules/plantasia.space-design";` so component classes generate.
 
 ### Theming contract
 
-- Light is the default; dark ships as a `.dark` class on `<html>` (or any subtree).
+<p align="center">
+  <img src="docs/playground-tokens.jpg" alt="The playground: brand primitives, entity accents and theme semantic colors, with the theme and font pickers on top" width="720" />
+</p>
+
+- **Dark is the default.** A document with NO theme class renders dark. Light is an explicit
+  opt-in: put `light` on `<html>`. `.dark` still works for hosts that pin the mode themselves.
+  (This inverted in the release that made `:root` dark — light used to be the unscoped default,
+  which meant any moment before a theme class was written painted the page white.)
 - Hosts may override any token at runtime by writing the custom property —
   this is how the root app's theme-config and EW Studio's `studioTheme.js` already
   work. Brand primitives to override first: `--xplorer-col-1`, `--xplorer-col-2`;
@@ -76,6 +94,14 @@ When the React components land, Tailwind hosts also add
 - Fonts: hosts may keep loading the same Google Fonts via `<link>` in their own
   head (as the Next.js app does) instead of `styles/fonts.css` — token names are
   the contract, not the loader.
+
+### Event handlers on the arrow controls
+
+Knob, Slider, SegmentSlider, Switch, Multislider and Param run an `onPointerDown`, `onKeyDown`,
+`onClick` (etc.) you pass **alongside** their own, never instead of it: yours runs first, then the
+control's. Call `e.preventDefault()` in yours to skip the control's own handling of that event.
+Ending a drag and tracking hover always run. (Before 0.78 a handler you passed replaced the
+control's own, which broke dragging and keys.)
 
 ## The extraction law — extract ⇒ migrate-back, always
 
@@ -128,6 +154,44 @@ options, or own props), run `npm run components:generate` to refresh the committ
 manifest in your PR. `npm run components:check` fails if it's stale. See
 [`docs/COMPONENT-MANIFEST.md`](docs/COMPONENT-MANIFEST.md).
 
+## Contextual hints
+
+`TooltipProvider` waits 1000 ms for pointer hover and opens immediately on keyboard focus.
+`TooltipConfigProvider` can disable automatic hints without changing accessible control names.
+Escape and activation dismiss a hint; it stays dismissed until the trigger is left or loses focus.
+Touch taps keep the control's normal action. Put longer explanations and links in an explicit
+`Popover`, and keep essential instructions visible without a tooltip.
+
+`ControlHint` applies the same policy to existing DOM or canvas controls that cannot be wrapped
+in `TooltipTrigger`. Supply a live `getText` function and a themed `getContainer` when needed;
+call `setEnabled`, `refresh` when visible copy changes, and `dispose` when the control is removed.
+The binding owns its timers, accessible description, hoverable surface and event cleanup.
+
+## Anatomy figures
+
+Live isometric figures: one object drawn as hardware, moved by the page. A figure is built by a
+script in the app that shows it (what is drawn, and what it means, stays with the app) and the
+library supplies everything generic:
+
+| Import | Side | What |
+|---|---|---|
+| `plantasia.space-design/anatomy/build` | Node (build script) | `k` (the kit), `G` (lathe geometry), tubes, `scene()` and the parts, `stage()` (entity colours, decks, perches, tap targets), `buildFigures(import.meta.url, figures)` and `emit()` (a picture per theme + `<name>.json`), `kitSource()` |
+| `plantasia.space-design/anatomy` | Browser | `mount(root, scene, hooks)`: moves a built figure, reports taps and machine events, moves slower under reduced motion, stops off screen (and holds at rest on a page marked `data-anatomy-still`, as the CLI's `--reduced` does). No React, no sound. |
+| `plantasia.space-design/react/anatomy` | React | `AnatomyFigure` (picture first, then live; narrow arrangement; events only while on screen) and `useAnatomyModule` for figures built as one module |
+| `plantasia.space-design/anatomy/iso.css` | CSS | The kit's tones for figures inlined in a page |
+
+Build and check from any repo (Node 20.10+ and Chrome; a `.ts` script runs on the repo's own
+`typescript`):
+
+```bash
+npx ps-anatomy run figures/<name>/build.ts --preview   # writes the figure, and preview pages beside the script
+npx ps-anatomy check figures/<name>                     # the line check, every preview, dark and light: must be 0
+npx ps-anatomy capture figures/<name>/preview-<name>-dark.html --reduced --out shot.png
+```
+
+The house rules and the method live in the shared `ps-anatomy` skill. The kit started from
+Anatomy (MIT, © 2026 Ryan): see `src/anatomy/LICENSE-anatomy` and THIRD-PARTY-NOTICES.md.
+
 ## Local testing — link before publishing
 
 A change is proven inside a real consuming app before it ships. With a consumer
@@ -143,8 +207,9 @@ unaffected); the install symlinks `node_modules/plantasia.space-design` to this
 folder, so package edits show up in the app's dev server live. Re-run the command
 after a fresh `npm install` in the app (a clean install drops the unlisted link).
 
-Publishing is a deliberate, separate step: `npm publish` (public npm, unscoped),
-then consumers bump to the new semver version.
+Publishing is a deliberate, separate step: bump `version` in `package.json` and merge
+to `main`. CI runs the checks and publishes any version that is not on npm yet
+(`.github/workflows/publish.yml`); consumers then bump to the new semver version.
 
 ## Consumers
 
@@ -165,4 +230,4 @@ then consumers bump to the new semver version.
 [MIT](LICENSE) © Plantasia Space.
 
 Component provenance: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) (shadcn/ui-derived
-components under MIT).
+components under MIT; the anatomy figure kit, from Anatomy, under MIT).

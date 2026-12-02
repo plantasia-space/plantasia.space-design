@@ -8,6 +8,7 @@ import { quantizeStepBeats, QUANTIZE_PRESETS, SNAP_PRESETS } from '../src/react/
 import { reorderTargetIndex, reorderShift, moveItem } from '../src/react/timeline/reorder';
 import { deriveTracks, groupElementsByTrack, flatPaintOrder, visualKindFor } from '../src/react/timeline/track-model';
 import { subscribeBeatTimeline } from '../src/react/timeline/hooks/sync-fanout';
+import { inSelection } from '../src/react/timeline/components/automation-lane';
 import { decimatePeaks, buildPeakLevels, selectPeakLevel, peaksFromWaveformData } from '../src/react/timeline/peaks';
 import { Transport, VirtualClockBackend } from 'entangled-worlds-orbiters-shared/clock';
 import { MusicalProjection } from 'entangled-worlds-orbiters-shared/clock/musical';
@@ -182,6 +183,18 @@ assert(bt.onChange === original, 'fanout: original handler restored when last co
 bt.onChange?.();
 assert(appChanges === 3 && a === 1 && b === 2, 'fanout: after teardown only the app handler runs');
 
+{
+  // A handler the app sets while a consumer is subscribed is newer than the one the fanout
+  // captured: the last unsubscribe must leave it in place, not restore the stale original.
+  const bt2 = { onChange: () => {}, onPeerTransport: null } as unknown as BeatTimeline;
+  const off = subscribeBeatTimeline(bt2, () => {}, () => {});
+  const newer = () => {};
+  bt2.onChange = newer;
+  off();
+  assert(bt2.onChange === newer, 'fanout: a handler set after subscribing survives the last unsubscribe');
+  assert(bt2.onPeerTransport === null, 'fanout: an untouched field is still restored');
+}
+
 // ── peaks: decimation + zoom pyramid (the Peaks.js stand-in) ─────────────────
 {
   const ramp = Array.from({ length: 100 }, (_, i) => i / 99); // 0 → 1
@@ -247,6 +260,15 @@ assert(appChanges === 3 && a === 1 && b === 2, 'fanout: after teardown only the 
   // flatPaintOrder: track order primary, intra order secondary
   const flat = flatPaintOrder({ tracks: [{ id: 'top', kind: 'text' }, { id: 'bot', kind: 'shape' }], trackIdByElement: { a: 'top', b: 'top', c: 'bot' }, intraOrderIds: ['b', 'a', 'c'] });
   assert(flat.join(',') === 'b,a,c', 'paint: track order first, then intra-track z-stack');
+}
+
+// ── envelope selection ──────────────────────────────────────────────────────
+{
+  const linked = { keyframes: [], shape: 'line' as const, linked: true }
+  const own = { keyframes: [], shape: 'line' as const, linked: false, lengthBeats: 6 }
+  assert(inSelection(linked, { from: 2, to: 4 }, 3) && !inSelection(linked, { from: 2, to: 4 }, 5), 'a linked lane: its points in the selected beats')
+  assert(inSelection(own, { from: 7, to: 9 }, 2), 'its own length: a point at 2 is selected by its repeat at 8')
+  assert(!inSelection(own, { from: 7, to: 9 }, 4), 'its own length: a point at 4 repeats at 10, outside 7 – 9')
 }
 
 if (failed) {

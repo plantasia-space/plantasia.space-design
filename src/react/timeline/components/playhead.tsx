@@ -96,7 +96,7 @@ export function Playhead({ transport, viewport, knob = true, onScrub, className,
             aria-valuenow={Math.round(positionSec)}
             className={cn(
               // Sits at the lane top (not above it) so it never overlaps the ruler row's seek band.
-              'pointer-events-auto absolute top-0 -left-2 flex h-4 w-4 cursor-grab touch-none items-start justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'pointer-events-auto absolute top-0 -left-2 flex h-4 w-4 cursor-grab touch-none items-start justify-center outline-none focus-visible:ring-2 focus-visible:ring-highlight',
               scrub.dragging && 'cursor-grabbing',
             )}
           >

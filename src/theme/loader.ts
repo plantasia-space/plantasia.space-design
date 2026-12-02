@@ -1,23 +1,19 @@
-// Optional CDN hot-update loader for the theme catalog. Mirrors the IconProvider pattern: the
-// library ships the BAKED catalog (themeCatalog) as the offline/SSR/first-paint default, and this
-// loader fetches a newer versioned catalog JSON from the herbarium CDN so colors/presets can change
-// WITHOUT redeploying the apps (see planning/theme-architecture/PLAN.md, decision: CDN hot-update).
+// Loads the theme catalog the dashboard publishes to the herbarium CDN (`.THEMES/catalog.json`).
 //
-// This is the ONLY part of the theme module that does I/O. It is framework-agnostic (global fetch),
-// returns data (no DOM, no globals), and ALWAYS falls back to the baked catalog on any failure, so a
-// CDN outage can never break theming. Consumers that don't want hot-updates simply import
-// `themeCatalog` directly and never call this.
+// That published catalog is the ONLY source of the live theme: presets, fonts and brand are edited in
+// the dashboard and nowhere else. There is deliberately no fallback to the catalog baked into this
+// package — a silent fallback meant a slow or failed request painted an old theme on some machines and
+// the dashboard's on others. A failure throws `ThemeCatalogError`; the app must show it.
+//
+// This is the ONLY part of the theme module that does I/O. It is framework-agnostic (global fetch)
+// and returns data (no DOM, no globals).
 
-import { themeCatalog as bakedCatalog } from './catalog';
 import type { DesignThemeCatalog } from './types';
 
 export type LoadThemeCatalogOptions = {
-  /** CDN origin, e.g. "https://herbarium.plantasia.space". When omitted, returns the baked catalog. */
+  /** CDN origin, e.g. "https://herbarium.plantasia.space". Required. */
   baseUrl?: string;
-  /**
-   * Cache-busting version. Defaults to the baked catalog version. Bump this (or the CDN's own
-   * version) to force fetch past any HTTP cache — the cache key on the consumer side must include it.
-   */
+  /** Optional cache-busting query value. The published object is served `no-cache`, so it is not needed. */
   version?: string;
   /** Path of the catalog artifact under baseUrl. Mirrors the icon manifest's `.ICONS/manifest.json`. */
   path?: string;
@@ -26,51 +22,57 @@ export type LoadThemeCatalogOptions = {
 
 const DEFAULT_PATH = '.THEMES/catalog.json';
 
-function isCatalog(value: unknown): value is DesignThemeCatalog {
-  if (!value || typeof value !== 'object') return false;
-  const c = value as Partial<DesignThemeCatalog>;
-  if (
-    typeof c.version !== 'string' ||
-    typeof c.configVersion !== 'string' ||
-    !Array.isArray(c.presets) ||
-    c.presets.length === 0 ||
-    typeof c.fontsByVersion !== 'object' ||
-    c.fontsByVersion === null
-  ) {
-    return false;
+/** The published theme catalog could not be loaded. `url` is what was requested. */
+export class ThemeCatalogError extends Error {
+  readonly url: string | null;
+  readonly cause: unknown;
+  constructor(message: string, url: string | null = null, options?: { cause?: unknown }) {
+    super(url ? `Theme catalog: ${message} (${url})` : `Theme catalog: ${message}`);
+    this.name = 'ThemeCatalogError';
+    this.url = url;
+    this.cause = options?.cause;
   }
-  // The resolver reads fonts from fontsByVersion[configVersion]; reject a remote catalog whose
-  // own config version points at a missing/non-array/empty font list, else it would silently
-  // resolve ZERO fonts (worse than the baked fallback).
-  const fonts = (c.fontsByVersion as Record<string, unknown>)[c.configVersion];
-  return Array.isArray(fonts) && fonts.length > 0;
 }
 
-/**
- * Resolve the active catalog: the CDN copy if reachable and valid, else the baked default.
- * Never throws — a network/parse failure logs nothing and returns the baked catalog.
- */
+function catalogProblem(value: unknown): string | null {
+  if (!value || typeof value !== 'object') return 'not a JSON object';
+  const c = value as Partial<DesignThemeCatalog>;
+  if (typeof c.version !== 'string') return 'missing version';
+  if (typeof c.configVersion !== 'string') return 'missing configVersion';
+  if (!Array.isArray(c.presets) || c.presets.length === 0) return 'no presets';
+  if (typeof c.fontsByVersion !== 'object' || c.fontsByVersion === null) return 'missing fontsByVersion';
+  // The resolver reads fonts from fontsByVersion[configVersion]; an empty list would resolve no fonts.
+  const fonts = (c.fontsByVersion as Record<string, unknown>)[c.configVersion];
+  if (!Array.isArray(fonts) || fonts.length === 0) return `no fonts for configVersion ${c.configVersion}`;
+  return null;
+}
+
+/** Fetch the published catalog. Throws `ThemeCatalogError` on any failure — never substitutes another. */
 export async function loadThemeCatalog(
   options: LoadThemeCatalogOptions = {}
 ): Promise<DesignThemeCatalog> {
   const { baseUrl, version, path = DEFAULT_PATH, signal } = options;
-  if (!baseUrl || typeof fetch === 'undefined') return bakedCatalog;
+  if (!baseUrl) throw new ThemeCatalogError('no herbarium base URL configured');
+  if (typeof fetch === 'undefined') throw new ThemeCatalogError('fetch is not available');
 
-  const v = version ?? bakedCatalog.version;
   const origin = baseUrl.replace(/\/+$/, '');
   const rel = path.replace(/^\/+/, '');
-  const url = `${origin}/${rel}?v=${encodeURIComponent(v)}`;
+  const url = `${origin}/${rel}${version ? `?v=${encodeURIComponent(version)}` : ''}`;
 
+  let res: Response;
   try {
-    const res = await fetch(url, { signal, cache: 'no-store' });
-    if (!res.ok) return bakedCatalog;
-    const data: unknown = await res.json();
-    if (!isCatalog(data)) return bakedCatalog;
-    // Only adopt the remote catalog if it is at least as new as the baked one, so a stale/rolled-back
-    // CDN copy never downgrades a freshly shipped baked catalog.
-    if (data.version < bakedCatalog.version) return bakedCatalog;
-    return data;
-  } catch {
-    return bakedCatalog;
+    res = await fetch(url, { signal, cache: 'no-store' });
+  } catch (cause) {
+    throw new ThemeCatalogError('request failed', url, { cause });
   }
+  if (!res.ok) throw new ThemeCatalogError(`HTTP ${res.status}`, url);
+  let data: unknown;
+  try {
+    data = await res.json();
+  } catch (cause) {
+    throw new ThemeCatalogError('response is not JSON', url, { cause });
+  }
+  const problem = catalogProblem(data);
+  if (problem) throw new ThemeCatalogError(problem, url);
+  return data as DesignThemeCatalog;
 }

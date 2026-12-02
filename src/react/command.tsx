@@ -6,7 +6,7 @@ import { Telescope } from "lucide-react"
 import { Command as CommandPrimitive } from "cmdk"
 
 import { cn } from "./utils"
-import { Dialog, DialogContent } from "./dialog"
+import { Dialog, DialogContent, DialogTitle } from "./dialog"
 
 const Command = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive>,
@@ -23,13 +23,30 @@ const Command = React.forwardRef<
 ))
 Command.displayName = CommandPrimitive.displayName
 
-interface CommandDialogProps extends DialogProps {}
+interface CommandDialogProps extends DialogProps {
+  /** Its name for screen readers (not shown: the input is what people see). */
+  title?: string
+  /** Where it is portalled (a fullscreen element, a themed scope). */
+  container?: HTMLElement | null
+  className?: string
+  style?: React.CSSProperties
+  /** How an item ranks against the search (cmdk's `filter`): its default is a fuzzy letter match. */
+  filter?: React.ComponentProps<typeof CommandPrimitive>["filter"]
+  /** False when the items are already the search's results (searched elsewhere): shown as given. */
+  shouldFilter?: boolean
+  /** The selected item's value, when the caller keeps it (cmdk's `value`); empty selects the first. */
+  value?: string
+  onValueChange?: (value: string) => void
+  /** The X in the corner (on by default). */
+  showCloseButton?: boolean
+}
 
-const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
+const CommandDialog = ({ children, title, container, className, style, filter, shouldFilter, value, onValueChange, showCloseButton = true, ...props }: CommandDialogProps) => {
   return (
     <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0">
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+      <DialogContent container={container} aria-describedby={undefined} showCloseButton={showCloseButton} className={cn("overflow-hidden p-0", className)} style={style}>
+        {title ? <DialogTitle className="sr-only">{title}</DialogTitle> : null}
+        <Command filter={filter} shouldFilter={shouldFilter} value={value} onValueChange={onValueChange} className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>
       </DialogContent>
@@ -39,18 +56,31 @@ const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
 
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
->(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
-    <Telescope className="mr-2 h-4 w-4 shrink-0 opacity-50" />
-    <CommandPrimitive.Input
-      ref={ref}
-      className={cn(
-        "flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
-        className
-      )}
-      {...props}
-    />
+  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> & {
+    /** Beside the field, outside it (a menu's scope buttons). */
+    trailing?: React.ReactNode
+    /** The glyph at the field's start (a telescope by default). */
+    icon?: React.ReactNode
+    wrapperClassName?: string
+    /** The field itself (its glyph and its input), apart from what sits beside it. */
+    fieldClassName?: string
+  }
+>(({ className, trailing, icon, wrapperClassName, fieldClassName, ...props }, ref) => (
+  <div className={cn("flex items-center border-b px-3", wrapperClassName)} cmdk-input-wrapper="">
+    <div className={cn("flex min-w-0 flex-1 items-center", fieldClassName)} data-slot="command-input-field">
+      <span className="mr-2 flex shrink-0 opacity-50 [&_svg]:h-4 [&_svg]:w-4" aria-hidden="true">
+        {icon ?? <Telescope />}
+      </span>
+      <CommandPrimitive.Input
+        ref={ref}
+        className={cn(
+          "flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          className
+        )}
+        {...props}
+      />
+    </div>
+    {trailing}
   </div>
 ))
 
@@ -133,7 +163,7 @@ const CommandShortcut = ({
   return (
     <span
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
+        "ml-auto text-xs tracking-widest text-muted-foreground pointer-coarse:hidden",
         className
       )}
       {...props}

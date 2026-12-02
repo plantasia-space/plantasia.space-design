@@ -30,3 +30,12 @@ to those icons.
 Runtime libraries (Radix UI, lucide-react, class-variance-authority, cmdk, vaul,
 recharts, and others) are consumed unmodified as npm dependencies and remain under
 their own licenses.
+
+## Anatomy (isometric figure kit)
+
+The figure kit under `src/anatomy/` (the isometric geometry in `kit.ts`, `lathe.ts` and `tube.ts`,
+the stylesheet `iso.css`, and the line check and Chrome driver in `cli/`) started from
+**Anatomy** by Ryan, licensed under the MIT License (© 2026 Ryan; full text in
+`src/anatomy/LICENSE-anatomy`, shipped with the package), and was adapted for this design system
+(typed, the machine's parts and stage helpers, the page runtime and the React mount). The
+original license applies to the derived portions alongside this project's MIT license.

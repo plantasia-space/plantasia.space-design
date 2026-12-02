@@ -150,7 +150,7 @@ export function TrackRow({
             // reliably take focus/keys); the grip glyph inside is decorative.
             <span
               {...reorder.handleProps}
-              className="flex-none cursor-grab touch-none rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+              className="flex-none cursor-grab touch-none rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-highlight active:cursor-grabbing"
             >
               <GripVertical className="size-3.5" aria-hidden />
             </span>

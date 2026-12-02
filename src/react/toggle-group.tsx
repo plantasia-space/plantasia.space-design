@@ -6,6 +6,7 @@ import { type VariantProps } from "class-variance-authority"
 
 import { cn } from "./utils"
 import { toggleVariants } from "./toggle"
+import { contentFitClass, fitChildren, groupFitClass, type ContentFit, type GroupFit } from "./content-fit"
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants>
@@ -38,10 +39,14 @@ function ToggleGroup({
   className,
   variant,
   size,
+  fit,
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
-  VariantProps<typeof toggleVariants>) {
+  VariantProps<typeof toggleVariants> & {
+    /** What the group does when its items don't fit: `nowrap` (default), `wrap` or `scroll`. See `GroupFit`. */
+    fit?: GroupFit
+  }) {
   const segmented = isSegmentedVariant(variant)
   const ring = variant === "ring"
 
@@ -61,6 +66,7 @@ function ToggleGroup({
         // wrapping on overflow. Reuses the already-generated inset bracket vars.
         ring &&
           "flex-wrap gap-2 [--btn-corner-offset:1px] [--btn-corner-size:9px]",
+        groupFitClass(fit),
         className
       )}
       {...props}
@@ -83,16 +89,25 @@ function ToggleGroupItem({
   children,
   variant,
   size,
+  fit,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
-  VariantProps<typeof toggleVariants>) {
+  VariantProps<typeof toggleVariants> & {
+    /** What the label does when it is wider than the room it has. Default `nowrap`. See `ContentFit`. */
+    fit?: ContentFit
+  }) {
   const context = React.useContext(ToggleGroupContext)
   const resolvedVariant = context.variant || variant
   const resolvedSize = context.size || size
 
   if (isBrandItemVariant(resolvedVariant)) {
-    const outlined = resolvedVariant === "segmentedOutline"
-    const filled = resolvedVariant === "default"
+    // Normalize before comparing: a consumer that omits `variant` leaves this
+    // undefined (the group provides the raw prop through context), and the
+    // brand default is "default" — without this the selected item would match
+    // neither branch below and paint no active state at all.
+    const brandVariant = resolvedVariant ?? "default"
+    const outlined = brandVariant === "segmentedOutline"
+    const filled = brandVariant === "default"
     // ring: neither filled nor plain-outlined — its rest hairline border + active
     // offset outline ring live in styles/effects.css, keyed off [data-variant="ring"].
     return (
@@ -106,7 +121,7 @@ function ToggleGroupItem({
           "relative overflow-visible inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-medium transition-all cursor-pointer outline-none",
           "disabled:pointer-events-none disabled:opacity-50",
           "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
-          "focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+          "focus-visible:ring-highlight/50 focus-visible:ring-[3px]",
           // Inactive text is muted (same as the hairline tabs); on hover it
           // un-mutes to full foreground and the brackets fade in — the
           // background never changes. Corners inherit currentColor, so they
@@ -117,11 +132,13 @@ function ToggleGroupItem({
           outlined && "data-[state=on]:border-primary data-[state=on]:text-primary",
           filled && "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground",
           SEGMENTED_SIZE[resolvedSize ?? "default"],
+          contentFitClass(fit, resolvedSize ?? "default"),
           className
         )}
+        data-fit={fit}
         {...props}
       >
-        {children}
+        {fitChildren(children, fit)}
         <span data-corner="tl" aria-hidden="true" />
         <span data-corner="tr" aria-hidden="true" />
         <span data-corner="bl" aria-hidden="true" />
@@ -148,11 +165,13 @@ function ToggleGroupItem({
         "relative overflow-visible min-w-0 flex-1 shrink-0 rounded-none shadow-none first:rounded-l-md last:rounded-r-md focus:z-10 focus-visible:z-10 data-[variant=outline]:border-l-0 data-[variant=outline]:first:border-l",
         "[--btn-corner-offset:1px] [--btn-corner-size:9px]",
         "text-[color:color-mix(in_oklch,var(--foreground)_38%,transparent)] data-[state=off]:hover:bg-transparent data-[state=off]:hover:text-foreground",
+        contentFitClass(fit, resolvedSize ?? "default"),
         className
       )}
+      data-fit={fit}
       {...props}
     >
-      {children}
+      {fitChildren(children, fit)}
       <span data-corner="tl" aria-hidden="true" />
       <span data-corner="tr" aria-hidden="true" />
       <span data-corner="bl" aria-hidden="true" />

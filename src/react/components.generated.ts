@@ -23,13 +23,22 @@ export type ComponentName =
   | "AlertDialogTitle"
   | "AlertDialogTrigger"
   | "AlertTitle"
+  | "AnatomyFigure"
   | "ArrowAudioSegment"
+  | "ArrowRange"
+  | "AudienceBadge"
   | "AudioClip"
+  | "AudioSlider"
   | "AudioTrack"
+  | "AutomationLane"
+  | "AutomationShapeMenu"
   | "Avatar"
   | "AvatarFallback"
   | "AvatarImage"
   | "Badge"
+  | "BodySelector"
+  | "BottomDock"
+  | "BottomDockTrigger"
   | "BottomNavBar"
   | "BottomNavBarItem"
   | "Breadcrumb"
@@ -39,6 +48,7 @@ export type ComponentName =
   | "BreadcrumbList"
   | "BreadcrumbPage"
   | "BreadcrumbSeparator"
+  | "BudOrb"
   | "Button"
   | "ButtonGroup"
   | "Calendar"
@@ -47,11 +57,13 @@ export type ComponentName =
   | "CardAction"
   | "CardContent"
   | "CardDescription"
+  | "CardExpandFooter"
   | "CardFooter"
   | "CardHeader"
   | "CardTitle"
   | "Carousel"
   | "CarouselContent"
+  | "CarouselDots"
   | "CarouselItem"
   | "CarouselNext"
   | "CarouselPrevious"
@@ -60,7 +72,10 @@ export type ComponentName =
   | "ChartLegendContent"
   | "ChartStyle"
   | "ChartTooltipContent"
+  | "ChatRail"
   | "Checkbox"
+  | "ChoiceTile"
+  | "ChoiceTiles"
   | "Clip"
   | "ClipTrack"
   | "Collapsible"
@@ -74,6 +89,7 @@ export type ComponentName =
   | "CommandInput"
   | "CommandItem"
   | "CommandList"
+  | "CommandMenu"
   | "CommandSeparator"
   | "CommandShortcut"
   | "ContextMenu"
@@ -92,13 +108,25 @@ export type ComponentName =
   | "ContextMenuSubTrigger"
   | "ContextMenuTrigger"
   | "CornerButton"
+  | "CreditDetailsDialog"
+  | "CreditPrice"
+  | "CreditRing"
+  | "CreditUsageCard"
+  | "CreditUsageMenu"
   | "CurveTrack"
+  | "DataList"
   | "DialogContent"
   | "DialogDescription"
   | "DialogFooter"
   | "DialogHeader"
   | "DialogOverlay"
   | "DialogTitle"
+  | "DnaFauna"
+  | "DnaFlora"
+  | "DnaGeography"
+  | "DnaHistory"
+  | "DnaSociety"
+  | "DnaWorld"
   | "DownbeatMarker"
   | "Drawer"
   | "DrawerClose"
@@ -127,12 +155,34 @@ export type ComponentName =
   | "DropdownMenuSubContent"
   | "DropdownMenuSubTrigger"
   | "DropdownMenuTrigger"
+  | "DrumLoop"
+  | "DrumSequencerModule"
+  | "DrumSequencerScreen"
+  | "DrumSequencerSurface"
+  | "DrumSynthModule"
+  | "EntityAvatar"
+  | "EntityBadgeRow"
+  | "EntityCardHeader"
+  | "EntityCardLoadFlask"
+  | "EntityCover"
+  | "EntityHint"
+  | "EntityLabel"
+  | "EntityMiniCard"
+  | "EntityPreviewRow"
   | "EntitySearchCombobox"
+  | "EntityStats"
+  | "EntityThumb"
+  | "Envelope"
   | "Field"
   | "FieldRow"
   | "FilterGroup"
   | "FilterItem"
+  | "FitText"
+  | "FlatButton"
+  | "FloatingDock"
+  | "FloatingDockHome"
   | "FocusedFieldEditProvider"
+  | "FoldRow"
   | "FormControl"
   | "FormDescription"
   | "FormField"
@@ -147,20 +197,80 @@ export type ComponentName =
   | "HoverCard"
   | "HoverCardContent"
   | "HoverCardTrigger"
+  | "ImageCropper"
   | "ImageTrack"
+  | "ImageUploader"
   | "Input"
   | "InspectorPanel"
   | "InspectorPanelContent"
+  | "InstrumentPicker"
   | "Kbd"
+  | "Keys"
+  | "KingdomSelector"
   | "Knob"
   | "Label"
   | "LaneToggleButton"
+  | "LevelMeter"
+  | "LicenceCredits"
+  | "LicenceGuidance"
+  | "LicenceRights"
+  | "LicenseBadge"
+  | "LoadFlask"
+  | "LoadMoreButton"
   | "LoopRegion"
+  | "ModelPicker"
+  | "ModuleArmButton"
+  | "ModuleChain"
+  | "ModuleChainAdd"
+  | "ModuleControl"
+  | "ModuleControlBadge"
+  | "ModuleControlOverlay"
+  | "ModuleEnvelope"
+  | "ModuleGlyph"
+  | "ModuleHeaderButton"
+  | "ModuleKnob"
+  | "ModuleMeter"
+  | "ModuleMidiMeter"
+  | "ModuleOneBadge"
+  | "ModuleOneIcon"
+  | "ModulePad"
+  | "ModulePanel"
+  | "ModulePanelTile"
+  | "ModulePowerButton"
+  | "ModuleRangeLine"
+  | "ModuleRows"
+  | "ModuleScreen"
+  | "Multislider"
   | "MusicalReadout"
   | "MusicalRuler"
+  | "NameRegeneratorControls"
+  | "NoteLoop"
   | "NumericKeyboard"
   | "NumericKeyboardProvider"
   | "OfficialMark"
+  | "OrbitOverview"
+  | "OrbiterArchitectureDetails"
+  | "OrbiterEntityCard"
+  | "OrbiterPlaysBadge"
+  | "OrbiterPowerIcon"
+  | "Orchidea"
+  | "OrchideaChat"
+  | "OrchideaChatActions"
+  | "OrchideaChatComposer"
+  | "OrchideaChatConfirm"
+  | "OrchideaChatConversation"
+  | "OrchideaChatDivider"
+  | "OrchideaChatFeed"
+  | "OrchideaChatHeader"
+  | "OrchideaChatLoading"
+  | "OrchideaChatMessage"
+  | "OrchideaChatNotice"
+  | "OrchideaChatRating"
+  | "OrchideaChatSteps"
+  | "OrchideaChatSuggestions"
+  | "OrchideaChatText"
+  | "OrchideaChatTitle"
+  | "OrchideaChatWait"
   | "Pagination"
   | "PaginationContent"
   | "PaginationEllipsis"
@@ -170,6 +280,14 @@ export type ComponentName =
   | "PaginationPrevious"
   | "Panel"
   | "Param"
+  | "PatternPad"
+  | "PatternPads"
+  | "PatternRing"
+  | "PianoRoll"
+  | "PickOrderList"
+  | "PinchZoom"
+  | "PlantLoader"
+  | "PlantLoaderOverlay"
   | "PlaybackBar"
   | "PlaybackOverlay"
   | "Playhead"
@@ -180,6 +298,13 @@ export type ComponentName =
   | "QuantizeSelect"
   | "RadioGroup"
   | "RadioGroupItem"
+  | "ReadinessChecklist"
+  | "ResizeHandle"
+  | "RoutingDiagram"
+  | "RoutingPartCard"
+  | "RoutingPreset"
+  | "ScoreHeader"
+  | "ScoreHeaderControl"
   | "ScrollArea"
   | "ScrollBar"
   | "Section"
@@ -192,6 +317,7 @@ export type ComponentName =
   | "SelectValue"
   | "Separator"
   | "ShapeTrack"
+  | "SharingCard"
   | "Sheet"
   | "SheetClose"
   | "SheetContent"
@@ -200,6 +326,10 @@ export type ComponentName =
   | "SheetHeader"
   | "SheetTitle"
   | "SheetTrigger"
+  | "ShiftButton"
+  | "ShortcutKeys"
+  | "ShortcutsDialog"
+  | "SideDock"
   | "Sidebar"
   | "SidebarContent"
   | "SidebarFooter"
@@ -226,9 +356,19 @@ export type ComponentName =
   | "Slider"
   | "SliderButton"
   | "SlipClip"
+  | "SourceMark"
+  | "StatePage"
+  | "StatusDot"
+  | "StepLanes"
+  | "StepNav"
+  | "StepOrb"
+  | "SurfaceCaption"
+  | "SurfaceTitle"
+  | "SurfaceTitleRow"
   | "SwatchRow"
   | "Switch"
   | "SwitchGroup"
+  | "SystemDiagram"
   | "Table"
   | "TableBody"
   | "TableCaption"
@@ -241,6 +381,11 @@ export type ComponentName =
   | "TabsContent"
   | "TabsList"
   | "TabsTrigger"
+  | "TerminalLabel"
+  | "Textarea"
+  | "ThemeSwatches"
+  | "ThemeTile"
+  | "TieChip"
   | "TimeReadout"
   | "TimelineGrid"
   | "TimelineMarquee"
@@ -255,17 +400,27 @@ export type ComponentName =
   | "TooltipContent"
   | "TooltipProvider"
   | "TooltipTrigger"
+  | "TrackEntityCard"
   | "TrackGroup"
   | "TrackRow"
+  | "TrackTypeBadge"
+  | "TrackVersionSelector"
   | "TransportBar"
   | "TransportButton"
+  | "TutorialOffer"
+  | "TutorialRunner"
   | "TwoCornerCard"
+  | "UpsellCard"
+  | "UserCard"
+  | "UserCardPreview"
   | "ValueParam"
   | "ValueSlider"
   | "VideoTrack"
   | "VisualEntityPicker"
   | "VisualEntitySelector"
   | "Waveform"
+  | "WorldEntityCard"
+  | "XYZPad"
   | "ZoomBar"
   | "ZoomControl";
 
@@ -309,10 +464,10 @@ export interface ComponentManifest {
   compoundGroups: Record<string, ComponentName[]>;
 }
 
-export const COMPONENT_NAMES = ["Accordion","AccordionContent","AccordionItem","AccordionTrigger","ActionButtonGroup","Alert","AlertDescription","AlertDialog","AlertDialogAction","AlertDialogCancel","AlertDialogContent","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogOverlay","AlertDialogPortal","AlertDialogTitle","AlertDialogTrigger","AlertTitle","ArrowAudioSegment","AudioClip","AudioTrack","Avatar","AvatarFallback","AvatarImage","Badge","BottomNavBar","BottomNavBarItem","Breadcrumb","BreadcrumbEllipsis","BreadcrumbItem","BreadcrumbLink","BreadcrumbList","BreadcrumbPage","BreadcrumbSeparator","Button","ButtonGroup","Calendar","CalendarDayButton","Card","CardAction","CardContent","CardDescription","CardFooter","CardHeader","CardTitle","Carousel","CarouselContent","CarouselItem","CarouselNext","CarouselPrevious","CenterPlayButton","ChartContainer","ChartLegendContent","ChartStyle","ChartTooltipContent","Checkbox","Clip","ClipTrack","Collapsible","CollapsibleContent","CollapsibleTrigger","ColorControl","Command","CommandDialog","CommandEmpty","CommandGroup","CommandInput","CommandItem","CommandList","CommandSeparator","CommandShortcut","ContextMenu","ContextMenuCheckboxItem","ContextMenuContent","ContextMenuGroup","ContextMenuItem","ContextMenuLabel","ContextMenuPortal","ContextMenuRadioGroup","ContextMenuRadioItem","ContextMenuSeparator","ContextMenuShortcut","ContextMenuSub","ContextMenuSubContent","ContextMenuSubTrigger","ContextMenuTrigger","CornerButton","CurveTrack","DialogContent","DialogDescription","DialogFooter","DialogHeader","DialogOverlay","DialogTitle","DownbeatMarker","Drawer","DrawerClose","DrawerContent","DrawerDescription","DrawerFooter","DrawerHeader","DrawerOverlay","DrawerPanel","DrawerPanels","DrawerPortal","DrawerTitle","DrawerTrigger","DropdownMenu","DropdownMenuCheckboxItem","DropdownMenuContent","DropdownMenuGroup","DropdownMenuItem","DropdownMenuLabel","DropdownMenuPortal","DropdownMenuRadioGroup","DropdownMenuRadioItem","DropdownMenuSeparator","DropdownMenuShortcut","DropdownMenuSub","DropdownMenuSubContent","DropdownMenuSubTrigger","DropdownMenuTrigger","EntitySearchCombobox","Field","FieldRow","FilterGroup","FilterItem","FocusedFieldEditProvider","FormControl","FormDescription","FormField","FormItem","FormLabel","FormMessage","FourCornerCard","HeaderShell","HeaderSlot","HeaderSlotProvider","HeaderSlotTarget","HoverCard","HoverCardContent","HoverCardTrigger","ImageTrack","Input","InspectorPanel","InspectorPanelContent","Kbd","Knob","Label","LaneToggleButton","LoopRegion","MusicalReadout","MusicalRuler","NumericKeyboard","NumericKeyboardProvider","OfficialMark","Pagination","PaginationContent","PaginationEllipsis","PaginationItem","PaginationLink","PaginationNext","PaginationPrevious","Panel","Param","PlaybackBar","PlaybackOverlay","Playhead","PopoverContent","Progress","PropRow","QuantizeMenu","QuantizeSelect","RadioGroup","RadioGroupItem","ScrollArea","ScrollBar","Section","Segment","SegmentSlider","Select","SelectContent","SelectItem","SelectTrigger","SelectValue","Separator","ShapeTrack","Sheet","SheetClose","SheetContent","SheetDescription","SheetFooter","SheetHeader","SheetTitle","SheetTrigger","Sidebar","SidebarContent","SidebarFooter","SidebarGroup","SidebarGroupAction","SidebarGroupContent","SidebarGroupLabel","SidebarHeader","SidebarInput","SidebarInset","SidebarMenu","SidebarMenuAction","SidebarMenuBadge","SidebarMenuButton","SidebarMenuItem","SidebarMenuSub","SidebarMenuSubButton","SidebarMenuSubItem","SidebarProvider","SidebarRail","SidebarSeparator","SidebarTrigger","Skeleton","Slider","SliderButton","SlipClip","SwatchRow","Switch","SwitchGroup","Table","TableBody","TableCaption","TableCell","TableFooter","TableHead","TableHeader","TableRow","Tabs","TabsContent","TabsList","TabsTrigger","TimeReadout","TimelineGrid","TimelineMarquee","TimelineRuler","TimelineViewport","Toaster","Toggle","ToggleGroup","ToggleGroupItem","Tooltip","TooltipConfigProvider","TooltipContent","TooltipProvider","TooltipTrigger","TrackGroup","TrackRow","TransportBar","TransportButton","TwoCornerCard","ValueParam","ValueSlider","VideoTrack","VisualEntityPicker","VisualEntitySelector","Waveform","ZoomBar","ZoomControl"] as const satisfies readonly ComponentName[];
+export const COMPONENT_NAMES = ["Accordion","AccordionContent","AccordionItem","AccordionTrigger","ActionButtonGroup","Alert","AlertDescription","AlertDialog","AlertDialogAction","AlertDialogCancel","AlertDialogContent","AlertDialogDescription","AlertDialogFooter","AlertDialogHeader","AlertDialogOverlay","AlertDialogPortal","AlertDialogTitle","AlertDialogTrigger","AlertTitle","AnatomyFigure","ArrowAudioSegment","ArrowRange","AudienceBadge","AudioClip","AudioSlider","AudioTrack","AutomationLane","AutomationShapeMenu","Avatar","AvatarFallback","AvatarImage","Badge","BodySelector","BottomDock","BottomDockTrigger","BottomNavBar","BottomNavBarItem","Breadcrumb","BreadcrumbEllipsis","BreadcrumbItem","BreadcrumbLink","BreadcrumbList","BreadcrumbPage","BreadcrumbSeparator","BudOrb","Button","ButtonGroup","Calendar","CalendarDayButton","Card","CardAction","CardContent","CardDescription","CardExpandFooter","CardFooter","CardHeader","CardTitle","Carousel","CarouselContent","CarouselDots","CarouselItem","CarouselNext","CarouselPrevious","CenterPlayButton","ChartContainer","ChartLegendContent","ChartStyle","ChartTooltipContent","ChatRail","Checkbox","ChoiceTile","ChoiceTiles","Clip","ClipTrack","Collapsible","CollapsibleContent","CollapsibleTrigger","ColorControl","Command","CommandDialog","CommandEmpty","CommandGroup","CommandInput","CommandItem","CommandList","CommandMenu","CommandSeparator","CommandShortcut","ContextMenu","ContextMenuCheckboxItem","ContextMenuContent","ContextMenuGroup","ContextMenuItem","ContextMenuLabel","ContextMenuPortal","ContextMenuRadioGroup","ContextMenuRadioItem","ContextMenuSeparator","ContextMenuShortcut","ContextMenuSub","ContextMenuSubContent","ContextMenuSubTrigger","ContextMenuTrigger","CornerButton","CreditDetailsDialog","CreditPrice","CreditRing","CreditUsageCard","CreditUsageMenu","CurveTrack","DataList","DialogContent","DialogDescription","DialogFooter","DialogHeader","DialogOverlay","DialogTitle","DnaFauna","DnaFlora","DnaGeography","DnaHistory","DnaSociety","DnaWorld","DownbeatMarker","Drawer","DrawerClose","DrawerContent","DrawerDescription","DrawerFooter","DrawerHeader","DrawerOverlay","DrawerPanel","DrawerPanels","DrawerPortal","DrawerTitle","DrawerTrigger","DropdownMenu","DropdownMenuCheckboxItem","DropdownMenuContent","DropdownMenuGroup","DropdownMenuItem","DropdownMenuLabel","DropdownMenuPortal","DropdownMenuRadioGroup","DropdownMenuRadioItem","DropdownMenuSeparator","DropdownMenuShortcut","DropdownMenuSub","DropdownMenuSubContent","DropdownMenuSubTrigger","DropdownMenuTrigger","DrumLoop","DrumSequencerModule","DrumSequencerScreen","DrumSequencerSurface","DrumSynthModule","EntityAvatar","EntityBadgeRow","EntityCardHeader","EntityCardLoadFlask","EntityCover","EntityHint","EntityLabel","EntityMiniCard","EntityPreviewRow","EntitySearchCombobox","EntityStats","EntityThumb","Envelope","Field","FieldRow","FilterGroup","FilterItem","FitText","FlatButton","FloatingDock","FloatingDockHome","FocusedFieldEditProvider","FoldRow","FormControl","FormDescription","FormField","FormItem","FormLabel","FormMessage","FourCornerCard","HeaderShell","HeaderSlot","HeaderSlotProvider","HeaderSlotTarget","HoverCard","HoverCardContent","HoverCardTrigger","ImageCropper","ImageTrack","ImageUploader","Input","InspectorPanel","InspectorPanelContent","InstrumentPicker","Kbd","Keys","KingdomSelector","Knob","Label","LaneToggleButton","LevelMeter","LicenceCredits","LicenceGuidance","LicenceRights","LicenseBadge","LoadFlask","LoadMoreButton","LoopRegion","ModelPicker","ModuleArmButton","ModuleChain","ModuleChainAdd","ModuleControl","ModuleControlBadge","ModuleControlOverlay","ModuleEnvelope","ModuleGlyph","ModuleHeaderButton","ModuleKnob","ModuleMeter","ModuleMidiMeter","ModuleOneBadge","ModuleOneIcon","ModulePad","ModulePanel","ModulePanelTile","ModulePowerButton","ModuleRangeLine","ModuleRows","ModuleScreen","Multislider","MusicalReadout","MusicalRuler","NameRegeneratorControls","NoteLoop","NumericKeyboard","NumericKeyboardProvider","OfficialMark","OrbitOverview","OrbiterArchitectureDetails","OrbiterEntityCard","OrbiterPlaysBadge","OrbiterPowerIcon","Orchidea","OrchideaChat","OrchideaChatActions","OrchideaChatComposer","OrchideaChatConfirm","OrchideaChatConversation","OrchideaChatDivider","OrchideaChatFeed","OrchideaChatHeader","OrchideaChatLoading","OrchideaChatMessage","OrchideaChatNotice","OrchideaChatRating","OrchideaChatSteps","OrchideaChatSuggestions","OrchideaChatText","OrchideaChatTitle","OrchideaChatWait","Pagination","PaginationContent","PaginationEllipsis","PaginationItem","PaginationLink","PaginationNext","PaginationPrevious","Panel","Param","PatternPad","PatternPads","PatternRing","PianoRoll","PickOrderList","PinchZoom","PlantLoader","PlantLoaderOverlay","PlaybackBar","PlaybackOverlay","Playhead","PopoverContent","Progress","PropRow","QuantizeMenu","QuantizeSelect","RadioGroup","RadioGroupItem","ReadinessChecklist","ResizeHandle","RoutingDiagram","RoutingPartCard","RoutingPreset","ScoreHeader","ScoreHeaderControl","ScrollArea","ScrollBar","Section","Segment","SegmentSlider","Select","SelectContent","SelectItem","SelectTrigger","SelectValue","Separator","ShapeTrack","SharingCard","Sheet","SheetClose","SheetContent","SheetDescription","SheetFooter","SheetHeader","SheetTitle","SheetTrigger","ShiftButton","ShortcutKeys","ShortcutsDialog","SideDock","Sidebar","SidebarContent","SidebarFooter","SidebarGroup","SidebarGroupAction","SidebarGroupContent","SidebarGroupLabel","SidebarHeader","SidebarInput","SidebarInset","SidebarMenu","SidebarMenuAction","SidebarMenuBadge","SidebarMenuButton","SidebarMenuItem","SidebarMenuSub","SidebarMenuSubButton","SidebarMenuSubItem","SidebarProvider","SidebarRail","SidebarSeparator","SidebarTrigger","Skeleton","Slider","SliderButton","SlipClip","SourceMark","StatePage","StatusDot","StepLanes","StepNav","StepOrb","SurfaceCaption","SurfaceTitle","SurfaceTitleRow","SwatchRow","Switch","SwitchGroup","SystemDiagram","Table","TableBody","TableCaption","TableCell","TableFooter","TableHead","TableHeader","TableRow","Tabs","TabsContent","TabsList","TabsTrigger","TerminalLabel","Textarea","ThemeSwatches","ThemeTile","TieChip","TimeReadout","TimelineGrid","TimelineMarquee","TimelineRuler","TimelineViewport","Toaster","Toggle","ToggleGroup","ToggleGroupItem","Tooltip","TooltipConfigProvider","TooltipContent","TooltipProvider","TooltipTrigger","TrackEntityCard","TrackGroup","TrackRow","TrackTypeBadge","TrackVersionSelector","TransportBar","TransportButton","TutorialOffer","TutorialRunner","TwoCornerCard","UpsellCard","UserCard","UserCardPreview","ValueParam","ValueSlider","VideoTrack","VisualEntityPicker","VisualEntitySelector","Waveform","WorldEntityCard","XYZPad","ZoomBar","ZoomControl"] as const satisfies readonly ComponentName[];
 
 export const componentManifest = {
-  "version": "2026-07-11",
+  "version": "2026-11-30",
   "conventions": {
     "model": "Generated from the TypeScript component sources (the source of truth). `slot` is the data-slot attribute. `variants` are string-literal-union props (cva variant/size + inline unions) with their options and cva default. `props` are package-OWNED props only — inherited DOM/Radix props are summarized by `forwardsTo`, not listed. `compoundGroups` lists modules that export more than one component (the composition families).",
     "regenerate": "npm run components:generate (run automatically by npm run build). Never hand-edit the generated files."
@@ -371,10 +526,10 @@ export const componentManifest = {
         {
           "name": "placement",
           "options": [
-            "left",
+            "top",
             "right",
             "bottom",
-            "top"
+            "left"
           ],
           "optional": true,
           "doc": "Menu open direction when collapsed/cycle. drop-up = \"top\"."
@@ -450,6 +605,24 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "Controlled collapse (only meaningful when `expandable`). Drive it from the consumer's viewport / height state, or from `useCollapseBelow`. Ignored for the cycle variant (always a menu)."
+        },
+        {
+          "name": "labeled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Toolbar look: every stack button is an icon over its `short` word, and the collapsed trigger is the icon over the group's `caption` with a chevron (the piano roll's bottom toolbar). Buttons grow to fit the word; the menu gets the caption as its heading. Default false: square icon buttons."
+        },
+        {
+          "name": "caption",
+          "kind": "string",
+          "optional": true,
+          "doc": "Labeled: the group's name, under the collapsed trigger's icon and atop its menu (\"Grid\", \"Edit\")."
+        },
+        {
+          "name": "triggerText",
+          "kind": "string",
+          "optional": true,
+          "doc": "A value shown beside the collapsed trigger's icon (\"1/16\", \"Axis X\")."
         },
         {
           "name": "triggerIcon",
@@ -656,6 +829,136 @@ export const componentManifest = {
         "kind": "element"
       }
     },
+    "AnatomyFigure": {
+      "name": "AnatomyFigure",
+      "subpath": "plantasia.space-design/react/anatomy",
+      "module": "react/anatomy/anatomy-figure.tsx",
+      "slot": "carousel",
+      "description": "A built anatomy figure on a page. It shows the picture first; when the figure comes near the screen, the same drawing goes on the stage and starts to move (the shared runtime). If that fails, the picture stays. It makes no sound itself: taps and events go to the page. Under reduced motion it moves slower, and off screen it does not run.",
+      "variants": [
+        {
+          "name": "theme",
+          "options": [
+            "light",
+            "dark"
+          ],
+          "optional": true
+        },
+        {
+          "name": "align",
+          "options": [
+            "center",
+            "bottom"
+          ],
+          "optional": true,
+          "doc": "Where the drawing sits in its box when the box is taller than it."
+        }
+      ],
+      "props": [
+        {
+          "name": "base",
+          "kind": "string",
+          "optional": false,
+          "doc": "The folder the figure's files are served from, e.g. `/figures/landing`."
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The figure's file name: `<name>-<theme>.svg` and `<name>.json` in `base`."
+        },
+        {
+          "name": "narrow",
+          "kind": "string",
+          "optional": true,
+          "doc": "Another arrangement of the same figure, for a narrow column."
+        },
+        {
+          "name": "narrowQuery",
+          "kind": "string",
+          "optional": true,
+          "doc": "When the narrow arrangement applies."
+        },
+        {
+          "name": "eager",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Load the picture with the page. Otherwise it loads when it comes near."
+        },
+        {
+          "name": "bleed",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Let what the page lays on the drawing stand past the box's edges instead of being cut at them."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "What the drawing shows, for screen readers. Without it the figure is decoration."
+        },
+        {
+          "name": "onTap",
+          "kind": "other",
+          "type": "(tap: FigureTap) => void",
+          "optional": true,
+          "doc": "A tap on one of the figure's objects."
+        },
+        {
+          "name": "onEvent",
+          "kind": "other",
+          "type": "(event: FigureEvent, which: string) => void",
+          "optional": true,
+          "doc": "A part answering a mover. Delivered only while the figure is in the middle band of the screen (`audibleBand`), so a figure out of sight never sounds."
+        },
+        {
+          "name": "audibleBand",
+          "kind": "string",
+          "optional": true,
+          "doc": "The band of the screen a figure must be in for its events to reach `onEvent`."
+        },
+        {
+          "name": "onBackgroundTap",
+          "kind": "other",
+          "type": "(x: number) => void",
+          "optional": true,
+          "doc": "A tap in the box but off the drawing, with where across the box (0 to 1)."
+        },
+        {
+          "name": "onCount",
+          "kind": "other",
+          "type": "(n: number) => void",
+          "optional": true,
+          "doc": "How many of the figure's visitors are there now."
+        },
+        {
+          "name": "pingOf",
+          "kind": "other",
+          "type": "(kind: string) => { r: number; ms: number; } | undefined",
+          "optional": true,
+          "doc": "The ring drawn where a tap lands, by what was tapped (default 30 viewBox px, 1400 ms)."
+        },
+        {
+          "name": "paused",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Hold the figure still."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true,
+          "doc": "Sizes the box: the drawing fits inside it."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "(anchors: FigureAnchors, which: string) => ReactNode",
+          "optional": true,
+          "doc": "The page's own content over the drawing, placed at the figure's named points."
+        }
+      ]
+    },
     "ArrowAudioSegment": {
       "name": "ArrowAudioSegment",
       "subpath": "plantasia.space-design/react/arrow",
@@ -687,6 +990,171 @@ export const componentManifest = {
         {
           "name": "trackDurationSec",
           "kind": "number",
+          "optional": true
+        }
+      ]
+    },
+    "ArrowRange": {
+      "name": "ArrowRange",
+      "subpath": "plantasia.space-design/react/arrow",
+      "module": "react/arrow/arrow-range.tsx",
+      "slot": "arrow-range",
+      "description": "Axis mapping: min → equilibrium on one half of an axis's throw, equilibrium → max on the other. Values may cross, so inverse and fold mappings come for free. Drag the arrows or the line; press an empty part of the track and drag to draw a new range; drag the bar to move it all (Alt-drag to expand / shrink around equilibrium). Shift drags at 0.25×.",
+      "variants": [
+        {
+          "name": "orientation",
+          "options": [
+            "auto",
+            "horizontal",
+            "vertical"
+          ],
+          "optional": true,
+          "doc": "'auto' (the default) picks from the longer side of the box, like Max's rslider. Vertical puts min at the bottom and max at the top."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "kind": "other",
+          "type": "RangeValue",
+          "optional": true,
+          "doc": "Controlled mapping. The three points may sit in any order."
+        },
+        {
+          "name": "defaultValue",
+          "kind": "other",
+          "type": "RangeValue",
+          "optional": true,
+          "doc": "Initial mapping when uncontrolled; also what double-click resets a handle to."
+        },
+        {
+          "name": "min",
+          "kind": "number",
+          "optional": true,
+          "doc": "Lower bound of the parameter."
+        },
+        {
+          "name": "max",
+          "kind": "number",
+          "optional": true,
+          "doc": "Upper bound of the parameter."
+        },
+        {
+          "name": "step",
+          "kind": "number",
+          "optional": true,
+          "doc": "Snap every point to this grid."
+        },
+        {
+          "name": "steps",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Draw a tick per step on the track."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "Semicolon-separated colors, any CSS color incl. `var(--token)`: 0 active (arrows + bar) · 1 track · 2 equilibrium · 3 ticks · 4 the live tick."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: RangeValue) => void",
+          "optional": true,
+          "doc": "Live, on every change during a drag or key press."
+        },
+        {
+          "name": "onValueCommit",
+          "kind": "other",
+          "type": "(value: RangeValue) => void",
+          "optional": true,
+          "doc": "Once, when the interaction ends and the mapping changed."
+        },
+        {
+          "name": "format",
+          "kind": "other",
+          "type": "(x: number) => string",
+          "optional": true,
+          "doc": "Readout for each handle's aria-valuetext."
+        },
+        {
+          "name": "points",
+          "kind": "other",
+          "type": "2 | 3",
+          "optional": true,
+          "doc": "3 (the default): min, equilibrium and max, an axis mapping. 2: a plain low → high range, the two arrows facing each other and no equilibrium (it is kept at the middle, so `value.eq` means nothing)."
+        },
+        {
+          "name": "log",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A logarithmic track (min > 0): lengths, times, frequencies."
+        },
+        {
+          "name": "live",
+          "kind": "number",
+          "optional": true,
+          "doc": "Where the value the range drives stands now, drawn on the track as an accent tick (a monitor, not a handle): the note a range plays, the velocity it gives. Null or absent: none."
+        },
+        {
+          "name": "liveText",
+          "kind": "string",
+          "optional": true,
+          "doc": "A word over the live tick (\"E4\")."
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "AudienceBadge": {
+      "name": "AudienceBadge",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-badges.tsx",
+      "slot": null,
+      "description": "Who can see it: a globe, locked when private. `label` is the translated word.",
+      "props": [
+        {
+          "name": "audience",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
           "optional": true
         }
       ]
@@ -738,6 +1206,198 @@ export const componentManifest = {
         }
       ]
     },
+    "AudioSlider": {
+      "name": "AudioSlider",
+      "subpath": "plantasia.space-design/react/arrow",
+      "module": "react/arrow/arrow-audio-slider.tsx",
+      "slot": "audio-slider",
+      "variants": [
+        {
+          "name": "direction",
+          "options": [
+            "horz",
+            "vert"
+          ],
+          "optional": true
+        },
+        {
+          "name": "tracking",
+          "options": [
+            "rel",
+            "abs"
+          ],
+          "optional": true
+        },
+        {
+          "name": "scale",
+          "options": [
+            "linear",
+            "db"
+          ],
+          "optional": true,
+          "doc": "How the meter reads the level: `db` (default) as sound against the fader's own dB range, or `linear` as a plain amount, 0 at the start of the track to 1 at its end, whatever the fader's range (a multiplier from 0 to 2 over an input from 0 to 1, say)."
+        }
+      ],
+      "props": [
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "value",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "kind": "other",
+          "type": "number | (number & readonly string[])",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "aria-labelledby",
+          "kind": "string",
+          "optional": true,
+          "doc": "Identifies the element (or elements) that labels the current element."
+        },
+        {
+          "name": "onChange",
+          "kind": "other",
+          "type": "(value: number) => void",
+          "optional": true
+        },
+        {
+          "name": "log",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "tooltip",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: number) => void",
+          "optional": true,
+          "doc": "Live: fired on every value step during interaction."
+        },
+        {
+          "name": "max",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "min",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "format",
+          "kind": "other",
+          "type": "(x: number) => string",
+          "optional": true
+        },
+        {
+          "name": "step",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "snap",
+          "kind": "other",
+          "type": "(value: number) => number",
+          "optional": true,
+          "doc": "A rule every value lands on after the step (semitone ratios, say). A key or wheel step that would land back where it started carries on to the next value the rule gives."
+        },
+        {
+          "name": "limit",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the nearest end."
+        },
+        {
+          "name": "sensitivity",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "pointerSize",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "showLabel",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "precision",
+          "kind": "number",
+          "optional": true,
+          "doc": "Decimal places for the default value display (override with `format`)."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        },
+        {
+          "name": "onValueCommit",
+          "kind": "other",
+          "type": "(value: number) => void",
+          "optional": true,
+          "doc": "Commit: fired once when an interaction ends (release / key / wheel / entry)."
+        },
+        {
+          "name": "commitIfUnchanged",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Emit `onValueCommit` even when the stepped value did not change since the last commit. Mirrors WAC's `commitCurrentValue({ notifyIfUnchanged: true })` so the orbiters seam keeps release-commit parity. Default `false` (the EW timeline-seek behavior — no redundant commit)."
+        },
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "() => number | readonly number[]",
+          "optional": false,
+          "doc": "Current linear level (0..1 unclipped, above 1 when hot); an array gives one per channel."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "Colour of the healthy part of the meter scale. The handle follows `--primary` like every other control, so the scale reads as information and the handle reads as the thing you move."
+        },
+        {
+          "name": "release",
+          "kind": "number",
+          "optional": true,
+          "doc": "Fall time in ms from a peak back down to a quieter signal. Attack is always instant."
+        }
+      ]
+    },
     "AudioTrack": {
       "name": "AudioTrack",
       "subpath": "plantasia.space-design/react/timeline",
@@ -778,15 +1438,15 @@ export const componentManifest = {
           "doc": "A non-audio lane toggle (visibility/bypass) with a kind-appropriate icon — use INSTEAD of `muted`/`onMuteToggle` for visual/world/automation lanes (a speaker on an image lane is wrong). Ignored when `onMuteToggle` is set (audio mute wins). The lane dims when `!toggle.active`."
         },
         {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
           "name": "muted",
           "kind": "boolean",
           "optional": true,
           "doc": "When provided, render an audio MUTE toggle (speaker) in the gutter; `muted` dims the lane."
-        },
-        {
-          "name": "height",
-          "kind": "number",
-          "optional": true
         },
         {
           "name": "onRename",
@@ -874,6 +1534,242 @@ export const componentManifest = {
         }
       ]
     },
+    "AutomationLane": {
+      "name": "AutomationLane",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/automation-lane.tsx",
+      "slot": "automation-lane",
+      "description": "AutomationLane — the editor for one lane (Spec 03, Envelopes): click empty space to add a point and keep dragging to place it; drag a point (snaps, Cmd / Ctrl free, can't pass its neighbours); double-click a point to remove it; drag a segment's midpoint handle, or Alt-drag the line, to bend it; with `draw`, sweep to paint. Unlinked lanes repeat their own length (dashed cycle starts, hollow repeats). Controlled: `onChange` live, `onCommit` once on release.",
+      "props": [
+        {
+          "name": "value",
+          "kind": "other",
+          "type": "AutomationLaneValue",
+          "optional": false
+        },
+        {
+          "name": "onChange",
+          "kind": "other",
+          "type": "(lane: AutomationLaneValue) => void",
+          "optional": true,
+          "doc": "Live, on every step of a gesture."
+        },
+        {
+          "name": "onCommit",
+          "kind": "other",
+          "type": "(lane: AutomationLaneValue) => void",
+          "optional": true,
+          "doc": "Once, when a gesture ends."
+        },
+        {
+          "name": "control",
+          "kind": "other",
+          "type": "AutomationControl",
+          "optional": true,
+          "doc": "The control drawn: its name (top-left) and readouts (value axis)."
+        },
+        {
+          "name": "origin",
+          "kind": "number",
+          "optional": false,
+          "doc": "The visible window, in beats: its left edge and its width."
+        },
+        {
+          "name": "view",
+          "kind": "number",
+          "optional": false
+        },
+        {
+          "name": "extent",
+          "kind": "number",
+          "optional": false,
+          "doc": "The extent the lane may reach when it follows the surface (a clip's length), in beats."
+        },
+        {
+          "name": "gridStep",
+          "kind": "number",
+          "optional": true,
+          "doc": "The snap step in beats; null = free. Cmd / Ctrl places freely either way."
+        },
+        {
+          "name": "draw",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Freehand: sweep to paint one value per grid step."
+        },
+        {
+          "name": "recording",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Rec armed: the line in the destructive colour. The host writes the points."
+        },
+        {
+          "name": "selection",
+          "kind": "other",
+          "type": "{ from: number; to: number; }",
+          "optional": true,
+          "doc": "The time selection for shapes, drawn as a band."
+        },
+        {
+          "name": "onSelectionChange",
+          "kind": "other",
+          "type": "(range: { from: number; to: number; } | null) => void",
+          "optional": true,
+          "doc": "A drag on empty space, away from the line, selects a time range (a click clears it: null)."
+        },
+        {
+          "name": "onShapeMenu",
+          "kind": "other",
+          "type": "(at: { x: number; y: number; }) => void",
+          "optional": true,
+          "doc": "Right-click (or a long press on touch): where the shape menu should open, in px from the lane's top-left."
+        },
+        {
+          "name": "timing",
+          "kind": "other",
+          "type": "readonly (readonly [number, number, number])[]",
+          "optional": true,
+          "doc": "Other content to show faintly for timing (the notes), as [start, length, row 0 … 1] in beats."
+        },
+        {
+          "name": "axisWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Width of the value axis column (0 hides it). Default 56."
+        },
+        {
+          "name": "axisOver",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The value axis drawn over the plot's left edge instead of in a column (a phone: the plot keeps the width)."
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Things drawn over the lane (playhead, loop dim), positioned by the host."
+        },
+        {
+          "name": "backdrop",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Drawn under the lane, dimmed and out of reach of the pointer: what the automation plays against (a track's waveform over the same window). Read only."
+        },
+        {
+          "name": "gridLines",
+          "kind": "other",
+          "type": "readonly (readonly [number, number])[]",
+          "optional": true,
+          "doc": "Grid lines, as beat positions with their weight (0 sub-beat, 1 beat, 2 bar)."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "'active; fill' colour tokens. Default the ring colour."
+        },
+        {
+          "name": "onStatus",
+          "kind": "other",
+          "type": "(text: string) => void",
+          "optional": true,
+          "doc": "Shown in the status line while a gesture runs (\"Axis X · 2.1.1 · 64 %\")."
+        },
+        {
+          "name": "formatBeat",
+          "kind": "other",
+          "type": "(beat: number) => string",
+          "optional": true,
+          "doc": "Formats a beat for the status line."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "AutomationShapeMenu": {
+      "name": "AutomationShapeMenu",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/automation-lane.tsx",
+      "slot": "automation-shape-menu",
+      "description": "The Insert shape panel: ten shapes × 1 / 2 / 4 / 8 cycles over the selection or the loop.",
+      "props": [
+        {
+          "name": "rangeLabel",
+          "kind": "string",
+          "optional": false,
+          "doc": "Where the range comes from, for the heading (\"Loop · 1.1.1 – 5.1.1\")."
+        },
+        {
+          "name": "cycles",
+          "kind": "number",
+          "optional": false
+        },
+        {
+          "name": "onCyclesChange",
+          "kind": "other",
+          "type": "(cycles: number) => void",
+          "optional": false
+        },
+        {
+          "name": "onPick",
+          "kind": "other",
+          "type": "(shapeId: string) => void",
+          "optional": false
+        },
+        {
+          "name": "binary",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A toggle lane: only Square makes sense."
+        },
+        {
+          "name": "hint",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The hint under the shapes."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
     "Avatar": {
       "name": "Avatar",
       "subpath": "plantasia.space-design/react",
@@ -938,6 +1834,16 @@ export const componentManifest = {
           ],
           "optional": true,
           "doc": "Quiet, borderless state labels. Where `variant` sets the badge's weight, `tone` sets its meaning: a row of them reads as one calm group while staying tellable apart. Use for entity state (draft, audience, licence) — reserve the bordered/solid `variant`s for emphasis. Applied after `variant`, so a tone overrides that variant's fill and border. The tint is spelled out with `color-mix` rather than an opacity modifier (`bg-success/15`): the semantic colors reach Tailwind through `@theme inline` as bare `var(--…)`, so the shorthand compiles to a SOLID fallback plus a `@supports color-mix` rule — consumers that miss the at-rule get an opaque chip. Spelling the mix out avoids the fallback. Both colors read `var(--…)` directly rather than the `text-warning`/`bg-success` token utilities, which only exist where the `@theme` mapping in styles/theme.css is loaded — the package's own index.css does not import it. The `color:` prefix is load-bearing: without it `text-[var(--x)]` is ambiguous (color or font-size?), tailwind-merge cannot drop the variant's own text color, and the variant wins."
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` for names and other text of unknown length. See `ContentFit`."
         }
       ],
       "props": [
@@ -951,6 +1857,215 @@ export const componentManifest = {
         "target": "span",
         "kind": "element"
       }
+    },
+    "BodySelector": {
+      "name": "BodySelector",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/body-selector.tsx",
+      "slot": "body-selector",
+      "description": "Pick one body of a world's system — Star, Moon, World — one glyph button each, top to bottom. Presentational and controlled: it knows nothing of a camera or an editor. A host wires the pick (play moves its camera there; a Studio shows that body's cards) and says which bodies are present.",
+      "variants": [
+        {
+          "name": "value",
+          "options": [
+            "world",
+            "star",
+            "moon"
+          ],
+          "optional": false,
+          "doc": "The picked body; none when null."
+        },
+        {
+          "name": "variant",
+          "options": [
+            "default",
+            "plain"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "bodies",
+          "kind": "other",
+          "type": "readonly BodyKey[]",
+          "optional": true,
+          "doc": "The bodies present, in the order drawn. Defaults to all three in `BODY_ORDER`."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(body: BodyKey) => void",
+          "optional": false
+        },
+        {
+          "name": "isEnabled",
+          "kind": "other",
+          "type": "(body: BodyKey) => boolean",
+          "optional": true,
+          "doc": "A body drawn but not pickable now (no star data yet). Every body is pickable by default."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<Record<BodyKey, string>>",
+          "optional": true,
+          "doc": "Each body's name: its button's accessible name and tooltip."
+        },
+        {
+          "name": "hint",
+          "kind": "other",
+          "type": "(body: BodyKey) => string | undefined",
+          "optional": true,
+          "doc": "A longer tooltip than the name, for a host's hint layer (`data-hint`)."
+        },
+        {
+          "name": "buttonProps",
+          "kind": "other",
+          "type": "(body: BodyKey) => BodyButtonProps | undefined",
+          "optional": true,
+          "doc": "Extra props for one body's button (a MIDI-learn hook's)."
+        },
+        {
+          "name": "buttonClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Classes on every button; with `variant=\"plain\"` they are its whole look."
+        }
+      ]
+    },
+    "BottomDock": {
+      "name": "BottomDock",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/bottom-dock.tsx",
+      "slot": "bottom-dock",
+      "variants": [
+        {
+          "name": "surface",
+          "options": [
+            "glass",
+            "clear",
+            "solid",
+            "frosted"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "bar",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Strip at the top of the dock (tabs, title, trigger)."
+        },
+        {
+          "name": "barWhenClosed",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Keep the bar while closed (default). `false` = a closed dock folds down to its handle alone, a thin strip at the bottom that opens it with a tap or a drag up."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Body content; hidden while collapsed."
+        },
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Body height in px."
+        },
+        {
+          "name": "defaultSize",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "onSizeChange",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": true,
+          "doc": "Fires continuously while resizing."
+        },
+        {
+          "name": "onResizeEnd",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": true,
+          "doc": "Fires once when a drag or key resize settles — the moment to persist the size."
+        },
+        {
+          "name": "minSize",
+          "kind": "number",
+          "optional": true,
+          "doc": "Smallest body height in px."
+        },
+        {
+          "name": "maxSize",
+          "kind": "number",
+          "optional": true,
+          "doc": "Largest body height in px. The fraction below still applies when it is smaller."
+        },
+        {
+          "name": "stops",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "Named resting heights (body px). A drag released near one settles on it, and the arrow keys move from stop to stop (min and max are the ends); any height in range stays reachable by drag."
+        },
+        {
+          "name": "maxFraction",
+          "kind": "number",
+          "optional": true,
+          "doc": "Largest body height as a fraction of the dock's parent height (ignored when unmeasurable)."
+        },
+        {
+          "name": "closeThreshold",
+          "kind": "other",
+          "type": "number | false",
+          "optional": true,
+          "doc": "How far (px) below `minSize` the handle has to be dragged to close the dock on release. `false` = a drag only resizes."
+        },
+        {
+          "name": "resizeLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name of the resize handle."
+        }
+      ]
+    },
+    "BottomDockTrigger": {
+      "name": "BottomDockTrigger",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/bottom-dock.tsx",
+      "slot": "bottom-dock-trigger",
+      "description": "Toggles the nearest `BottomDock` open/collapsed. Reflects state via `aria-expanded`.",
+      "props": [
+        {
+          "name": "asChild",
+          "kind": "boolean",
+          "optional": true
+        }
+      ]
     },
     "BottomNavBar": {
       "name": "BottomNavBar",
@@ -1034,9 +2149,20 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
         }
       ],
       "props": [
@@ -1139,6 +2265,41 @@ export const componentManifest = {
         "kind": "element"
       }
     },
+    "BudOrb": {
+      "name": "BudOrb",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-orbs.tsx",
+      "slot": "bud-orb",
+      "description": "Orchidea thinking: a closed bud on a stem that opens wider on each breath (four orchid heartbeats), a small character changing at its heart on each beat. Decorative: the row says what it means.",
+      "variants": [
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place Orchidea is working on, for its colour. Plain ink (`currentColor`) without one."
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Size in px. Default 20, the conversation's row size, which has its own small design."
+        },
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Opens the bud fully: how a finished request ends, in the place's colour. It eases open and stays."
+        }
+      ]
+    },
     "Button": {
       "name": "Button",
       "subpath": "plantasia.space-design/react",
@@ -1168,10 +2329,21 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true,
           "default": "default"
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
         }
       ],
       "props": [
@@ -1192,6 +2364,28 @@ export const componentManifest = {
       "module": "react/button.tsx",
       "slot": "button-group",
       "description": "the rail instead of punching through the group bounds.",
+      "variants": [
+        {
+          "name": "tone",
+          "options": [
+            "nav",
+            "filter"
+          ],
+          "optional": true,
+          "doc": "`filter` (default) mutes the buttons not chosen: a choice among views of one thing. `nav` keeps them at full colour and marks hover and keyboard focus with a soft fill: places to go."
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "wrap",
+            "shrink",
+            "scroll"
+          ],
+          "optional": true,
+          "doc": "What the group does when its buttons don't fit: `nowrap` (default), `wrap` or `scroll`. See `GroupFit`."
+        }
+      ],
       "forwardsTo": {
         "target": "div",
         "kind": "element"
@@ -1215,7 +2409,8 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true
         }
@@ -1266,6 +2461,47 @@ export const componentManifest = {
         "target": "div",
         "kind": "element"
       }
+    },
+    "CardExpandFooter": {
+      "name": "CardExpandFooter",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": "card-expand-footer",
+      "description": "The card's own \"show details\" chevron, across its full width.",
+      "props": [
+        {
+          "name": "expanded",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onToggle",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "expandLabel",
+          "kind": "string",
+          "optional": false,
+          "doc": "Translate at the call site."
+        },
+        {
+          "name": "collapseLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "iconClassName",
+          "kind": "string",
+          "optional": true
+        }
+      ]
     },
     "CardFooter": {
       "name": "CardFooter",
@@ -1347,6 +2583,27 @@ export const componentManifest = {
         "kind": "element"
       }
     },
+    "CarouselDots": {
+      "name": "CarouselDots",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/carousel.tsx",
+      "slot": "carousel-dots",
+      "description": "One point per page, the page in view brighter. `reveal=\"always\"` keeps them; `\"moving\"` shows them only while a hand presses or the page changes, and lets them fade a moment after the carousel settles, so at rest nothing is drawn. They show only: a touch passes through. Their colour is the text's (`currentColor`).",
+      "variants": [
+        {
+          "name": "reveal",
+          "options": [
+            "always",
+            "moving"
+          ],
+          "optional": true
+        }
+      ],
+      "forwardsTo": {
+        "target": "div",
+        "kind": "element"
+      }
+    },
     "CarouselItem": {
       "name": "CarouselItem",
       "subpath": "plantasia.space-design/react",
@@ -1385,9 +2642,20 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
         }
       ],
       "props": [
@@ -1426,9 +2694,20 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
         }
       ],
       "props": [
@@ -1572,6 +2851,148 @@ export const componentManifest = {
         "kind": "element"
       }
     },
+    "ChatRail": {
+      "name": "ChatRail",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/chat-rail/chat-rail.tsx",
+      "slot": "chat-rail",
+      "variants": [
+        {
+          "name": "defaultCorner",
+          "options": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "messages",
+          "kind": "other",
+          "type": "ChatRailMessage[]",
+          "optional": false
+        },
+        {
+          "name": "ownId",
+          "kind": "string",
+          "optional": true,
+          "doc": "Your own author id — lines matching it render as yours and carry no row menu."
+        },
+        {
+          "name": "canWrite",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "False disables the composer (e.g. no display name yet)."
+        },
+        {
+          "name": "onSend",
+          "kind": "other",
+          "type": "(text: string) => void",
+          "optional": false
+        },
+        {
+          "name": "onRetry",
+          "kind": "other",
+          "type": "(id: string) => void",
+          "optional": true
+        },
+        {
+          "name": "menuFor",
+          "kind": "other",
+          "type": "(message: ChatRailMessage) => ChatRailMenuItem[]",
+          "optional": true,
+          "doc": "Row menu contents. Omit for a read-only rail — no trigger is rendered."
+        },
+        {
+          "name": "avatarFor",
+          "kind": "other",
+          "type": "(message: ChatRailMessage) => ReactNode",
+          "optional": true,
+          "doc": "A face for the sender of a line, rendered at the head of it. Supplied per row by the consumer, exactly like `menuFor`, because turning an author id into a picture takes a roster, a profile cache and a notion of who counts as a guest — none of which the rail can hold without becoming a room component. Omit it and the rail looks as it always did: identity carried by name colour alone. Returning null for a given row is the same as omitting it, so a consumer can face some senders and not others without the rows disagreeing about their height — the slot is `1.35em` square, sized off the line's own text, and it is only there when there is something in it. The node must be NON-INTERACTIVE. The name beside it already says who this is, so the slot is hidden from assistive technology; anything focusable inside it would be a tab stop that announces nothing. A picture, not a profile link — the row menu is where actions belong."
+        },
+        {
+          "name": "footer",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quiet line between the feed and the composer (e.g. \"3 muted · unmute all\")."
+        },
+        {
+          "name": "defaultOpen",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Whether the rail starts open. Uncontrolled, like `defaultCorner` — the rail still owns the open/collapsed gesture from then on. For hosts where talking IS the screen's purpose (a lobby, a waiting room) rather than a thing you might turn to mid-task."
+        },
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Controlled open state. Pass it (with `onOpenChange`) when the host owns the gesture — a room that has moved the chat bubble into its own chrome, say. Leave it out and the rail keeps owning open/collapsed itself, seeded from `defaultOpen`."
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "hideTrigger",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Drop the rail's own dockable bubble. Only meaningful alongside `open`: without a host control there would be no way left to open the rail at all."
+        },
+        {
+          "name": "onUnreadChange",
+          "kind": "other",
+          "type": "(unread: number) => void",
+          "optional": true,
+          "doc": "Unread count, so a host that hid the trigger can badge its own control instead. Called only when the count actually changes, so an inline arrow is fine — it does not have to be memoized."
+        },
+        {
+          "name": "storageKey",
+          "kind": "string",
+          "optional": true,
+          "doc": "Where the docked corner is remembered. `null` disables persistence."
+        },
+        {
+          "name": "bottomClearance",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extra room to leave at the bottom edge on top of the safe-area inset — a transport bar, a bottom nav. Any CSS length. The rail cannot know what its host puts there, so the host says."
+        },
+        {
+          "name": "topClearance",
+          "kind": "string",
+          "optional": true,
+          "doc": "The same at the top edge — a transport bar, a room header. A rail docked top hangs BELOW it rather than over it, which is what lets the panel sit under the control that opened it."
+        },
+        {
+          "name": "maxVisible",
+          "kind": "number",
+          "optional": true,
+          "doc": "Newest N lines kept in the DOM. The rail is a ticker, not an archive."
+        },
+        {
+          "name": "maxLength",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "ChatRailLabels",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
     "Checkbox": {
       "name": "Checkbox",
       "subpath": "plantasia.space-design/react",
@@ -1581,6 +3002,58 @@ export const componentManifest = {
         "target": "CheckboxPrimitive.Root",
         "kind": "primitive",
         "module": "@radix-ui/react-checkbox"
+      }
+    },
+    "ChoiceTile": {
+      "name": "ChoiceTile",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/choice-tiles.tsx",
+      "slot": "choice-tile",
+      "props": [
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The tile's glyph. Drawn in the primary accent, 24px."
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The choice, verb first: \"Create a jam\"."
+        },
+        {
+          "name": "hint",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "One short line under the title. Optional; keep it to a few words."
+        },
+        {
+          "name": "asChild",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Render as the child element (a link) instead of a `<button>`."
+        },
+        {
+          "name": "selected",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Marks the tile as the current choice when the row works as tabs (a page whose mode is one of these choices). Paints it in the primary accent and sets `aria-pressed` on a button."
+        }
+      ]
+    },
+    "ChoiceTiles": {
+      "name": "ChoiceTiles",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/choice-tiles.tsx",
+      "slot": "choice-tiles",
+      "description": "A row of two or three equal ways in: \"Find a public jam\" and \"Create a jam\". Each tile is one tappable destination — icon, label, optional one-line hint — so a surface can offer its choices directly instead of one generic CTA plus a paragraph explaining them. Layout follows the ROW's width, not the viewport (it is a container): narrow, each tile stacks icon over label, centred; from `@md` up the icon sits beside the text. So it stays balanced in a phone feed and in a wide desktop column alike. Presentation only. Put it inside whatever frame the surface uses (e.g. `FourCornerCard`) and pass each tile its destination with `asChild` over the app's link: <ChoiceTiles aria-label=\"Playground\"> <ChoiceTile asChild icon={<Radius />} title=\"Find a public jam\" hint=\"Join people now\"> <Link href=\"/playground\" /> </ChoiceTile> … </ChoiceTiles>",
+      "forwardsTo": {
+        "target": "div",
+        "kind": "element"
       }
     },
     "Clip": {
@@ -1635,6 +3108,13 @@ export const componentManifest = {
           "type": "(id: string, rowDelta: number) => void",
           "optional": true,
           "doc": "Body drag END crossed ≥ half a {@link rowHeight} vertically → proposed `rowDelta` (negative = up, positive = down). The horizontal {@link onMove} still fires throughout, so a diagonal drag both retimes and changes track."
+        },
+        {
+          "name": "onDuplicate",
+          "kind": "other",
+          "type": "(id: string, info: BlockDuplicateInfo) => void",
+          "optional": true,
+          "doc": "Alt/Option-drag the body to DUPLICATE: on release with Alt held, fires the proposed drop `{startSec,endSec}` plus the resolved `rowDelta` (target-track offset) in one payload INSTEAD OF {@link onMove}/{@link onCrossTrack} — the app drops a copy there and leaves the original in place. Optional/additive: without this prop (or Alt not held at release) the drag just moves."
         },
         {
           "name": "snapSec",
@@ -1855,7 +3335,20 @@ export const componentManifest = {
       "name": "ColorControl",
       "subpath": "plantasia.space-design/react",
       "module": "react/color-control.tsx",
-      "slot": "color-control",
+      "slot": null,
+      "description": "ColorControl — the design system's colour picker. `mode` picks what is chosen: a hex colour (default), a light's colour temperature (`\"cct\"`), or a light's hue and saturation (`\"hsi\"`).",
+      "variants": [
+        {
+          "name": "mode",
+          "options": [
+            "hex",
+            "cct",
+            "hsi"
+          ],
+          "optional": true,
+          "doc": "A colour as hex (the default). `\"cct\"` and `\"hsi\"` pick a light's colour instead."
+        }
+      ],
       "props": [
         {
           "name": "label",
@@ -1863,9 +3356,20 @@ export const componentManifest = {
           "optional": true
         },
         {
+          "name": "hideLabel",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Drop the caption and keep only the swatch. For rows that already name the control beside it — a caption stacked above one chip makes it the shortest thing in the row and the hardest to see."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
           "name": "value",
           "kind": "string",
-          "optional": false,
+          "optional": true,
           "doc": "Current colour as `#rrggbb` (or any CSS colour string — parsed)."
         },
         {
@@ -1914,9 +3418,66 @@ export const componentManifest = {
           "doc": "Alpha change (fires together with onAlphaInput — arrow slider has no separate commit)."
         },
         {
-          "name": "className",
-          "kind": "string",
+          "name": "kelvin",
+          "kind": "number",
           "optional": true
+        },
+        {
+          "name": "gm",
+          "kind": "number",
+          "optional": true,
+          "doc": "Green–magenta shift, −10 (green) … +10 (magenta). Omit to leave the G/M row out."
+        },
+        {
+          "name": "range",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "The temperature span, in kelvin. Default 2300–10000 K."
+        },
+        {
+          "name": "presets",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "One-tap temperatures, in kelvin. Default 3200, 5600 and 6500 K; an empty list hides them."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "{ temperature?: string | undefined; gm?: string | undefined; }",
+          "optional": true,
+          "doc": "Visible words, for the host's language."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: CctValue) => void",
+          "optional": true,
+          "doc": "Live, on every step."
+        },
+        {
+          "name": "onValueCommit",
+          "kind": "other",
+          "type": "(value: CctValue) => void",
+          "optional": true,
+          "doc": "Once, when a drag, key, preset or typed value ends."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "hue",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "saturation",
+          "kind": "number",
+          "optional": true,
+          "doc": "0–100 %."
         }
       ]
     },
@@ -1930,7 +3491,64 @@ export const componentManifest = {
       "name": "CommandDialog",
       "subpath": "plantasia.space-design/react",
       "module": "react/command.tsx",
-      "slot": null
+      "slot": null,
+      "props": [
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": true,
+          "doc": "Its name for screen readers (not shown: the input is what people see)."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where it is portalled (a fullscreen element, a themed scope)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "filter",
+          "kind": "other",
+          "type": "CommandFilter",
+          "optional": true,
+          "doc": "How an item ranks against the search (cmdk's `filter`): its default is a fuzzy letter match."
+        },
+        {
+          "name": "shouldFilter",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "False when the items are already the search's results (searched elsewhere): shown as given."
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": true,
+          "doc": "The selected item's value, when the caller keeps it (cmdk's `value`); empty selects the first."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "showCloseButton",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The X in the corner (on by default)."
+        }
+      ]
     },
     "CommandEmpty": {
       "name": "CommandEmpty",
@@ -1948,7 +3566,34 @@ export const componentManifest = {
       "name": "CommandInput",
       "subpath": "plantasia.space-design/react",
       "module": "react/command.tsx",
-      "slot": null
+      "slot": "command-input-field",
+      "props": [
+        {
+          "name": "trailing",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Beside the field, outside it (a menu's scope buttons)."
+        },
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The glyph at the field's start (a telescope by default)."
+        },
+        {
+          "name": "wrapperClassName",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "fieldClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "The field itself (its glyph and its input), apart from what sits beside it."
+        }
+      ]
     },
     "CommandItem": {
       "name": "CommandItem",
@@ -1961,6 +3606,82 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/command.tsx",
       "slot": null
+    },
+    "CommandMenu": {
+      "name": "CommandMenu",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/command-menu.tsx",
+      "slot": "command-menu-scope",
+      "description": "The ⌘K menu: an app's commands in groups, searchable by their words, each with its key. Picking one closes the menu, then runs it (after the menu lets go of focus, so it lands on the page). Every app hands in its own commands; the menu looks the same everywhere. With `scopes` it also searches elsewhere (the app's content), one scope at a time, switched with Tab.",
+      "props": [
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": false,
+          "doc": "Its name for screen readers."
+        },
+        {
+          "name": "placeholder",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "emptyLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "Shown when nothing matches."
+        },
+        {
+          "name": "groups",
+          "kind": "other",
+          "type": "CommandMenuGroup[]",
+          "optional": false
+        },
+        {
+          "name": "scopes",
+          "kind": "other",
+          "type": "CommandMenuScope[]",
+          "optional": true,
+          "doc": "Where it searches, first one by default, picked beside the field or with Tab. With scopes the menu opens as a bare field and shows rows once something is typed."
+        },
+        {
+          "name": "loadingLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown while a scope's search is on its way."
+        },
+        {
+          "name": "switchHint",
+          "kind": "string",
+          "optional": true,
+          "doc": "The key named in a scope button's hint."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where it is portalled (a fullscreen element, a themed scope)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
     },
     "CommandSeparator": {
       "name": "CommandSeparator",
@@ -2000,8 +3721,8 @@ export const componentManifest = {
           "name": "indicator",
           "options": [
             "none",
-            "left",
-            "right"
+            "right",
+            "left"
           ],
           "optional": true,
           "doc": "Where the checkmark sits. Mirrors DropdownMenuCheckboxItem. Default \"left\"."
@@ -2114,8 +3835,8 @@ export const componentManifest = {
           "name": "indicator",
           "options": [
             "none",
-            "left",
-            "right"
+            "right",
+            "left"
           ],
           "optional": true,
           "doc": "Selection dot placement. Mirrors DropdownMenuRadioItem. Default \"left\"."
@@ -2276,6 +3997,285 @@ export const componentManifest = {
         }
       ]
     },
+    "CreditDetailsDialog": {
+      "name": "CreditDetailsDialog",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/credit-usage-card.tsx",
+      "slot": "credit-details",
+      "description": "CreditDetailsDialog — everything behind the card's ⓘ: a ring in the card's tones with what is left inside, its legend, the monthly credits (plan, bonus) and the bought credits by the day they expire, then the order they are spent in. No lines anywhere: rows are spaced, the dialog has no border.",
+      "props": [
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": false
+        },
+        {
+          "name": "credits",
+          "kind": "other",
+          "type": "CreditBalance",
+          "optional": false,
+          "doc": "`usage.credits` as the endpoint gives it; only a current shape opens."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "CreditUsageCardLabels",
+          "optional": false
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where the dialog portals to (a host's themed container)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true,
+          "doc": "Classes for the portalled dialog, so a host can theme its portal."
+        },
+        {
+          "name": "onCloseAutoFocus",
+          "kind": "other",
+          "type": "(event: Event) => void",
+          "optional": true,
+          "doc": "Where focus goes once it closes (a host whose opener is gone puts it back on its own trigger)."
+        }
+      ]
+    },
+    "CreditPrice": {
+      "name": "CreditPrice",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/credit-price.tsx",
+      "slot": "credit-price",
+      "props": [
+        {
+          "name": "price",
+          "kind": "other",
+          "type": "CreditPlanPrice",
+          "optional": false
+        },
+        {
+          "name": "words",
+          "kind": "other",
+          "type": "CreditPriceWords",
+          "optional": false
+        }
+      ]
+    },
+    "CreditRing": {
+      "name": "CreditRing",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/credit-usage-card.tsx",
+      "slot": "credit-ring",
+      "description": "A circle filled clockwise from the top, one arc per tone, over a faint track of the rest.",
+      "props": [
+        {
+          "name": "segments",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": false,
+          "doc": "The share of the ring each tone fills, in order (plan, bonus, bought), 0 to 1 each."
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Width and height in px."
+        },
+        {
+          "name": "thickness",
+          "kind": "number",
+          "optional": true,
+          "doc": "The ring's stroke in px."
+        }
+      ]
+    },
+    "CreditUsageCard": {
+      "name": "CreditUsageCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/credit-usage-card.tsx",
+      "slot": "credit-usage-card",
+      "variants": [
+        {
+          "name": "variant",
+          "options": [
+            "plain",
+            "card",
+            "bar"
+          ],
+          "optional": true,
+          "doc": "`card` stands alone; `plain` sits inside another surface (a menu's drop-up), with no frame; `bar` is the quiet one under a form's action: the bar and one small line, no title."
+        }
+      ],
+      "props": [
+        {
+          "name": "credits",
+          "kind": "other",
+          "type": "CreditBalance",
+          "optional": false,
+          "doc": "`usage.credits` as the endpoint gives it. Nothing renders without it (still loading)."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "CreditUsageCardLabels",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "\"AI credits\"."
+        },
+        {
+          "name": "action",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Beside the ⓘ, quiet: the host's one action (\"Get credits\")."
+        },
+        {
+          "name": "onInfo",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "The ⓘ hands over to the host (one that keeps the details outside a closing menu). Without it the card opens them itself."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where the details portal to (a host's themed container)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "CreditUsageMenu": {
+      "name": "CreditUsageMenu",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/credit-usage-menu.tsx",
+      "slot": "credit-usage-menu",
+      "variants": [
+        {
+          "name": "size",
+          "options": [
+            "default",
+            "sm"
+          ],
+          "optional": true,
+          "doc": "`sm` matches a small control beside it (a model picker in a compose box)."
+        },
+        {
+          "name": "side",
+          "options": [
+            "top",
+            "bottom"
+          ],
+          "optional": true,
+          "doc": "Where the drop-up opens from the ring: up by default, as from a compose box."
+        },
+        {
+          "name": "align",
+          "options": [
+            "center",
+            "start",
+            "end"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "credits",
+          "kind": "other",
+          "type": "CreditBalance",
+          "optional": false,
+          "doc": "`usage.credits` as the endpoint gives it. Nothing renders without it (still loading)."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "CreditUsageCardLabels",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": false,
+          "doc": "The drop-up's title (\"AI credits\"); also starts the ring's accessible name."
+        },
+        {
+          "name": "remainingLabel",
+          "kind": "other",
+          "type": "(remaining: number) => string",
+          "optional": false,
+          "doc": "What is left, worded by the consumer (\"125 credits left\"): the ring's hover and accessible name."
+        },
+        {
+          "name": "buyHref",
+          "kind": "string",
+          "optional": true,
+          "doc": "Where to get more credits, with its words (\"Get credits\"). Opens in the same tab."
+        },
+        {
+          "name": "buyLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onBuy",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Get credits in place (the host's sheet): the drop-up closes and this runs; wins over `buyHref`."
+        },
+        {
+          "name": "manageHref",
+          "kind": "string",
+          "optional": true,
+          "doc": "A second quiet link, to where the credits are managed (\"Plan & credits\"). Same tab."
+        },
+        {
+          "name": "manageLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "contentClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Classes for the portalled drop-up and details, so a host can theme its portals."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where the drop-up and the details portal to (a host's themed container)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
     "CurveTrack": {
       "name": "CurveTrack",
       "subpath": "plantasia.space-design/react/timeline",
@@ -2396,6 +4396,251 @@ export const componentManifest = {
         }
       ]
     },
+    "DataList": {
+      "name": "DataList",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/data-list.tsx",
+      "slot": "checkbox",
+      "variants": [
+        {
+          "name": "layout",
+          "options": [
+            "table",
+            "auto",
+            "compact"
+          ],
+          "optional": true,
+          "doc": "`auto` (default) measures the list's container and swaps at `compactBelow`."
+        },
+        {
+          "name": "selectionMode",
+          "options": [
+            "none",
+            "single",
+            "multiple"
+          ],
+          "optional": true
+        },
+        {
+          "name": "compactSelection",
+          "options": [
+            "button",
+            "always",
+            "long-press"
+          ],
+          "optional": true,
+          "doc": "How the compact layout reveals its checkboxes. Ignored by the table layout."
+        },
+        {
+          "name": "stripLabels",
+          "options": [
+            "auto",
+            "show",
+            "hide"
+          ],
+          "optional": true,
+          "doc": "Whether the strip's buttons keep their words. `auto` (the default) drops them for the icons alone the moment the strip cannot fit them, and puts them back when it can — the count and two icons fit where a count and two labels do not. `show` and `hide` are for a consumer that already knows how much room it has. An action with no icon always keeps its label."
+        }
+      ],
+      "props": [
+        {
+          "name": "rows",
+          "kind": "other",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "columns",
+          "kind": "other",
+          "type": "readonly DataListColumn<T>[]",
+          "optional": false
+        },
+        {
+          "name": "rowId",
+          "kind": "other",
+          "type": "(row: T) => string",
+          "optional": false,
+          "doc": "Stable identity per row — selection, grouping and the keyboard cursor all key off it."
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Heading inside the list's own frame. Omit for a bare list."
+        },
+        {
+          "name": "caption",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Second line under the title — a count, a total."
+        },
+        {
+          "name": "compactBelow",
+          "kind": "number",
+          "optional": true,
+          "doc": "Container width, in px, under which `auto` uses the compact layout."
+        },
+        {
+          "name": "compact",
+          "kind": "other",
+          "type": "DataListCompact<T>",
+          "optional": true
+        },
+        {
+          "name": "grouping",
+          "kind": "other",
+          "type": "DataListGrouping<T>",
+          "optional": true
+        },
+        {
+          "name": "sort",
+          "kind": "other",
+          "type": "DataListSort",
+          "optional": true,
+          "doc": "Controlled sort — pass with `onSortChange` to persist it."
+        },
+        {
+          "name": "defaultSort",
+          "kind": "other",
+          "type": "DataListSort",
+          "optional": true,
+          "doc": "The sort to open on. Omit and rows stay in the order they were given."
+        },
+        {
+          "name": "onSortChange",
+          "kind": "other",
+          "type": "(sort: DataListSort) => void",
+          "optional": true
+        },
+        {
+          "name": "selected",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "Controlled selection, as row ids."
+        },
+        {
+          "name": "defaultSelected",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true
+        },
+        {
+          "name": "onSelectedChange",
+          "kind": "other",
+          "type": "(ids: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "selectionSummary",
+          "kind": "other",
+          "type": "(rows: T[], total: number) => ReactNode",
+          "optional": true,
+          "doc": "Replaces the strip's default \"n of m selected\" — e.g. to add how much space it frees."
+        },
+        {
+          "name": "actions",
+          "kind": "other",
+          "type": "readonly DataListAction<T>[]",
+          "optional": true,
+          "doc": "What can be done to a selection. Those marked `strip` are buttons in the selection strip, visible without being looked for; all of them are in the right-click menu on a row. Right-clicking inside the selection acts on the whole selection; right-clicking outside it selects that row first, the way a file browser does."
+        },
+        {
+          "name": "drag",
+          "kind": "other",
+          "type": "DataListDrag",
+          "optional": true,
+          "doc": "Makes rows draggable. Omit and no drag machinery is attached at all — no pointer handlers, no `touch-action`, nothing. Note the one cost: while this is set, rows carry `touch-action: pan-y`, so a horizontal finger pan on a row starts a drag instead of scrolling the table layout sideways. Vertical scrolling is untouched."
+        },
+        {
+          "name": "onRowActivate",
+          "kind": "other",
+          "type": "(row: T) => void",
+          "optional": true,
+          "doc": "Enter, or a double click, on a row. With this set, Enter activates and Space selects."
+        },
+        {
+          "name": "loading",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "error",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Anything truthy paints the error state instead of the rows."
+        },
+        {
+          "name": "onRetry",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "empty",
+          "kind": "other",
+          "type": "DataListEmpty",
+          "optional": true
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<DataListLabels>",
+          "optional": true
+        },
+        {
+          "name": "rowHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "Row height in px — also the windowed row height. Defaults to 24 (table) / 52 (compact)."
+        },
+        {
+          "name": "virtualizeAbove",
+          "kind": "number",
+          "optional": true,
+          "doc": "Above this many visible rows the body mounts through a window."
+        },
+        {
+          "name": "hiddenColumns",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "Keys of `hideable` columns to drop. Ignored for columns that are not `hideable`."
+        },
+        {
+          "name": "frame",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Whether the list draws a box around itself. `false` lets it sit on the page like any other section — the shape a full-width page wants, where a border would only redraw the page edge."
+        },
+        {
+          "name": "height",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true,
+          "doc": "Fixed height for the whole frame. Without it the list grows to its content."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
     "DialogContent": {
       "name": "DialogContent",
       "subpath": "plantasia.space-design/react",
@@ -2408,6 +4653,12 @@ export const componentManifest = {
           "type": "HTMLElement",
           "optional": true,
           "doc": "Optional Radix Portal container. Defaults to `document.body`. Pass a themed element so the portalled dialog inherits that scope's tokens instead of the host document's theme."
+        },
+        {
+          "name": "showCloseButton",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Render the corner close (X) button. Defaults to `true`. This hides the button only; Escape and outside clicks still ask to close through `onOpenChange`. A dialog that must be left through its own actions is controlled (`open`) and ignores that request."
         }
       ]
     },
@@ -2448,6 +4699,426 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/dialog.tsx",
       "slot": "dialog-title"
+    },
+    "DnaFauna": {
+      "name": "DnaFauna",
+      "subpath": "plantasia.space-design/react/dna",
+      "module": "react/dna/fauna.tsx",
+      "slot": "dna-fauna",
+      "description": "The fauna DNA figure: a dragon curve folded by diversity and intelligence.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "diversity",
+          "kind": "number",
+          "optional": false,
+          "doc": "1..5"
+        },
+        {
+          "name": "intelligence",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "relationship",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "gravity",
+          "kind": "number",
+          "optional": true,
+          "doc": "m/s^2; defaults to ~9.81."
+        },
+        {
+          "name": "seed",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true,
+          "doc": "Overrides the seed derived from the section's own values. Note that `worldId` takes precedence over it, so passing both leaves this without effect."
+        },
+        {
+          "name": "worldId",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "elementMix",
+          "kind": "other",
+          "type": "{ air: number; water: number; fire: number; earth: number; }",
+          "optional": true,
+          "doc": "Accepted for API parity; the fauna figure does not read the elemental mix."
+        },
+        {
+          "name": "lineWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Line width multiplier (default 1.5)."
+        },
+        {
+          "name": "canvasColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke colour. Falls back to `--color-foreground` when omitted."
+        }
+      ]
+    },
+    "DnaFlora": {
+      "name": "DnaFlora",
+      "subpath": "plantasia.space-design/react/dna",
+      "module": "react/dna/flora.tsx",
+      "slot": "dna-flora",
+      "description": "The flora DNA figure: a branching L-system plant.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "abundance",
+          "kind": "number",
+          "optional": false,
+          "doc": "1..5"
+        },
+        {
+          "name": "types",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "culturalValue",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "seed",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true,
+          "doc": "Overrides the seed derived from the section's own values. Note that `worldId` takes precedence over it, so passing both leaves this without effect."
+        },
+        {
+          "name": "gravity",
+          "kind": "number",
+          "optional": true,
+          "doc": "m/s^2; defaults to ~9.81."
+        },
+        {
+          "name": "worldId",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "elementMix",
+          "kind": "other",
+          "type": "{ air: number; water: number; fire: number; earth: number; }",
+          "optional": true,
+          "doc": "Accepted for API parity; the flora figure does not read the elemental mix."
+        },
+        {
+          "name": "lineWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Line width multiplier (default 1.5)."
+        },
+        {
+          "name": "canvasColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke colour. Falls back to the computed `color` when omitted."
+        }
+      ]
+    },
+    "DnaGeography": {
+      "name": "DnaGeography",
+      "subpath": "plantasia.space-design/react/dna",
+      "module": "react/dna/geography.tsx",
+      "slot": "dna-geography",
+      "description": "The geography DNA figure: a space-filling curve shaped by the world's biomes.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "terrestrial",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "freshwater",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "marine",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "gravity",
+          "kind": "number",
+          "optional": true,
+          "doc": "m/s^2; defaults to ~9.81."
+        },
+        {
+          "name": "seed",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true,
+          "doc": "Overrides the seed derived from the section's own values. Note that `worldId` takes precedence over it, so passing both leaves this without effect."
+        },
+        {
+          "name": "worldId",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "elementMix",
+          "kind": "other",
+          "type": "{ air: number; water: number; fire: number; earth: number; }",
+          "optional": true,
+          "doc": "Accepted for API parity; the geography figure does not read the elemental mix."
+        },
+        {
+          "name": "lineWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Line width multiplier (default 1.5)."
+        },
+        {
+          "name": "canvasColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke colour. Falls back to `--color-border` when omitted."
+        }
+      ]
+    },
+    "DnaHistory": {
+      "name": "DnaHistory",
+      "subpath": "plantasia.space-design/react/dna",
+      "module": "react/dna/history.tsx",
+      "slot": "dna-history",
+      "description": "The history DNA figure: a Sierpinski gasket or its arrowhead curve.",
+      "variants": [
+        {
+          "name": "pattern",
+          "options": [
+            "sierpinski",
+            "arrowhead"
+          ],
+          "optional": true,
+          "doc": "Forces the pattern instead of deriving it from `age`."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "age",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "foundingEvent",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "majorConflict",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "gravity",
+          "kind": "number",
+          "optional": true,
+          "doc": "m/s^2; defaults to ~9.81."
+        },
+        {
+          "name": "seed",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true,
+          "doc": "Overrides the seed derived from the section's own values. Note that `worldId` takes precedence over it, so passing both leaves this without effect."
+        },
+        {
+          "name": "worldId",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "elementMix",
+          "kind": "other",
+          "type": "{ air: number; water: number; fire: number; earth: number; }",
+          "optional": true,
+          "doc": "Accepted for API parity; the history figure does not read the elemental mix."
+        },
+        {
+          "name": "lineWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Line width multiplier (default 1.5)."
+        },
+        {
+          "name": "canvasColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke colour. Falls back to `--color-border` when omitted."
+        }
+      ]
+    },
+    "DnaSociety": {
+      "name": "DnaSociety",
+      "subpath": "plantasia.space-design/react/dna",
+      "module": "react/dna/society.tsx",
+      "slot": "dna-society",
+      "description": "The society DNA figure: a lattice whose rule set comes from the world's energy.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "civilization",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "beliefs",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "techLevel",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "energy",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "gravity",
+          "kind": "number",
+          "optional": true,
+          "doc": "m/s^2; defaults to ~9.81."
+        },
+        {
+          "name": "seed",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true,
+          "doc": "Overrides the seed derived from the section's own values. Note that `worldId` takes precedence over it, so passing both leaves this without effect."
+        },
+        {
+          "name": "worldId",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "elementMix",
+          "kind": "other",
+          "type": "{ air: number; water: number; fire: number; earth: number; }",
+          "optional": true,
+          "doc": "Accepted for API parity; the society figure does not read the elemental mix."
+        },
+        {
+          "name": "lineWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Line width multiplier (default 1.5)."
+        },
+        {
+          "name": "canvasColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke colour. Falls back to `--color-border` when omitted."
+        }
+      ]
+    },
+    "DnaWorld": {
+      "name": "DnaWorld",
+      "subpath": "plantasia.space-design/react/dna",
+      "module": "react/dna/dna-world.tsx",
+      "slot": "dna-world",
+      "description": "The world's own DNA figure: cleavage cells on a sphere, wired by nearest neighbours and drawn as great-circle arcs. The build and the projection are separate passes, so `yaw`/`pitch` can change every frame without re-running the slerp and the warp. For an animation loop, skip this component and drive `buildWorldFigure` / `projectWorldFigure` / `drawSegments` from `plantasia.space-design/dna` directly.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "cleavageStage",
+          "kind": "number",
+          "optional": true,
+          "doc": "0..6; the cell count is 2^stage."
+        },
+        {
+          "name": "seed",
+          "kind": "other",
+          "type": "string | number",
+          "optional": true
+        },
+        {
+          "name": "worldId",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "elementMix",
+          "kind": "other",
+          "type": "{ air: number; water: number; fire: number; earth: number; }",
+          "optional": true,
+          "doc": "Accepted for API parity; the world figure does not read the elemental mix."
+        },
+        {
+          "name": "lineWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Line width multiplier (default 1.5)."
+        },
+        {
+          "name": "canvasColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke colour. Falls back to `--color-border` when omitted."
+        },
+        {
+          "name": "yaw",
+          "kind": "number",
+          "optional": true,
+          "doc": "Overrides the camera the figure's inputs imply. Changing it does not rebuild."
+        },
+        {
+          "name": "pitch",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "planetMetrics",
+          "kind": "other",
+          "type": "WorldPlanetMetrics",
+          "optional": true,
+          "doc": "Planet metrics that modulate the figure's morphology and camera."
+        }
+      ]
     },
     "DownbeatMarker": {
       "name": "DownbeatMarker",
@@ -2495,7 +5166,7 @@ export const componentManifest = {
       "name": "Drawer",
       "subpath": "plantasia.space-design/react",
       "module": "react/drawer.tsx",
-      "slot": "drawer",
+      "slot": "drawer-content",
       "forwardsTo": {
         "target": "DrawerPrimitive.Root",
         "kind": "primitive"
@@ -2681,8 +5352,8 @@ export const componentManifest = {
           "name": "indicator",
           "options": [
             "none",
-            "left",
-            "right"
+            "right",
+            "left"
           ],
           "optional": true,
           "doc": "Where the checkmark sits. \"right\" keeps the row's real icons left-aligned and shows the check at the trailing edge (used by ActionButtonGroup's toggle rows); \"none\" hides it entirely. Default \"left\" (standard ShadCN placement)."
@@ -2807,8 +5478,8 @@ export const componentManifest = {
           "name": "indicator",
           "options": [
             "none",
-            "left",
-            "right"
+            "right",
+            "left"
           ],
           "optional": true,
           "doc": "Selection dot placement. \"none\" hides the dot so selection reads from the row's active ink alone (used by ActionButtonGroup's cycle menu). \"right\" trails the dot. Default \"left\" (standard ShadCN placement)."
@@ -2846,6 +5517,15 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/dropdown-menu.tsx",
       "slot": "dropdown-menu-sub",
+      "description": "Submenu root. By default its panel flies out beside the menu. `inline` makes it an accordion instead: the trigger opens and closes its rows in place, inside the parent menu, under the trigger. Nothing is placed beside the menu, so nothing can leave the screen — a fly-out has no room on a phone, where the menu already takes most of the width, and it opens on hover, which touch does not have. Arrow keys and typeahead go on working across the rows. The same `open`, `defaultOpen` and `onOpenChange` props apply.",
+      "props": [
+        {
+          "name": "inline",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Open the rows in place, under the trigger, instead of in a panel beside the menu."
+        }
+      ],
       "forwardsTo": {
         "target": "DropdownMenuPrimitive.Sub",
         "kind": "primitive",
@@ -2857,7 +5537,7 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/dropdown-menu.tsx",
       "slot": "dropdown-menu-sub-content",
-      "description": "Submenu panel. Portals itself, exactly like {@link DropdownMenuContent} — left un-portalled it renders inside the parent menu's `overflow-hidden` box, where it is clipped at that panel's edge and the collision logic can never bring it back on screen. Its rows are single-line: a wrapped row overflows the panel's `min-w-[8rem]` instead of widening it, so a long label loses its tail. It is height-capped to the space Radix reports and scrolls, so a submenu taller than the viewport keeps every row reachable.",
+      "description": "Submenu panel. Portals itself, exactly like {@link DropdownMenuContent} — left un-portalled it renders inside the parent menu's `overflow-hidden` box, where it is clipped at that panel's edge and the collision logic can never bring it back on screen. Its rows are single-line: a wrapped row overflows the panel's `min-w-[8rem]` instead of widening it, so a long label loses its tail. It is height-capped to the space Radix reports and scrolls, so a submenu taller than the viewport keeps every row reachable. Inside an `inline` {@link DropdownMenuSub} it is no panel: its rows render in place under the trigger, indented, while the submenu is open. `className` and `style` still apply (a height cap with scrolling keeps a long list from stretching the menu); placement props are ignored.",
       "props": [
         {
           "name": "container",
@@ -2903,12 +5583,1456 @@ export const componentManifest = {
         "module": "@radix-ui/react-dropdown-menu"
       }
     },
-    "EntitySearchCombobox": {
-      "name": "EntitySearchCombobox",
-      "subpath": "plantasia.space-design/react",
-      "module": "react/entity-search-combobox.tsx",
-      "slot": "entity-search-combobox",
+    "DrumLoop": {
+      "name": "DrumLoop",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/loop-view.tsx",
+      "slot": "drum-loop",
+      "description": "A drum loop read as a drum sequencer's lanes: a row per lane, a cell per step, a hit shaded by its velocity, the step playing lit. Read-only; it fills its parent. Hits outside the lanes or the steps aren't drawn. The grid is drawn once per loop; the playhead redraws only its column.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "lanes",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": false,
+          "doc": "The lanes' names, top to bottom."
+        },
+        {
+          "name": "hits",
+          "kind": "other",
+          "type": "readonly LoopHit[]",
+          "optional": false
+        },
+        {
+          "name": "steps",
+          "kind": "number",
+          "optional": true,
+          "doc": "Steps in the loop (32: two bars of sixteenths)."
+        },
+        {
+          "name": "playhead",
+          "kind": "number",
+          "optional": true,
+          "doc": "The step playing, or null."
+        },
+        {
+          "name": "nameWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Room for the lanes' names at the left, px (0: none)."
+        }
+      ]
+    },
+    "DrumSequencerModule": {
+      "name": "DrumSequencerModule",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/drum-sequencer.tsx",
+      "slot": "drum-generate",
+      "description": "A drum sequencer's module body, for a ModulePanel's `children`: its screen (the real-time FX strips, Swing, the beats and the grid), the pad function and edit groups over the pads, and a right column (the pads' display, its four soft knobs and Generate) folded behind a \"Knobs · Generate\" tab until opened (it opens on its own while mapping and for a held step pad). Pads change job with the function: play voices, pick beats, set steps (hold to select), play tunings, mute. It plays nothing: the host owns the values and the pattern, and every edit is one commit.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "pads",
+          "kind": "other",
+          "type": "8 | 16",
+          "optional": false,
+          "doc": "8 or 16, fixed when the module was made: 2 × pads voices and beats."
+        },
+        {
+          "name": "pattern",
+          "kind": "other",
+          "type": "DrumPattern",
+          "optional": false
+        },
+        {
+          "name": "onPatternCommit",
+          "kind": "other",
+          "type": "(pattern: DrumPattern) => void",
+          "optional": true,
+          "doc": "An edit (a tap, Euclid, Mutate, Paste, Erase, a length, Undo): one commit each."
+        },
+        {
+          "name": "beat",
+          "kind": "number",
+          "optional": false,
+          "doc": "The beat playing, 1-based, and the one waiting for the launch grid (or null). The editor edits the beat picked last: the queued one while it waits, else the one playing."
+        },
+        {
+          "name": "queuedBeat",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "queuedBeats",
+          "kind": "number",
+          "optional": true,
+          "doc": "While a beat or a mute waits for the launch grid: the beats left until it switches, counted down on the waiting pad as the play button counts in. Null: nothing waits (or the host can't tell)."
+        },
+        {
+          "name": "onBeatPick",
+          "kind": "other",
+          "type": "(beat: number, shift?: boolean | undefined) => void",
+          "optional": true,
+          "doc": "A beat picked on the pads: the host switches it now or on the launch grid (tapping the queued one again cancels). `shift` (passed only when Shift is on) inverts that: at once where a launch grid is set, on the next bar where there is none."
+        },
+        {
+          "name": "voices",
+          "kind": "other",
+          "type": "readonly DrumVoice[]",
+          "optional": false
+        },
+        {
+          "name": "onVoiceChange",
+          "kind": "other",
+          "type": "(voice: number, field: DrumVoiceField, value: number, commit: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onMuteChange",
+          "kind": "other",
+          "type": "(voice: number | null, muted: boolean, shift?: boolean | undefined) => void",
+          "optional": true,
+          "doc": "A voice muted or unmuted (it switches on the launch grid), or every voice unmuted (`null`). `shift` (passed only when Shift is on) inverts the wait, as for a beat."
+        },
+        {
+          "name": "swing",
+          "kind": "number",
+          "optional": false,
+          "doc": "50 … 75 %."
+        },
+        {
+          "name": "human",
+          "kind": "number",
+          "optional": false,
+          "doc": "0 … 100 %."
+        },
+        {
+          "name": "roll",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onRollChange",
+          "kind": "other",
+          "type": "(roll: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "beatRoll",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Beat roll, the Roll switch in Beats and Mutes: the beat repeats a slice of the roll rate's length from where it went on (the host writes where). Roll proper, in the notes' functions, repeats a held pad."
+        },
+        {
+          "name": "onBeatRollChange",
+          "kind": "other",
+          "type": "(on: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "rollRate",
+          "kind": "number",
+          "optional": false,
+          "doc": "An index into {@link DRUM_ROLL_RATES}."
+        },
+        {
+          "name": "tuneBase",
+          "kind": "number",
+          "optional": false,
+          "doc": "Tunings: the step the middle pad plays (0: the voice's own pitch), and the steps from one pad to the next."
+        },
+        {
+          "name": "tuneSpread",
+          "kind": "number",
+          "optional": false
+        },
+        {
+          "name": "scale",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "The scale the Tunings pads step through, as pitch classes (0 = C … 11). Absent, or all twelve: a step is a semitone."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(field: DrumSequencerField, value: number, commit: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "strips",
+          "kind": "other",
+          "type": "readonly [DrumStrip, DrumStrip]",
+          "optional": false
+        },
+        {
+          "name": "latch",
+          "kind": "other",
+          "type": "readonly [boolean, boolean]",
+          "optional": true,
+          "doc": "Each strip's Latch: let go, a latched strip keeps its amount (else it falls back to 0). The host owns it, so every view of the sequencer shows the same; without it each view keeps its own."
+        },
+        {
+          "name": "onLatchChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, on: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "view",
+          "kind": "other",
+          "type": "Partial<DrumSequencerView>",
+          "optional": true,
+          "doc": "What it shows ({@link DrumSequencerView}), when the host holds it: a field given here is the host's, one left out the sequencer keeps itself. Each change is reported as the fields it moved."
+        },
+        {
+          "name": "onViewChange",
+          "kind": "other",
+          "type": "(change: Partial<DrumSequencerView>) => void",
+          "optional": true
+        },
+        {
+          "name": "onStripTypeChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, type: \"reverse\" | \"swing\" | \"beatRoll\" | \"stutter\" | \"skip\" | \"density\" | \"velocity\" | \"transpose\") => void",
+          "optional": true
+        },
+        {
+          "name": "onStripAmountChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, amount: number, commit: boolean) => void",
+          "optional": true,
+          "doc": "0 … 100: live while touched, `commit` once on release (back to 0 unless latched)."
+        },
+        {
+          "name": "launchGrid",
+          "kind": "other",
+          "type": "{ labels: readonly string[]; index: number; none?: boolean | undefined; onChange?: ((index: number) => void) | undefined; }",
+          "optional": true,
+          "doc": "The Orbiter's launch grid: the Beats and Mutes soft knob is a second handle on it. `none` says the choice shown is \"no grid\" (a tap acts at once); without it, the first choice is taken to be that."
+        },
+        {
+          "name": "shift",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Shift as the host holds it (its key, its own button left on): one state for every surface. Given, the editor follows it and a tap on its Shift button asks the host to flip it (`onShiftToggle`); without it the editor keeps its own. A button or a mapped control held down adds to either."
+        },
+        {
+          "name": "onShiftToggle",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "transport",
+          "kind": "other",
+          "type": "{ playing: boolean; tempo: number; position: string; }",
+          "optional": true,
+          "doc": "The Orbiter's transport, read-only."
+        },
+        {
+          "name": "playhead",
+          "kind": "number",
+          "optional": true,
+          "doc": "The step playing in the beat (from the player's reading), or null."
+        },
+        {
+          "name": "lit",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "The voices struck just now (the host times the flash)."
+        },
+        {
+          "name": "onPadNote",
+          "kind": "other",
+          "type": "(note: { id: string; key: number; velocity: number; down: boolean; voice: number; tune: number; strike: number; }) => void",
+          "optional": true,
+          "doc": "A pad played live (Voices, Tunings): down, then up. `id` pairs them; `voice` (0-based), `tune` (semitones, Tunings) and `strike` (the hit's velocity, 1 … 127, before the voice's level) name what it plays, so a recording host can write it as a hit. `velocity` (0 … 1) is what sounds now. `key` is always the voice's own: which sound plays. The tune is how far from its pitch, apart, so a host playing a drum kit keeps the drum and moves its pitch."
+        },
+        {
+          "name": "armed",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Armed to record: while the host's REC is on (`recording`) and the transport runs, what the pads play (Voices, Tunings) goes into the playing beat (the host writes it). The host owns it and draws its Arm (ModuleArmButton) beside the module's power."
+        },
+        {
+          "name": "recording",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The host's REC is on: an armed sequencer records while the transport plays."
+        },
+        {
+          "name": "targetProps",
+          "kind": "other",
+          "type": "(id: string) => Record<string, string> | undefined",
+          "optional": true,
+          "doc": "Hardware control, for the play surface: the host's attributes for a control it can map to MIDI (an id and a learn mark), by the control's id: `pad.1` … `pad.16`, `fn.voices` … `fn.mutes`, `roll`, `bank`, `shift`, `page.prev`, `page.next`, `soft.1` … `soft.4`, `softKey`, `swing`, `fx1.type`, `fx1.amount`, `fx1.latch` (and fx2), `euclid`, `gen.hits`, `gen.rotate`, `gen.mutate`, `apply`, `mutate`, `undo`. What a mapped control receives goes to `control`."
+        },
+        {
+          "name": "control",
+          "kind": "other",
+          "type": "{ current: DrumSequencerControl | null; }",
+          "optional": true,
+          "doc": "Filled with the surface's handle: `act(id, value)` plays a MIDI value (0 … 127) into the control of that id as a press would. A pad strikes at the value and lets go at 0; a button acts on a press (a value crossing 64 upward); a knob, a strip or Swing sweeps its range; an FX menu steps through its effects. Each acts only where the pad function lets the control act."
+        },
+        {
+          "name": "onTargetsRendered",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Called after each render of the surface: the controls on screen may have changed (a tab, a pad function)."
+        },
+        {
+          "name": "euclid",
+          "kind": "other",
+          "type": "DrumEuclidState",
+          "optional": true,
+          "doc": "Live Euclid's values (they move with the Generate knobs, through `onValueChange`)."
+        },
+        {
+          "name": "onEuclidChange",
+          "kind": "other",
+          "type": "(on: boolean, voice: number) => void",
+          "optional": true,
+          "doc": "Live Euclid switched, for a voice (the one selected when it goes on)."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true,
+          "doc": "The host's badge over a value control, as a ModulePanel's `controlOverlay` (the control's `id` is its parameter's key: swing, human, rollRate, fx1Amount, fx2Amount, euclidHits …). Return nothing to leave it bare."
+        },
+        {
+          "name": "switchOverlay",
+          "kind": "other",
+          "type": "(target: ModulePanelSwitch) => ReactNode",
+          "optional": true,
+          "doc": "The same over a switch: `modes.id` is its parameter's key (roll, euclid, fx1Latch, fx2Latch, and the Mutes pads' mute01 … mute32)."
+        },
+        {
+          "name": "driven",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "The parameters something else drives (an axis, a toggle): their controls lock and show its value."
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true,
+          "doc": "A right-click on a value control that sets a parameter, as a ModulePanel's: the host's menu for it."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        },
+        {
+          "name": "drawerHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "The drawer's height: under 300 px the group and pad titles hide."
+        },
+        {
+          "name": "knobsOpen",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The right column (the pads' display, its knobs and Generate) open, when the host keeps it (so it stays as left across remounts); without it the module keeps its own, folded at first. It opens on its own while the host lays mapping badges and when a held step pad picks a step to edit."
+        },
+        {
+          "name": "onKnobsOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": true
+        }
+      ]
+    },
+    "DrumSequencerScreen": {
+      "name": "DrumSequencerScreen",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/drum-sequencer.tsx",
+      "slot": "drum-sequencer-screen",
+      "description": "A drum sequencer's screen, for the drawer's screen column and play's monitor: the playing beat's voices across the 16 steps of the bar playing, with a control in each corner (the module screens' law): the real-time FX strips at the top, FX 1 left and FX 2 right; Swing's meter at the bottom left; the beats at the bottom right (eight at a time, the bank switch under them turns the page). A tap on a cell sets or clears its hit, a tap on a voice's name mutes it. Under 120 px the corner captions go and the parts stay. It fills its box; each control acts only when the host gives its handler.",
+      "props": [
+        {
+          "name": "pattern",
+          "kind": "other",
+          "type": "DrumPattern",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "shift",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Shift as the host holds it (its key, its own button left on): one state for every surface. Given, the editor follows it and a tap on its Shift button asks the host to flip it (`onShiftToggle`); without it the editor keeps its own. A button or a mapped control held down adds to either."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(field: DrumSequencerField, value: number, commit: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true,
+          "doc": "A right-click on a value control that sets a parameter, as a ModulePanel's: the host's menu for it."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true,
+          "doc": "The host's badge over a value control, as a ModulePanel's `controlOverlay` (the control's `id` is its parameter's key: swing, human, rollRate, fx1Amount, fx2Amount, euclidHits …). Return nothing to leave it bare."
+        },
+        {
+          "name": "switchOverlay",
+          "kind": "other",
+          "type": "(target: ModulePanelSwitch) => ReactNode",
+          "optional": true,
+          "doc": "The same over a switch: `modes.id` is its parameter's key (roll, euclid, fx1Latch, fx2Latch, and the Mutes pads' mute01 … mute32)."
+        },
+        {
+          "name": "swing",
+          "kind": "number",
+          "optional": false,
+          "doc": "50 … 75 %."
+        },
+        {
+          "name": "pads",
+          "kind": "other",
+          "type": "8 | 16",
+          "optional": false,
+          "doc": "8 or 16, fixed when the module was made: 2 × pads voices and beats."
+        },
+        {
+          "name": "beat",
+          "kind": "number",
+          "optional": false,
+          "doc": "The beat playing, 1-based, and the one waiting for the launch grid (or null). The editor edits the beat picked last: the queued one while it waits, else the one playing."
+        },
+        {
+          "name": "queuedBeat",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "queuedBeats",
+          "kind": "number",
+          "optional": true,
+          "doc": "While a beat or a mute waits for the launch grid: the beats left until it switches, counted down on the waiting pad as the play button counts in. Null: nothing waits (or the host can't tell)."
+        },
+        {
+          "name": "voices",
+          "kind": "other",
+          "type": "readonly DrumVoice[]",
+          "optional": false
+        },
+        {
+          "name": "strips",
+          "kind": "other",
+          "type": "readonly [DrumStrip, DrumStrip]",
+          "optional": false
+        },
+        {
+          "name": "latch",
+          "kind": "other",
+          "type": "readonly [boolean, boolean]",
+          "optional": true,
+          "doc": "Each strip's Latch: let go, a latched strip keeps its amount (else it falls back to 0). The host owns it, so every view of the sequencer shows the same; without it each view keeps its own."
+        },
+        {
+          "name": "playhead",
+          "kind": "number",
+          "optional": true,
+          "doc": "The step playing in the beat (from the player's reading), or null."
+        },
+        {
+          "name": "lit",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "The voices struck just now (the host times the flash)."
+        },
+        {
+          "name": "euclid",
+          "kind": "other",
+          "type": "DrumEuclidState",
+          "optional": true,
+          "doc": "Live Euclid's values (they move with the Generate knobs, through `onValueChange`)."
+        },
+        {
+          "name": "driven",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "The parameters something else drives (an axis, a toggle): their controls lock and show its value."
+        },
+        {
+          "name": "onBeatPick",
+          "kind": "other",
+          "type": "(beat: number, shift?: boolean | undefined) => void",
+          "optional": true,
+          "doc": "A beat picked on the pads: the host switches it now or on the launch grid (tapping the queued one again cancels). `shift` (passed only when Shift is on) inverts that: at once where a launch grid is set, on the next bar where there is none."
+        },
+        {
+          "name": "onMuteChange",
+          "kind": "other",
+          "type": "(voice: number | null, muted: boolean, shift?: boolean | undefined) => void",
+          "optional": true,
+          "doc": "A voice muted or unmuted (it switches on the launch grid), or every voice unmuted (`null`). `shift` (passed only when Shift is on) inverts the wait, as for a beat."
+        },
+        {
+          "name": "onStripTypeChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, type: \"reverse\" | \"swing\" | \"beatRoll\" | \"stutter\" | \"skip\" | \"density\" | \"velocity\" | \"transpose\") => void",
+          "optional": true
+        },
+        {
+          "name": "onStripAmountChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, amount: number, commit: boolean) => void",
+          "optional": true,
+          "doc": "0 … 100: live while touched, `commit` once on release (back to 0 unless latched)."
+        },
+        {
+          "name": "onLatchChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, on: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onPatternCommit",
+          "kind": "other",
+          "type": "(pattern: DrumPattern) => void",
+          "optional": true,
+          "doc": "Given, a tap on a cell sets or clears that hit in the playing beat (velocity 100, the rest at rest), one commit each. Its rows then fill up with the first voices, so an empty beat can be written too. Live Euclid's row stays its knobs'. Without it the cells only read."
+        },
+        {
+          "name": "bypassed",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "bare",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Drawn over a scene (an app's play view): no fill of its own, see-through, as a bare ModuleScreen."
+        }
+      ]
+    },
+    "DrumSequencerSurface": {
+      "name": "DrumSequencerSurface",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/drum-sequencer.tsx",
+      "slot": "drum-sequencer-surface",
+      "description": "A drum sequencer's play surface: the performance subset of the module, over the Orbiter's stage (no panel background, translucent fills, borderless buttons). The same values as the module.",
       "variants": [
+        {
+          "name": "device",
+          "options": [
+            "desktop",
+            "phone"
+          ],
+          "optional": true,
+          "doc": "A phone: one row of seven buttons, pads 4 across, and Knobs · Generate · FX behind tabs."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "pads",
+          "kind": "other",
+          "type": "8 | 16",
+          "optional": false,
+          "doc": "8 or 16, fixed when the module was made: 2 × pads voices and beats."
+        },
+        {
+          "name": "pattern",
+          "kind": "other",
+          "type": "DrumPattern",
+          "optional": false
+        },
+        {
+          "name": "onPatternCommit",
+          "kind": "other",
+          "type": "(pattern: DrumPattern) => void",
+          "optional": true,
+          "doc": "An edit (a tap, Euclid, Mutate, Paste, Erase, a length, Undo): one commit each."
+        },
+        {
+          "name": "beat",
+          "kind": "number",
+          "optional": false,
+          "doc": "The beat playing, 1-based, and the one waiting for the launch grid (or null). The editor edits the beat picked last: the queued one while it waits, else the one playing."
+        },
+        {
+          "name": "queuedBeat",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "queuedBeats",
+          "kind": "number",
+          "optional": true,
+          "doc": "While a beat or a mute waits for the launch grid: the beats left until it switches, counted down on the waiting pad as the play button counts in. Null: nothing waits (or the host can't tell)."
+        },
+        {
+          "name": "onBeatPick",
+          "kind": "other",
+          "type": "(beat: number, shift?: boolean | undefined) => void",
+          "optional": true,
+          "doc": "A beat picked on the pads: the host switches it now or on the launch grid (tapping the queued one again cancels). `shift` (passed only when Shift is on) inverts that: at once where a launch grid is set, on the next bar where there is none."
+        },
+        {
+          "name": "voices",
+          "kind": "other",
+          "type": "readonly DrumVoice[]",
+          "optional": false
+        },
+        {
+          "name": "onVoiceChange",
+          "kind": "other",
+          "type": "(voice: number, field: DrumVoiceField, value: number, commit: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onMuteChange",
+          "kind": "other",
+          "type": "(voice: number | null, muted: boolean, shift?: boolean | undefined) => void",
+          "optional": true,
+          "doc": "A voice muted or unmuted (it switches on the launch grid), or every voice unmuted (`null`). `shift` (passed only when Shift is on) inverts the wait, as for a beat."
+        },
+        {
+          "name": "swing",
+          "kind": "number",
+          "optional": false,
+          "doc": "50 … 75 %."
+        },
+        {
+          "name": "human",
+          "kind": "number",
+          "optional": false,
+          "doc": "0 … 100 %."
+        },
+        {
+          "name": "roll",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onRollChange",
+          "kind": "other",
+          "type": "(roll: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "beatRoll",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Beat roll, the Roll switch in Beats and Mutes: the beat repeats a slice of the roll rate's length from where it went on (the host writes where). Roll proper, in the notes' functions, repeats a held pad."
+        },
+        {
+          "name": "onBeatRollChange",
+          "kind": "other",
+          "type": "(on: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "rollRate",
+          "kind": "number",
+          "optional": false,
+          "doc": "An index into {@link DRUM_ROLL_RATES}."
+        },
+        {
+          "name": "tuneBase",
+          "kind": "number",
+          "optional": false,
+          "doc": "Tunings: the step the middle pad plays (0: the voice's own pitch), and the steps from one pad to the next."
+        },
+        {
+          "name": "tuneSpread",
+          "kind": "number",
+          "optional": false
+        },
+        {
+          "name": "scale",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "The scale the Tunings pads step through, as pitch classes (0 = C … 11). Absent, or all twelve: a step is a semitone."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(field: DrumSequencerField, value: number, commit: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "strips",
+          "kind": "other",
+          "type": "readonly [DrumStrip, DrumStrip]",
+          "optional": false
+        },
+        {
+          "name": "latch",
+          "kind": "other",
+          "type": "readonly [boolean, boolean]",
+          "optional": true,
+          "doc": "Each strip's Latch: let go, a latched strip keeps its amount (else it falls back to 0). The host owns it, so every view of the sequencer shows the same; without it each view keeps its own."
+        },
+        {
+          "name": "onLatchChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, on: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "view",
+          "kind": "other",
+          "type": "Partial<DrumSequencerView>",
+          "optional": true,
+          "doc": "What it shows ({@link DrumSequencerView}), when the host holds it: a field given here is the host's, one left out the sequencer keeps itself. Each change is reported as the fields it moved."
+        },
+        {
+          "name": "onViewChange",
+          "kind": "other",
+          "type": "(change: Partial<DrumSequencerView>) => void",
+          "optional": true
+        },
+        {
+          "name": "onStripTypeChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, type: \"reverse\" | \"swing\" | \"beatRoll\" | \"stutter\" | \"skip\" | \"density\" | \"velocity\" | \"transpose\") => void",
+          "optional": true
+        },
+        {
+          "name": "onStripAmountChange",
+          "kind": "other",
+          "type": "(strip: 0 | 1, amount: number, commit: boolean) => void",
+          "optional": true,
+          "doc": "0 … 100: live while touched, `commit` once on release (back to 0 unless latched)."
+        },
+        {
+          "name": "launchGrid",
+          "kind": "other",
+          "type": "{ labels: readonly string[]; index: number; none?: boolean | undefined; onChange?: ((index: number) => void) | undefined; }",
+          "optional": true,
+          "doc": "The Orbiter's launch grid: the Beats and Mutes soft knob is a second handle on it. `none` says the choice shown is \"no grid\" (a tap acts at once); without it, the first choice is taken to be that."
+        },
+        {
+          "name": "shift",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Shift as the host holds it (its key, its own button left on): one state for every surface. Given, the editor follows it and a tap on its Shift button asks the host to flip it (`onShiftToggle`); without it the editor keeps its own. A button or a mapped control held down adds to either."
+        },
+        {
+          "name": "onShiftToggle",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "transport",
+          "kind": "other",
+          "type": "{ playing: boolean; tempo: number; position: string; }",
+          "optional": true,
+          "doc": "The Orbiter's transport, read-only."
+        },
+        {
+          "name": "playhead",
+          "kind": "number",
+          "optional": true,
+          "doc": "The step playing in the beat (from the player's reading), or null."
+        },
+        {
+          "name": "lit",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "The voices struck just now (the host times the flash)."
+        },
+        {
+          "name": "onPadNote",
+          "kind": "other",
+          "type": "(note: { id: string; key: number; velocity: number; down: boolean; voice: number; tune: number; strike: number; }) => void",
+          "optional": true,
+          "doc": "A pad played live (Voices, Tunings): down, then up. `id` pairs them; `voice` (0-based), `tune` (semitones, Tunings) and `strike` (the hit's velocity, 1 … 127, before the voice's level) name what it plays, so a recording host can write it as a hit. `velocity` (0 … 1) is what sounds now. `key` is always the voice's own: which sound plays. The tune is how far from its pitch, apart, so a host playing a drum kit keeps the drum and moves its pitch."
+        },
+        {
+          "name": "armed",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Armed to record: while the host's REC is on (`recording`) and the transport runs, what the pads play (Voices, Tunings) goes into the playing beat (the host writes it). The host owns it and draws its Arm (ModuleArmButton) beside the module's power."
+        },
+        {
+          "name": "recording",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The host's REC is on: an armed sequencer records while the transport plays."
+        },
+        {
+          "name": "targetProps",
+          "kind": "other",
+          "type": "(id: string) => Record<string, string> | undefined",
+          "optional": true,
+          "doc": "Hardware control, for the play surface: the host's attributes for a control it can map to MIDI (an id and a learn mark), by the control's id: `pad.1` … `pad.16`, `fn.voices` … `fn.mutes`, `roll`, `bank`, `shift`, `page.prev`, `page.next`, `soft.1` … `soft.4`, `softKey`, `swing`, `fx1.type`, `fx1.amount`, `fx1.latch` (and fx2), `euclid`, `gen.hits`, `gen.rotate`, `gen.mutate`, `apply`, `mutate`, `undo`. What a mapped control receives goes to `control`."
+        },
+        {
+          "name": "control",
+          "kind": "other",
+          "type": "{ current: DrumSequencerControl | null; }",
+          "optional": true,
+          "doc": "Filled with the surface's handle: `act(id, value)` plays a MIDI value (0 … 127) into the control of that id as a press would. A pad strikes at the value and lets go at 0; a button acts on a press (a value crossing 64 upward); a knob, a strip or Swing sweeps its range; an FX menu steps through its effects. Each acts only where the pad function lets the control act."
+        },
+        {
+          "name": "onTargetsRendered",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Called after each render of the surface: the controls on screen may have changed (a tab, a pad function)."
+        },
+        {
+          "name": "euclid",
+          "kind": "other",
+          "type": "DrumEuclidState",
+          "optional": true,
+          "doc": "Live Euclid's values (they move with the Generate knobs, through `onValueChange`)."
+        },
+        {
+          "name": "onEuclidChange",
+          "kind": "other",
+          "type": "(on: boolean, voice: number) => void",
+          "optional": true,
+          "doc": "Live Euclid switched, for a voice (the one selected when it goes on)."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true,
+          "doc": "The host's badge over a value control, as a ModulePanel's `controlOverlay` (the control's `id` is its parameter's key: swing, human, rollRate, fx1Amount, fx2Amount, euclidHits …). Return nothing to leave it bare."
+        },
+        {
+          "name": "switchOverlay",
+          "kind": "other",
+          "type": "(target: ModulePanelSwitch) => ReactNode",
+          "optional": true,
+          "doc": "The same over a switch: `modes.id` is its parameter's key (roll, euclid, fx1Latch, fx2Latch, and the Mutes pads' mute01 … mute32)."
+        },
+        {
+          "name": "driven",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "The parameters something else drives (an axis, a toggle): their controls lock and show its value."
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true,
+          "doc": "A right-click on a value control that sets a parameter, as a ModulePanel's: the host's menu for it."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        },
+        {
+          "name": "power",
+          "kind": "other",
+          "type": "{ on: boolean; onToggle: () => void; label?: string | undefined; hint?: string | undefined; lockedBy?: string | undefined; }",
+          "optional": true,
+          "doc": "The module's power, at the right end of the surface's top line (the status line on a phone): the same face as the panel's (ModulePowerButton). It stays pressable while the surface is disabled, so a bypassed module can be switched on again here; read-only, locked or driven (`lockedBy`: what drives it) it takes no press, as the panel's power. MIDI learn and mapping reach it through `switchOverlay` (the power switch)."
+        }
+      ]
+    },
+    "DrumSynthModule": {
+      "name": "DrumSynthModule",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/drum-synth.tsx",
+      "slot": "drum-synth",
+      "description": "A drum kit's module body, the children of its ModulePanel (as the Drum Sequencer's): the pads on the left, named and lit as they ring, and one block in two modes, Kit (what moves every pad) and Sound (the selected pad's sections, all visible). Knob sizes follow a hierarchy (large, medium, small) and grow with the drawer; each mode takes its own width. The host owns every value and the selection; the body never plays.",
+      "variants": [
+        {
+          "name": "mode",
+          "options": [
+            "kit",
+            "sound"
+          ],
+          "optional": true,
+          "doc": "The mode shown; omit it and the body keeps its own (starting on Sound)."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "pads",
+          "kind": "other",
+          "type": "readonly DrumSynthPad[]",
+          "optional": false,
+          "doc": "The pads in order (4 × 4 for sixteen)."
+        },
+        {
+          "name": "selected",
+          "kind": "number",
+          "optional": false,
+          "doc": "The selected pad, 0-based: editor state, the host's."
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "(index: number) => void",
+          "optional": true,
+          "doc": "A tap selects a pad (it never plays)."
+        },
+        {
+          "name": "screen",
+          "kind": "other",
+          "type": "ModuleScreenProps",
+          "optional": true,
+          "doc": "The kit's own screen (its pads, its corners), drawn in place of the pad buttons at the drawer screens' 1.5 : 1, the selected pad's name under it (double-click or hold to rename). Its taps pick, play and mute; the body never does."
+        },
+        {
+          "name": "onRename",
+          "kind": "other",
+          "type": "(index: number, name: string) => void",
+          "optional": true,
+          "doc": "A pad renamed in place (Enter or leaving the field); an empty name is the host's to read as the default."
+        },
+        {
+          "name": "nameLength",
+          "kind": "number",
+          "optional": true,
+          "doc": "A name's most characters."
+        },
+        {
+          "name": "kit",
+          "kind": "other",
+          "type": "readonly DrumSynthSection[]",
+          "optional": false,
+          "doc": "The Kit mode's sections: what moves every pad at once."
+        },
+        {
+          "name": "sound",
+          "kind": "other",
+          "type": "readonly DrumSynthSection[]",
+          "optional": false,
+          "doc": "The Sound mode's sections: the selected pad's."
+        },
+        {
+          "name": "onModeChange",
+          "kind": "other",
+          "type": "(mode: DrumSynthMode) => void",
+          "optional": true
+        },
+        {
+          "name": "drawerHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "The drawer's height (240 … 400): the knobs' sizes follow it."
+        },
+        {
+          "name": "playing",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A voice plays: structural controls lock."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true,
+          "doc": "As a ModulePanel's: the host's badge over a value control, and its menu."
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "EntityAvatar": {
+      "name": "EntityAvatar",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": "entity-avatar",
+      "description": "The one creator avatar every entity card uses.",
+      "props": [
+        {
+          "name": "sources",
+          "kind": "other",
+          "type": "string[]",
+          "optional": false,
+          "doc": "Every image the payload offers for this person, best first. A URL that is present but broken advances to the next one rather than falling back to initials."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "Accessible name."
+        },
+        {
+          "name": "initials",
+          "kind": "string",
+          "optional": false,
+          "doc": "Shown when no image loads."
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Rendered pixel size."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityBadgeRow": {
+      "name": "EntityBadgeRow",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": "entity-badge-row",
+      "description": "The card's centred row of labels (kind, audience, licence, the load flask…).",
+      "props": [
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityCardHeader": {
+      "name": "EntityCardHeader",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": "entity-card-header",
+      "description": "The one header every entity card uses. The side slots are equal-width grid tracks, so the title sits on the card's centre line whatever the sides hold — including nothing at all. Below `sm` the title takes its own row and the two action slots share the row beneath it.",
+      "variants": [
+        {
+          "name": "align",
+          "options": [
+            "center",
+            "start"
+          ],
+          "optional": true,
+          "doc": "Collection rows render a left-aligned title; every other card centres it."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "subtitle",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Secondary line under the title (owner name, snapshot, item count…)."
+        },
+        {
+          "name": "leftActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "rightActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityCardLoadFlask": {
+      "name": "EntityCardLoadFlask",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-view-card.tsx",
+      "slot": null,
+      "description": "The load flask at the end of the label row, in its step's own colour.",
+      "props": [
+        {
+          "name": "load",
+          "kind": "other",
+          "type": "EntityCardLoad",
+          "optional": false
+        }
+      ]
+    },
+    "EntityCover": {
+      "name": "EntityCover",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-view-card.tsx",
+      "slot": null,
+      "description": "A released entity's cover, in its entity's frame. Pressable when `onPress` is given.",
+      "variants": [
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": false,
+          "doc": "Which entity the cover is: it is drawn in that entity's frame."
+        }
+      ],
+      "props": [
+        {
+          "name": "image",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "alt",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "fallbackIcon",
+          "kind": "string",
+          "optional": false,
+          "doc": "The glyph shown when there is no image."
+        },
+        {
+          "name": "onPress",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Pressing the cover (the site turns the Orbiter on and off with it)."
+        },
+        {
+          "name": "pressLabel",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "pressed",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityHint": {
+      "name": "EntityHint",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": null,
+      "description": "A hint on hover and focus; without content the child is shown alone. Brings its own provider.",
+      "props": [
+        {
+          "name": "content",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "optional": false
+        }
+      ]
+    },
+    "EntityLabel": {
+      "name": "EntityLabel",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-badges.tsx",
+      "slot": "entity-label",
+      "description": "A label of an entity card's label row: a quiet neutral pill, an optional glyph before its words.",
+      "props": [
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityMiniCard": {
+      "name": "EntityMiniCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-mini-card.tsx",
+      "slot": "entity-mini-card",
+      "variants": [
+        {
+          "name": "type",
+          "options": [
+            "tracks",
+            "orbiters",
+            "worlds",
+            "clips",
+            "users",
+            "collections"
+          ],
+          "optional": false
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "image",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "official",
+          "kind": "string",
+          "optional": true,
+          "doc": "The official mark's label, when the release is official."
+        },
+        {
+          "name": "typeLabel",
+          "kind": "string",
+          "optional": false,
+          "doc": "The kind label's words (\"Orbiters\"), and its tint (the kind's own by default)."
+        },
+        {
+          "name": "accentClassName",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "badge",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Replaces the kind label (a collection's own category labels, say)."
+        },
+        {
+          "name": "extraBadges",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown in place of the kind label (a collection's own category and subtype labels)."
+        },
+        {
+          "name": "frameClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "The cover's frame for a kind with no frame of its own (a person without a picture, say)."
+        },
+        {
+          "name": "usesProfileImage",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The cover shows a person's picture (a circle)."
+        },
+        {
+          "name": "aspectRatio",
+          "kind": "number",
+          "optional": true,
+          "doc": "A clip's cover is landscape at this ratio instead of square."
+        },
+        {
+          "name": "fallbackInitial",
+          "kind": "string",
+          "optional": true,
+          "doc": "Shown on an imageless cover with no glyph."
+        },
+        {
+          "name": "renderTitle",
+          "kind": "other",
+          "type": "(title: ReactNode) => ReactNode",
+          "optional": true,
+          "doc": "Wraps the title, e.g. in the app's link to the entity's page."
+        },
+        {
+          "name": "renderCover",
+          "kind": "other",
+          "type": "(cover: ReactNode) => ReactNode",
+          "optional": true,
+          "doc": "Wraps the cover, e.g. in the app's link to the entity's page."
+        },
+        {
+          "name": "menu",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The entity's menu, in the top corner."
+        },
+        {
+          "name": "stats",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The entity's counts (and the site's reactions)."
+        },
+        {
+          "name": "subtitle",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Who made it."
+        },
+        {
+          "name": "action",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Under everything (a picker's own action)."
+        },
+        {
+          "name": "unavailable",
+          "kind": "string",
+          "optional": true,
+          "doc": "The entity is gone: the card shows only its cover, this line, and its kind."
+        },
+        {
+          "name": "selection",
+          "kind": "other",
+          "type": "{ selected: boolean; onSelect: () => void; label: string; }",
+          "optional": true,
+          "doc": "The whole card is one choice: it calls `onSelect`, and a chosen card says so with its corners and a tick."
+        },
+        {
+          "name": "cornerColors",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true
+        },
+        {
+          "name": "context",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityPreviewRow": {
+      "name": "EntityPreviewRow",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-preview-row.tsx",
+      "slot": "entity-preview-row",
+      "description": "A compact card for one picked thing: its cover, title and subtitle, and an action at the end.",
+      "variants": [
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The entity the cover belongs to: the cover takes that entity's frame."
+        },
         {
           "name": "imageShape",
           "options": [
@@ -2916,7 +7040,114 @@ export const componentManifest = {
             "square"
           ],
           "optional": true,
-          "doc": "circle for people, square for artwork-like entities."
+          "doc": "For non-entity images (people, avatars): circle or rounded square. Ignored when `entity` is set."
+        }
+      ],
+      "props": [
+        {
+          "name": "imageUrl",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "imageAlt",
+          "kind": "string",
+          "optional": true,
+          "doc": "Alt text for the cover; defaults to the title when it is a string."
+        },
+        {
+          "name": "imagePosition",
+          "kind": "string",
+          "optional": true,
+          "doc": "CSS `object-position` for the cover inside its frame."
+        },
+        {
+          "name": "imageBordered",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A border around a non-entity image. Ignored when `entity` is set: the frame owns its edge."
+        },
+        {
+          "name": "imageFallback",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown inside the frame when there is no image, or it fails to load."
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "official",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Renders the official mark next to the title."
+        },
+        {
+          "name": "subtitle",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "meta",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Small uppercase line under the subtitle."
+        },
+        {
+          "name": "description",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Longer text, clamped to two lines."
+        },
+        {
+          "name": "trailing",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "At the row's end: a clear button, a switch…"
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Replaces the cover and text; `trailing` stays."
+        }
+      ]
+    },
+    "EntitySearchCombobox": {
+      "name": "EntitySearchCombobox",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-search-combobox.tsx",
+      "slot": "entity-search-combobox",
+      "variants": [
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The kind of entity searched: every image sits in that entity's frame from the shared frame table."
+        },
+        {
+          "name": "imageShape",
+          "options": [
+            "circle",
+            "square"
+          ],
+          "optional": true,
+          "doc": "For non-entity images (people, avatars): circle or rounded square. Ignored when `entity` is set."
         }
       ],
       "props": [
@@ -2960,7 +7191,7 @@ export const componentManifest = {
           "name": "imageBordered",
           "kind": "boolean",
           "optional": true,
-          "doc": "Draw a border around the result/preview images (default true). Set false for borderless thumbnails."
+          "doc": "Draw a border around non-entity images. Off by default; ignored when `entity` is set (the frame owns its edge)."
         },
         {
           "name": "attention",
@@ -3015,6 +7246,268 @@ export const componentManifest = {
           "type": "Pick<Omit<Omit<PopoverContentProps & RefAttributes<HTMLDivElement>, \"ref\"> & { container?: HTMLElement | null | undefined; } & RefAttributes<...>, \"ref\">, \"side\" | ... 3 more ... | \"container\">",
           "optional": true,
           "doc": "Positioning/portal passthrough to the popover (side, sideOffset, avoidCollisions, container…)."
+        },
+        {
+          "name": "autoSelectFirst",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Select the first suggestion once data arrives and nothing is selected yet."
+        },
+        {
+          "name": "showPreview",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Selected-entity card under the trigger (default true)."
+        },
+        {
+          "name": "renderPreview",
+          "kind": "other",
+          "type": "(entity: EntitySearchResult) => ReactNode",
+          "optional": true,
+          "doc": "Replaces the preview card's content; the clear button stays."
+        }
+      ]
+    },
+    "EntityStats": {
+      "name": "EntityStats",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": "entity-stats",
+      "description": "An entity's counts — plays, uses, visits and the time spent — in one centred row.",
+      "variants": [
+        {
+          "name": "density",
+          "options": [
+            "default",
+            "compact"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "stats",
+          "kind": "other",
+          "type": "Partial<Record<EntityStatKind, number | null>>",
+          "optional": false,
+          "doc": "The counts an entity has; a missing one is not shown, a time under a minute neither."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<Record<EntityStatKind, string>>",
+          "optional": false,
+          "doc": "What each count is, for its hint. Translate at the call site."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown after the counts, in the same row (the site's heart, star and comment buttons)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "EntityThumb": {
+      "name": "EntityThumb",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-preview-row.tsx",
+      "slot": null,
+      "description": "A small cover. With `entity` it sits in that entity's frame from the shared frame table, so an audio is a square, an Orbiter a hexagon, a World a circle, a collection a diamond, wherever it shows. Without one it is a plain circle or rounded square, for people and other non-entity images.",
+      "variants": [
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The entity the picture belongs to: it takes that entity's frame from the shared frame table."
+        },
+        {
+          "name": "shape",
+          "options": [
+            "circle",
+            "square"
+          ],
+          "optional": true,
+          "doc": "For non-entity pictures (people): circle or rounded square. Ignored when `entity` is set."
+        }
+      ],
+      "props": [
+        {
+          "name": "src",
+          "kind": "string",
+          "optional": true,
+          "doc": "The picture; none (or a broken one) shows `fallback`."
+        },
+        {
+          "name": "alt",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "position",
+          "kind": "string",
+          "optional": true,
+          "doc": "CSS `object-position` for the picture inside its frame (a World's default keeps its subject)."
+        },
+        {
+          "name": "bordered",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A border around a non-entity picture. Ignored when `entity` is set: the frame owns its edge."
+        },
+        {
+          "name": "fallback",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown in the frame when there is no picture, or it fails to load (an entity glyph, say)."
+        },
+        {
+          "name": "broken",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The picture failed to load: show `fallback` instead."
+        },
+        {
+          "name": "onBroken",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Called when the picture fails to load, so the caller can set `broken`."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true,
+          "doc": "Size it here (e.g. `h-9 w-9`)."
+        }
+      ]
+    },
+    "Envelope": {
+      "name": "Envelope",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/envelope.tsx",
+      "slot": "envelope",
+      "description": "The shape of a note over time. Drag the three points: the peak sets attack, the corner sets decay (left / right) and sustain (up / down), the last point sets release. The round handle in the middle of attack, decay and release bends that segment alone — up to bow it up, down to bow it down. Double-click a point resets its stage (or straightens a curve); Shift drags at 0.25×. Number boxes underneath take exact values. `className` sizes the whole control; the graph fills what the boxes leave.",
+      "variants": [
+        {
+          "name": "curve",
+          "options": [
+            "linear",
+            "exp"
+          ],
+          "optional": true,
+          "doc": "Default bend for segments whose value has no curve of its own: 'exp' bows attack up and decay / release down. Per-segment curves in the value (attackCurve / decayCurve / releaseCurve) always win."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "kind": "other",
+          "type": "EnvelopeValue",
+          "optional": true,
+          "doc": "Controlled value — times in ms, sustain 0…1."
+        },
+        {
+          "name": "defaultValue",
+          "kind": "other",
+          "type": "EnvelopeValue",
+          "optional": true,
+          "doc": "Initial value when uncontrolled; also what double-click resets a stage to."
+        },
+        {
+          "name": "maxAttack",
+          "kind": "number",
+          "optional": true,
+          "doc": "Time scale of the attack stage, ms."
+        },
+        {
+          "name": "maxDecay",
+          "kind": "number",
+          "optional": true,
+          "doc": "Time scale of the decay stage, ms."
+        },
+        {
+          "name": "maxRelease",
+          "kind": "number",
+          "optional": true,
+          "doc": "Time scale of the release stage, ms."
+        },
+        {
+          "name": "curveHandles",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show a round handle on attack, decay and release to bend each one on its own (drag ↕, double-click straightens). On by default."
+        },
+        {
+          "name": "numberBoxes",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show Attack / Decay / Sustain / Release number boxes under the graph — ValueParam boxes: drag, wheel or arrow keys, and tap to type on the shared on-screen keypad (needs a NumericKeyboardProvider in the app). On by default."
+        },
+        {
+          "name": "gate",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Note held. While set (and through the release after it) a dot follows the envelope."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "Semicolon-separated colors, any CSS color incl. `var(--token)`: 0 active (line + points + dot) · 1 fill (drawn at 14%) · 2 sustain guides."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: EnvelopeValue) => void",
+          "optional": true
+        },
+        {
+          "name": "onValueCommit",
+          "kind": "other",
+          "type": "(value: EnvelopeValue) => void",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
         }
       ]
     },
@@ -3041,6 +7534,12 @@ export const componentManifest = {
           "kind": "string",
           "optional": true,
           "doc": "Forwarded to the label so it links to the control's id."
+        },
+        {
+          "name": "labelClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Restyle the caption without abandoning the field. Some surfaces set their labels in a smaller, letter-spaced key — a whole page of them reads as a rail of captions rather than as a form — and without this the only way to get there was to stop using `Field` and hand-roll the pair."
         }
       ]
     },
@@ -3077,6 +7576,17 @@ export const componentManifest = {
             "lg"
           ],
           "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "wrap",
+            "shrink",
+            "scroll"
+          ],
+          "optional": true,
+          "doc": "What the group does when its items don't fit: `nowrap` (default), `wrap` or `scroll`. See `GroupFit`."
         },
         {
           "name": "variant",
@@ -3136,6 +7646,16 @@ export const componentManifest = {
             "ring"
           ],
           "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`. See `ContentFit`."
         }
       ],
       "props": [
@@ -3145,6 +7665,144 @@ export const componentManifest = {
           "type": "ReactNode",
           "optional": true,
           "doc": "Optional leading icon (e.g. <Music2 />). Sized by the group's svg rules."
+        }
+      ]
+    },
+    "FitText": {
+      "name": "FitText",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/fit-text.tsx",
+      "slot": "fit-text",
+      "props": [
+        {
+          "name": "minWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Narrowest the text is shown at, in px; below it the text hides."
+        }
+      ]
+    },
+    "FlatButton": {
+      "name": "FlatButton",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/shift-button.tsx",
+      "slot": null,
+      "description": "A flat button: the contrast fill at rest, the accent fill when on. Its `title` is a hint for the host's tooltips (`data-hint`), not the browser's own: they show it when the host has them on.",
+      "props": [
+        {
+          "name": "on",
+          "kind": "boolean",
+          "optional": true
+        }
+      ],
+      "forwardsTo": {
+        "target": "button",
+        "kind": "element"
+      }
+    },
+    "FloatingDock": {
+      "name": "FloatingDock",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/floating-dock.tsx",
+      "slot": "floating-dock",
+      "description": "A small thing that floats over a page in one of its four corners (or, with `placement=\"free\"`, anywhere) — a chat button, an assistant — and that the person can drag to another corner by its handle (`data-floating-dock-handle`). A press that moves less than a few pixels is a click and goes through; a longer drag moves the dock, snaps it to the nearest corner of the box it is laid out in on release and swallows the click. The corner is remembered per `storageKey`. It snaps, remembers and measures exactly as the room chat's bubble does (shared `corner-dock`). With `home`, it lives docked on a `FloatingDockHome` until dragged away.",
+      "variants": [
+        {
+          "name": "defaultCorner",
+          "options": [
+            "top-left",
+            "top-right",
+            "bottom-left",
+            "bottom-right"
+          ],
+          "optional": true
+        },
+        {
+          "name": "placement",
+          "options": [
+            "free",
+            "corners"
+          ],
+          "optional": true,
+          "doc": "`corners` (default): a drag snaps to the nearest corner. `free`: it stays where it is dropped, kept inside the box and clear of the edges' clearances; the corner given to `children` is then the quarter it sits in, so a window it opens still grows toward the room. The room left on that side, in px, is set on the dock as `--floating-dock-room`: cap the window's height with it."
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "(corner: DockCorner) => ReactNode",
+          "optional": false,
+          "doc": "The dock's contents, given the corner it sits in so a window it opens can grow away from the edges (up from a bottom corner, down from a top one)."
+        },
+        {
+          "name": "storageKey",
+          "kind": "string",
+          "optional": true,
+          "doc": "Where the chosen corner is remembered. `null` (default) remembers nothing."
+        },
+        {
+          "name": "onCornerChange",
+          "kind": "other",
+          "type": "(corner: DockCorner) => void",
+          "optional": true
+        },
+        {
+          "name": "bottomClearance",
+          "kind": "string",
+          "optional": true,
+          "doc": "Room to leave at the bottom edge on top of the safe area (a bottom bar). Any CSS length."
+        },
+        {
+          "name": "topClearance",
+          "kind": "string",
+          "optional": true,
+          "doc": "The same at the top edge (a header)."
+        },
+        {
+          "name": "home",
+          "kind": "string",
+          "optional": true,
+          "doc": "The name of the dock's home: a `FloatingDockHome` with this `name` somewhere on the page (a place reserved for it in a sidebar, say). The dock starts there and its handle sits exactly over the home, following it as the page moves. Dragged away, it floats (by `placement`); dropped back on the home, it docks again, and the home shows a dot that brings it back. While no home is on screen (a layout without that sidebar, a phone), `defaultCorner` is its home instead: it sits there, and away from it leaves the same dot there."
+        },
+        {
+          "name": "homeSize",
+          "kind": "number",
+          "optional": true,
+          "doc": "The side in px of the stand-in home in `defaultCorner`: the size of the handle."
+        },
+        {
+          "name": "homeLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accessible name of the stand-in home's dot."
+        }
+      ]
+    },
+    "FloatingDockHome": {
+      "name": "FloatingDockHome",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/floating-dock.tsx",
+      "slot": "floating-dock-home",
+      "description": "The place a `FloatingDock` lives when it is not floating: an empty box the size of the dock's handle, laid out wherever the dock belongs (a sidebar's footer, say). The dock pins its handle over it. While the dock is away the home shows a dot; pressing it brings the dock back.",
+      "props": [
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The `home` a `FloatingDock` names."
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "The home's side in px: the size of the dock's handle."
+        },
+        {
+          "name": "returnLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accessible name of the dot that brings an away dock back."
         }
       ]
     },
@@ -3159,6 +7817,65 @@ export const componentManifest = {
           "kind": "other",
           "type": "ReactNode",
           "optional": false
+        }
+      ]
+    },
+    "FoldRow": {
+      "name": "FoldRow",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/fold-row.tsx",
+      "slot": null,
+      "description": "A row of tab groups that steps down as the room runs out: big tabs, then small tabs, then the last group folded into a dropdown, then every group folded. The surfaces (Piano roll · Step sequencer · Sampler) at the left, the views (Notes · Envelopes) at the right: on a phone with three surfaces both fold, with one surface neither. The choice comes from measuring (a hidden probe of every group every way against the row's width), never from a breakpoint: a row with five surfaces folds sooner than a row with one, and a pixel more room never folds more (Bruna, 21 Oct).",
+      "props": [
+        {
+          "name": "groups",
+          "kind": "other",
+          "type": "readonly FoldGroup[]",
+          "optional": false,
+          "doc": "Left to right. The LAST group folds first: the views before the surfaces."
+        },
+        {
+          "name": "gap",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "center",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "What the row names, centred in it (the editing context: \"World I · Clip 1\"): never folded. The groups fold to leave it its width; only when they are all folded is it cut short with an ellipsis. With it the first group sits in the left half and the others in the right one, so it stays in the middle of the row while the sides have room (the sides are not folded further to keep it there: with uneven sides on a tight row it sits off the middle). Rendered twice, once hidden to be measured: words, never a control or anything with state."
+        },
+        {
+          "name": "start",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's own controls in the row's left corner, before the groups (a module's power, then its action): never folded."
+        },
+        {
+          "name": "end",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's own controls at the row's right end, after the groups: never folded."
+        },
+        {
+          "name": "slot",
+          "kind": "string",
+          "optional": true,
+          "doc": "The row's data-slot."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
         }
       ]
     },
@@ -3220,6 +7937,7 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/four-corner-card.tsx",
       "slot": null,
+      "description": "The brand card: transparent, sitting on whatever background it lands on, with four corner brackets just outside its edge as its only mark. They stay hidden until you hover — muted, never a hard line — and nothing moves on press, because it is a card, not a button. Corner colour and geometry are theme-driven (see the --corner-card-* tokens), so the card reads correctly in light and dark without a caller choosing between them.",
       "variants": [
         {
           "name": "entity",
@@ -3256,26 +7974,26 @@ export const componentManifest = {
           "kind": "other",
           "type": "CornerColors",
           "optional": true,
-          "doc": "Corner colors in order: bottom-left, top-left, top-right, bottom-right. Shorthands: - 1 value → all corners - 2 values → [bottom(all bottom corners), top(all top corners)] - 3 values → [bottom-left, top-left, top-right] and bottom-right repeats the first (circle wrap) When omitted, the color falls back to the entity accent (if `entity` is set) or var(--color-border)."
+          "doc": "Corner colors in order: bottom-left, top-left, top-right, bottom-right. Shorthands: - 1 value → all corners - 2 values → [bottom(all bottom corners), top(all top corners)] - 3 values → [bottom-left, top-left, top-right] and bottom-right repeats the first (circle wrap) When omitted, the color falls back to the entity accent (if `entity` is set) or var(--color-border). Whatever color lands here is muted before it is drawn — see the note on the corner strength token."
         },
         {
           "name": "lineWidth",
           "kind": "other",
           "type": "string | number",
           "optional": true,
-          "doc": "Bracket line thickness. Defaults to the themeable var(--frame-border-width, 2px) so the frame follows the active theme's frameBorderWidth. A number is treated as px; a string is used as-is."
+          "doc": "Bracket line thickness. Defaults to the themeable var(--corner-card-corner-weight, 1px). A number is treated as px; a string is used as-is."
         },
         {
           "name": "cornerWidth",
           "kind": "number",
           "optional": true,
-          "doc": "Corner cap width (horizontal run), defaults to 20px"
+          "doc": "Corner cap width (horizontal run). Defaults to the themeable corner size."
         },
         {
           "name": "cornerHeight",
           "kind": "number",
           "optional": true,
-          "doc": "Corner cap height (vertical run), defaults to 16px"
+          "doc": "Corner cap height (vertical run). Defaults to the themeable corner size."
         },
         {
           "name": "connectHorizontal",
@@ -3294,6 +8012,12 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "If true, corners use small rounding; if false, corners are perfectly square. Default: true"
+        },
+        {
+          "name": "alwaysShowCorners",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Declare that the corners are a SIGNAL rather than decoration: a focus or selection marker, a drag-and-drop target, a validation state. Such corners are drawn at rest and at the colour you pass, undiluted. Both halves matter. A signal has to be readable without a pointer — and a frame like this is often `pointer-events: none` with nothing focusable inside, so it can never be hovered or focused and would otherwise stay invisible for good. Diluting it is just as wrong: callers that already express intensity themselves (a dimmed secondary selection, say) would be muted twice and the distinction they encode would collapse."
         },
         {
           "name": "header",
@@ -3323,7 +8047,7 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/header-shell.tsx",
       "slot": "header-shell",
-      "description": "HeaderShell — standardized site header layout. A sticky full-width header with the platform's three-column anatomy: leading actions on the left, brand centered, trailing actions on the right. The app fills the slots with its own routing/i18n/user-aware content; the shell owns position, height and surface treatment. The row height comes from `--header-height` (fallback 4rem). A page can also fill a flexible centre column (a title, actions, a search bar, anything) via `<HeaderSlot>` when the app wraps the header + page tree in `<HeaderSlotProvider>`. HeaderShell renders the slot target internally; with no provider it's a no-op, so bare consumers are unaffected. NOTE on glass: the `glass` surface is the shared `.surface-chrome` class (bg-background/88 + backdrop-blur-md, in effects.css). BottomNavBar's glass and the root mini player use the same class, so all app chrome reads as one translucent material. @param {Object} props - Component props @param {\"glass\" | \"solid\"} [props.surface=\"glass\"] - Surface treatment @param {string} [props.topOffset=\"0px\"] - Sticky top inset (e.g. a desktop shell titlebar height); accepts any CSS length, including var() expressions @param {React.ReactNode} [props.left] - Leading slot (left-aligned actions) @param {React.ReactNode} [props.brand] - Brand slot (centered; logo + home link) @param {React.ReactNode} [props.right] - Trailing slot (right-aligned actions) @param {React.ReactNode} [props.children] - Optional extra rows rendered below the main grid (the header is a column flexbox) @param {string} [props.className] - Additional CSS class names @returns {JSX.Element} The header shell",
+      "description": "HeaderShell — standardized site header layout. A sticky full-width header with the platform's three-column anatomy: leading actions on the left, brand centered, trailing actions on the right. The app fills the slots with its own routing/i18n/user-aware content; the shell owns position, height and surface treatment. The row height comes from `--header-height` (fallback 4rem). Icon size is the shell's too: `--header-icon-size` (20px on phones, 24px from `md` up, as the root header draws them). Every icon button (`<Button size=\"icon\">`) in the header sizes an icon that has no size class of its own — an svg or a library `<Icon>` — to it, through the button's `--button-icon-size` (16px outside a header). A size class at the call site still wins. A page can also fill a flexible centre column (a title, actions, a search bar, anything) via `<HeaderSlot>`, or add a trailing action beside the app's own via `<HeaderSlot region=\"end\">`, when the app wraps the header + page tree in `<HeaderSlotProvider>`. HeaderShell renders the slot targets internally; with no provider they're a no-op, so bare consumers are unaffected. NOTE on glass: the `glass` surface is the shared `.surface-chrome` class (bg-background/88 + backdrop-blur-md, in effects.css). BottomNavBar's glass and the root mini player use the same class, so all app chrome reads as one translucent material. @param {Object} props - Component props @param {\"glass\" | \"solid\"} [props.surface=\"glass\"] - Surface treatment @param {string} [props.topOffset=\"0px\"] - Sticky top inset (e.g. a desktop shell titlebar height); accepts any CSS length, including var() expressions @param {React.ReactNode} [props.left] - Leading slot (left-aligned actions) @param {React.ReactNode} [props.brand] - Brand slot (centered; logo + home link) @param {React.ReactNode} [props.right] - Trailing slot (right-aligned actions) @param {React.ReactNode} [props.children] - Optional extra rows rendered below the main grid (the header is a column flexbox) @param {string} [props.className] - Additional CSS class names @returns {JSX.Element} The header shell",
       "variants": [
         {
           "name": "surface",
@@ -3369,7 +8093,18 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/header-slot.tsx",
       "slot": null,
-      "description": "Rendered by a page to fill the header slot with arbitrary content. Renders nothing until the target is mounted (e.g. before the header hydrates, or if no provider is present), then portals `children` into the header band.",
+      "description": "Rendered by a page to fill a header slot. Renders nothing until that region's target is mounted (e.g. before the header hydrates, or if no provider is present), then portals `children` into it.",
+      "variants": [
+        {
+          "name": "region",
+          "options": [
+            "center",
+            "end",
+            "below"
+          ],
+          "optional": true
+        }
+      ],
       "props": [
         {
           "name": "children",
@@ -3384,7 +8119,7 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/header-slot.tsx",
       "slot": null,
-      "description": "Owns the single slot target node. Must wrap both the header and the page content so the header can expose the target and pages can fill it.",
+      "description": "Owns the slot target nodes. Must wrap both the header and the page content so the header can expose the targets and pages can fill them.",
       "props": [
         {
           "name": "children",
@@ -3399,7 +8134,18 @@ export const componentManifest = {
       "subpath": "plantasia.space-design/react",
       "module": "react/header-slot.tsx",
       "slot": null,
-      "description": "Rendered internally by `HeaderShell`. Paints a centered, full-width band over the header's flexible CENTER column, between the left and right control clusters. Because it's a real grid column (not an overlay), its content can never overlap the corner controls, and no pointer-events juggling is needed. `w-full min-w-0` lets content either center (a title) or fill the space (a search bar / a row of tabs). Renders nothing unless a `HeaderSlotProvider` is present, so a bare `HeaderShell` behaves exactly as before.",
+      "description": "Rendered internally by `HeaderShell`, once per region. `center` paints a centered, full-width band over the header's flexible CENTER column, between the left and right control clusters. Because it's a real grid column (not an overlay), its content can never overlap the corner controls, and no pointer-events juggling is needed. `w-full min-w-0` lets content either center (a title) or fill the space (a search bar, tabs). `end` is a `display: contents` anchor inside the trailing cluster: it generates no box of its own, so page content becomes a direct flex child of that cluster and is spaced by the cluster's own rule, exactly like the app's buttons. That is also why an unfilled `end` costs nothing — an empty box would still take a slot in `space-x-*` and open a gap next to the last button on every page that never fills it. Renders nothing unless a `HeaderSlotProvider` is present, so a bare `HeaderShell` behaves exactly as before.",
+      "variants": [
+        {
+          "name": "region",
+          "options": [
+            "center",
+            "end",
+            "below"
+          ],
+          "optional": true
+        }
+      ],
       "props": [
         {
           "name": "className",
@@ -3441,6 +8187,237 @@ export const componentManifest = {
         "module": "@radix-ui/react-hover-card"
       }
     },
+    "ImageCropper": {
+      "name": "ImageCropper",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/image-cropper.tsx",
+      "slot": null,
+      "description": "Crop an image to a fixed aspect, with zoom, rotation, flips and kaleidoscope mirroring — and, optionally, regenerate the source from a chosen category without closing the dialog. The transforms are destructive by design: each flip/mirror bakes a new data URL into `displayImage`, so they stack, and Reset returns to `baseImage` (the last image the caller or a regenerate supplied). Only the crop rect, zoom and rotation stay live state.",
+      "variants": [
+        {
+          "name": "cropShape",
+          "options": [
+            "rect",
+            "round"
+          ],
+          "optional": true
+        },
+        {
+          "name": "frameShape",
+          "options": [
+            "circle",
+            "square",
+            "rectangle",
+            "diamond",
+            "hexagon"
+          ],
+          "optional": true,
+          "doc": "Shape drawn over the crop area, and masked into the output for circle/diamond/hexagon. Controlled when `onFrameShapeChange` is given; otherwise the cropper owns it from here on."
+        },
+        {
+          "name": "kingdomVariant",
+          "options": [
+            "dropdown",
+            "icons"
+          ],
+          "optional": true,
+          "doc": "`dropdown` (the default) scales as the catalogue grows; `icons` is the compact strip."
+        }
+      ],
+      "props": [
+        {
+          "name": "image",
+          "kind": "string",
+          "optional": false,
+          "doc": "Data URL or image URL to crop. A remote URL must be CORS-readable or the canvas taints."
+        },
+        {
+          "name": "aspect",
+          "kind": "other",
+          "type": "number | \"source\"",
+          "optional": true,
+          "doc": "Crop aspect (width / height). Lock it to the format the output must match, or pass `'source'` to use the image's own ratio — which is as close to a free crop as this gets, since the crop box is always a fixed ratio (you pan and zoom the image behind it). A non-rectangular `frameShape` overrides this with 1:1, because a circle in a wide box is an ellipse."
+        },
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onCropComplete",
+          "kind": "other",
+          "type": "(croppedImageUrl: string) => void",
+          "optional": false,
+          "doc": "Receives the cropped result as a data URL."
+        },
+        {
+          "name": "error",
+          "kind": "string",
+          "optional": true,
+          "doc": "An error the caller hit AFTER Apply — typically its upload of the crop failed. Shown in the same alert line as the cropper's own errors, so the dialog can stay open with the crop intact and the user can simply try again."
+        },
+        {
+          "name": "busy",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The caller is working on the result (uploading the crop). Every control, Cancel and Apply are disabled and the dialog cannot be dismissed, so nothing changes under a save in progress."
+        },
+        {
+          "name": "onCancel",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "minZoom",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "maxZoom",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "showGrid",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "shapeOptions",
+          "kind": "other",
+          "type": "FrameShape[]",
+          "optional": true,
+          "doc": "Offer an in-cropper shape picker with these shapes. Without it the cropper keeps whatever `frameShape` says, which is right where the shape is decided by the entity (a round avatar) rather than by the person cropping."
+        },
+        {
+          "name": "onFrameShapeChange",
+          "kind": "other",
+          "type": "(shape: FrameShape) => void",
+          "optional": true
+        },
+        {
+          "name": "minOutputWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Floor for the output size, from the image guidelines. Ignored when `outputWidth`/`outputHeight` are both set."
+        },
+        {
+          "name": "minOutputHeight",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "outputWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Exact output size. Both together resample the crop to precisely these pixels — how a caller guarantees the result matches a required format. Pass the matching `aspect` too."
+        },
+        {
+          "name": "outputHeight",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "maxOutputEdge",
+          "kind": "number",
+          "optional": true,
+          "doc": "Cap the longest edge of the output, scaling down (never up) past it. Keeps a crop of a large image inside an upload limit. Ignored when `outputWidth`/`outputHeight` are both set."
+        },
+        {
+          "name": "maskBorderColor",
+          "kind": "string",
+          "optional": true,
+          "doc": "Stroke the masked edge of a circle/diamond/hexagon. Off by default — the border is baked into the exported pixels, so set it only where that outline is the design."
+        },
+        {
+          "name": "maskBorderWidth",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "maskOutput",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Cut a circle/diamond/hexagon `frameShape` out of the exported pixels (transparent outside it). On by default. Turn it off where the shape is only how the image is DISPLAYED — a round avatar that is stored square and rendered through CSS — so the saved file keeps its full corners."
+        },
+        {
+          "name": "outputMimeType",
+          "kind": "string",
+          "optional": true,
+          "doc": "Encoded output. PNG (the default) keeps the alpha a diamond/hexagon mask cuts."
+        },
+        {
+          "name": "outputQuality",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "onRegenerate",
+          "kind": "other",
+          "type": "(context: { kingdom?: string | undefined; }) => ImageCropperRegenerateResult | Promise<ImageCropperRegenerateResult>",
+          "optional": true,
+          "doc": "Fetch a replacement image without leaving the cropper. The selected source (see `kingdomOptions`) is passed in, so the same handler can serve the picker inside the cropper and the one outside it."
+        },
+        {
+          "name": "onRegenerated",
+          "kind": "other",
+          "type": "(result: string | { url: string; reference?: unknown; fileName?: string | undefined; }) => void",
+          "optional": true,
+          "doc": "Called once a regenerated image has loaded and replaced the picture — with what `onRegenerate` returned — so a caller can follow it (its file name, its reference). Not called when the new image fails to load: the cropper then keeps the previous picture."
+        },
+        {
+          "name": "regenerateOnMobile",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show the regenerate control on touch devices too. Off by default: regeneration is a deliberate desktop-side action and the mobile control row is already full."
+        },
+        {
+          "name": "kingdomOptions",
+          "kind": "other",
+          "type": "KingdomOption[]",
+          "optional": true,
+          "doc": "Source categories for the in-cropper picker — kingdoms today, any growing library later. Rendered only alongside `onRegenerate`, since picking a source with nothing to fetch does nothing."
+        },
+        {
+          "name": "kingdom",
+          "kind": "string",
+          "optional": true,
+          "doc": "Controlled selection. Leave it out and the cropper holds its own, seeded from the first option — which is what lets the same picker appear inside and outside without the two drifting."
+        },
+        {
+          "name": "onKingdomChange",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "guidance",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Slot beside the regenerate control — an app's guidance/info affordance, which needs app-only knowledge (entity type, image type, references) the package does not have."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Radix Portal container for the dialog and its popovers. Pass a themed scope element so they inherit that scope's tokens instead of the host document's theme."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<ImageCropperLabels>",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
     "ImageTrack": {
       "name": "ImageTrack",
       "subpath": "plantasia.space-design/react/timeline",
@@ -3474,15 +8451,15 @@ export const componentManifest = {
           "doc": "A non-audio lane toggle (visibility/bypass) with a kind-appropriate icon — use INSTEAD of `muted`/`onMuteToggle` for visual/world/automation lanes (a speaker on an image lane is wrong). Ignored when `onMuteToggle` is set (audio mute wins). The lane dims when `!toggle.active`."
         },
         {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
           "name": "muted",
           "kind": "boolean",
           "optional": true,
           "doc": "When provided, render an audio MUTE toggle (speaker) in the gutter; `muted` dims the lane."
-        },
-        {
-          "name": "height",
-          "kind": "number",
-          "optional": true
         },
         {
           "name": "clips",
@@ -3574,6 +8551,234 @@ export const componentManifest = {
           "type": "(clip: ClipSpec, viewport?: TimelineViewportValue | null | undefined) => ReactNode",
           "optional": true,
           "doc": "Override how a clip renders (waveform, thumbnails, badges, …). Defaults to a plain {@link Clip}. The render-prop receives the clip + the resolved viewport so custom content can position itself in the same coordinate system."
+        }
+      ]
+    },
+    "ImageUploader": {
+      "name": "ImageUploader",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/image-uploader.tsx",
+      "slot": "image-uploader-frame",
+      "description": "Pick, drop or regenerate an image, crop it, and hand the crop to the app to upload — the image field every entity form uses (covers, avatars, banners). Every image passes through the `ImageCropper` first, whether it came from disk or from `onRegenerate`. Presentation only: validation (size, minimum dimensions), the cropper, the drop target, progress and the four-corner status frame live here; where the bytes go is the app's `upload`.",
+      "variants": [
+        {
+          "name": "kingdomVariant",
+          "options": [
+            "dropdown",
+            "icons"
+          ],
+          "optional": true
+        },
+        {
+          "name": "frameShape",
+          "options": [
+            "circle",
+            "square",
+            "rectangle",
+            "diamond",
+            "hexagon"
+          ],
+          "optional": true,
+          "doc": "The frame the image is shown in, here and in the cropper."
+        },
+        {
+          "name": "cropShape",
+          "options": [
+            "rect",
+            "round"
+          ],
+          "optional": true
+        },
+        {
+          "name": "controlsPlacement",
+          "options": [
+            "inside",
+            "above",
+            "beside"
+          ],
+          "optional": true,
+          "doc": "Where the control row sits from `sm` up; on phones it is always inside the top-right corner."
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": true,
+          "doc": "The current image, shown until the person picks another."
+        },
+        {
+          "name": "upload",
+          "kind": "other",
+          "type": "(file: File, ctx: ImageUploadContext) => Promise<ImageUploaderUploadResult>",
+          "optional": false,
+          "doc": "Send the cropped image. The app owns the network; the uploader shows progress, keeps the crop on screen while it runs, and reports a rejection through `onError`. Resolve with `{ url }` to show the stored image instead of the local crop."
+        },
+        {
+          "name": "onRemove",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onError",
+          "kind": "other",
+          "type": "(message: string, kind: ImageUploaderErrorKind) => void",
+          "optional": true,
+          "doc": "Validation and failures. Without it the uploader shows the message under the frame."
+        },
+        {
+          "name": "onRegenerate",
+          "kind": "other",
+          "type": "(context: { kingdom?: string | undefined; }) => ImageCropperRegenerateResult | Promise<ImageCropperRegenerateResult>",
+          "optional": true,
+          "doc": "Draw a replacement image (from a library, a generator…). It always opens in the cropper."
+        },
+        {
+          "name": "onRegenerateStop",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Called when the person stops a regenerate that is still running."
+        },
+        {
+          "name": "kingdomOptions",
+          "kind": "other",
+          "type": "KingdomOption[]",
+          "optional": true,
+          "doc": "Source categories for the regenerate, offered inside the cropper too."
+        },
+        {
+          "name": "kingdom",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "onKingdomChange",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "aspect",
+          "kind": "number",
+          "optional": true,
+          "doc": "Crop and frame aspect (width / height)."
+        },
+        {
+          "name": "maskOutput",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Cut the frame shape out of the exported pixels. Default: every shape but the circle, which is stored square and shown round."
+        },
+        {
+          "name": "minWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Smallest acceptable source, in pixels — checked on the shortest side before cropping."
+        },
+        {
+          "name": "minHeight",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "maxBytes",
+          "kind": "number",
+          "optional": true,
+          "doc": "Largest acceptable file, in bytes."
+        },
+        {
+          "name": "accept",
+          "kind": "string",
+          "optional": true,
+          "doc": "The file input's `accept`."
+        },
+        {
+          "name": "maxOutputEdge",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "outputMimeType",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "outputQuality",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "fileName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Preferred name for the uploaded file; otherwise the picked file's or the regenerated image's."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "kind": "other",
+          "type": "{ title?: string | undefined; subtitle?: string | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "guidance",
+          "kind": "other",
+          "type": "(reference: unknown) => ReactNode",
+          "optional": true,
+          "doc": "An info affordance beside the controls and in the cropper, given the last regenerate's reference."
+        },
+        {
+          "name": "frameClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Classes on the frame itself (border, entity frame)."
+        },
+        {
+          "name": "fourCornerFrame",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Draw the four-corner status frame around the image (default true)."
+        },
+        {
+          "name": "stackControlsOnMobile",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "lockControlsPosition",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Keep `controlsPlacement` on phones too."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal target for the cropper and tooltips, so they wear a themed scope's tokens."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<ImageUploaderLabels>",
+          "optional": true
+        },
+        {
+          "name": "cropperLabels",
+          "kind": "other",
+          "type": "Partial<ImageCropperLabels>",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
         }
       ]
     },
@@ -3675,6 +8880,77 @@ export const componentManifest = {
         }
       ]
     },
+    "InstrumentPicker": {
+      "name": "InstrumentPicker",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/instrument-picker.tsx",
+      "slot": "instrument-picker",
+      "description": "A list of sample libraries and their instruments, to pick the one a module plays: each with its name, tags, zones (and layers or round robins when more than one), size, source and licence. The one in use carries the accent mark; a row shows its own load (a bar), its failure (the reason and Retry), or that it is over the budget (dimmed, can't be picked). Presentation only: the host fetches the libraries and does the load.",
+      "props": [
+        {
+          "name": "libraries",
+          "kind": "other",
+          "type": "readonly InstrumentPickerLibrary[]",
+          "optional": false
+        },
+        {
+          "name": "current",
+          "kind": "string",
+          "optional": false,
+          "doc": "The ref in use: marked, and not picked again."
+        },
+        {
+          "name": "loads",
+          "kind": "other",
+          "type": "Readonly<Record<string, InstrumentLoadView>>",
+          "optional": true,
+          "doc": "Loads under way or failed, by ref."
+        },
+        {
+          "name": "budgetMb",
+          "kind": "number",
+          "optional": true,
+          "doc": "The most an instrument may hold, MB: one over it is dimmed and can't be picked."
+        },
+        {
+          "name": "status",
+          "kind": "other",
+          "type": "{ state: \"loading\"; } | { state: \"failed\"; note?: string; }",
+          "optional": true,
+          "doc": "The libraries themselves are on their way, or couldn't be read."
+        },
+        {
+          "name": "onPick",
+          "kind": "other",
+          "type": "(ref: string) => void",
+          "optional": true
+        },
+        {
+          "name": "onRetry",
+          "kind": "other",
+          "type": "(ref: string) => void",
+          "optional": true
+        },
+        {
+          "name": "onReload",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Retry reading the libraries."
+        },
+        {
+          "name": "onClose",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "caption",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
     "Kbd": {
       "name": "Kbd",
       "subpath": "plantasia.space-design/react",
@@ -3685,12 +8961,335 @@ export const componentManifest = {
         "kind": "element"
       }
     },
+    "Keys": {
+      "name": "Keys",
+      "subpath": "plantasia.space-design/react/arrow",
+      "module": "react/arrow/arrow-keys.tsx",
+      "slot": "keys-scale-mark",
+      "description": "On-screen MIDI keyboard. Every input source is an opt-in prop, and an off feature mounts nothing. Keys only reports notes — the app decides what sounds. readOnly turns it into a monitor: MIDI shows, the pointer does nothing.",
+      "variants": [
+        {
+          "name": "fit",
+          "options": [
+            "fill",
+            "range"
+          ],
+          "optional": true,
+          "doc": "'fill' shows as many whole octaves as fit the container at `keyWidth`."
+        },
+        {
+          "name": "mode",
+          "options": [
+            "poly",
+            "mono"
+          ],
+          "optional": true,
+          "doc": "'mono' releases the previous note when a new one starts."
+        },
+        {
+          "name": "inputMode",
+          "options": [
+            "visible",
+            "follow"
+          ],
+          "optional": true,
+          "doc": "Incoming notes outside the range: ignore on screen, or shift the octave to show them."
+        },
+        {
+          "name": "labels",
+          "options": [
+            "none",
+            "all",
+            "c"
+          ],
+          "optional": true,
+          "doc": "Note names on the keys: only the Cs, every natural, or none."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "range",
+          "kind": "number",
+          "optional": true,
+          "doc": "Number of keys when fit=\"range\". 25 = two octaves."
+        },
+        {
+          "name": "keyWidth",
+          "kind": "other",
+          "type": "number | \"stretch\"",
+          "optional": true,
+          "doc": "Natural key width in px. 'stretch' fills the width (for mobile). Keys never stretch otherwise."
+        },
+        {
+          "name": "octave",
+          "kind": "number",
+          "optional": true,
+          "doc": "Octave of the first C, numbered as it reads: 3 starts at C3 = 60, −1 (C-1) is the lowest. Controlled; pair with onOctaveChange."
+        },
+        {
+          "name": "defaultOctave",
+          "kind": "number",
+          "optional": true,
+          "doc": "Initial octave of the view when uncontrolled, and of the computer keys always."
+        },
+        {
+          "name": "notes",
+          "kind": "other",
+          "type": "HeldNote[]",
+          "optional": true,
+          "doc": "Held notes to display, for apps that own note state. Shown alongside the ones played here."
+        },
+        {
+          "name": "latched",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "Notes kept after their key was let go (an arpeggiator's Hold): a dashed outline on their keys."
+        },
+        {
+          "name": "playing",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "Notes an app plays from the held ones right now (the step an arpeggiator sounds): their keys filled in the active colour. While set, a held key shows as a tint, so the two read apart."
+        },
+        {
+          "name": "pointer",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Play with mouse or finger. Each pointer holds its own note."
+        },
+        {
+          "name": "velocity",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Press height sets velocity (top 127, bottom 24). Off: every note uses defaultVelocity."
+        },
+        {
+          "name": "defaultVelocity",
+          "kind": "number",
+          "optional": true,
+          "doc": "Used by computer keys and when velocity is off."
+        },
+        {
+          "name": "computerKeys",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Play from the computer keyboard (A W S E D … ; '), Z / X for octaves, C / V for velocity. The key listener exists only while this is on, and ignores typing in fields."
+        },
+        {
+          "name": "octaveControls",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show − / + and enable Z / X."
+        },
+        {
+          "name": "midiInput",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Request Web MIDI access — only while on. Incoming notes, pitch bend and CC1 show."
+        },
+        {
+          "name": "wheels",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Pitch-bend (springs back) and modulation (stays) strips."
+        },
+        {
+          "name": "scale",
+          "kind": "other",
+          "type": "KeysScale",
+          "optional": true,
+          "doc": "Darkens out-of-scale keys (still playable) and marks the root."
+        },
+        {
+          "name": "scaleMarks",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A square in the active colour at the foot of every key in the scale, so the scale reads at a glance."
+        },
+        {
+          "name": "onScaleToggle",
+          "kind": "other",
+          "type": "(pitchClass: number) => void",
+          "optional": true,
+          "doc": "Edits the scale instead of playing: a press on a key flips its pitch class in or out (the app updates `scale`). The root's key does nothing. Notes held by the app still show."
+        },
+        {
+          "name": "keyNames",
+          "kind": "other",
+          "type": "(note: number) => KeyName | null",
+          "optional": true,
+          "doc": "What a key is called where the host says otherwise (a kit's \"Snare\"): shown on every named key, whatever `labels` says (up a sharp), and read aloud."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "Semicolon-separated colors, any CSS color incl. `var(--token)`: 0 active · 1 natural · 2 sharp · 3 divider · 4 label. The defaults follow the mode: a piano in light, a harpsichord in dark."
+        },
+        {
+          "name": "onNoteOn",
+          "kind": "other",
+          "type": "(note: number, velocity: number, source: NoteSource) => void",
+          "optional": true
+        },
+        {
+          "name": "onNoteOff",
+          "kind": "other",
+          "type": "(note: number, velocity: number, source: NoteSource) => void",
+          "optional": true
+        },
+        {
+          "name": "onPitchBend",
+          "kind": "other",
+          "type": "(value: number) => void",
+          "optional": true,
+          "doc": "−1…1, live; a final 0 when the strip springs back."
+        },
+        {
+          "name": "onModulation",
+          "kind": "other",
+          "type": "(value: number) => void",
+          "optional": true,
+          "doc": "0…1, live."
+        },
+        {
+          "name": "onOctaveChange",
+          "kind": "other",
+          "type": "(octave: number) => void",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "KingdomSelector": {
+      "name": "KingdomSelector",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/kingdom-selector.tsx",
+      "slot": "kingdom-selector",
+      "description": "Pick one source category. Two surfaces, one API: - `variant=\"dropdown\"` (the default) — the lib `Select`, one row per option with its glyph and an optional description. This is the default because the catalogue grows: a list scrolls, a strip of icons does not. - `variant=\"icons\"` — the compact `Button variant=\"ghost\" size=\"icon\"` strip with a tooltip per glyph, for the few-option surfaces that already read that way. Controlled only: it holds no selection state, so the same value can drive a selector inside a dialog and another outside it without the two drifting apart.",
+      "variants": [
+        {
+          "name": "size",
+          "options": [
+            "default",
+            "sm"
+          ],
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "options": [
+            "dropdown",
+            "icons"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "options",
+          "kind": "other",
+          "type": "KingdomOption[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "kind": "string",
+          "optional": true,
+          "doc": "Trigger text while `value` matches no option. Dropdown only."
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name for the whole control (the trigger, or the strip's group)."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Radix Portal container for the dropdown list. Defaults to `document.body`; pass the themed scope element (e.g. the studio's forced-dark root) so the list inherits that scope's tokens rather than the host document's theme."
+        },
+        {
+          "name": "triggerClassName",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "contentClassName",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "bordered",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Draw the dropdown trigger as a bordered field. Off by default: this control sits in rows of ghost buttons (the cropper's toolbar, a form's regenerate row), where a boxed field is the odd one out. Turn it on where the selector stands alone as a form input."
+        }
+      ]
+    },
     "Knob": {
       "name": "Knob",
       "subpath": "plantasia.space-design/react/arrow",
       "module": "react/arrow/arrow-knob.tsx",
       "slot": "knob",
       "variants": [
+        {
+          "name": "origin",
+          "options": [
+            "center",
+            "start"
+          ],
+          "optional": true,
+          "doc": "Where the fill starts: the zero end, or the centre for values that go both ways. The centre sits on 0 when the range crosses it (e.g. −24…+12 dB), otherwise on the middle."
+        },
         {
           "name": "tracking",
           "options": [
@@ -3735,13 +9334,97 @@ export const componentManifest = {
         {
           "name": "log",
           "kind": "boolean",
-          "optional": true
+          "optional": true,
+          "doc": "Logarithmic mapping. Kept for existing callers; prefer `exponent`."
+        },
+        {
+          "name": "exponent",
+          "kind": "number",
+          "optional": true,
+          "doc": "Curve between the turn and the value: 1 is linear, above 1 spends more of the turn on low values (frequencies, times), below 1 on high ones. Ignored when `log` is set."
+        },
+        {
+          "name": "knee",
+          "kind": "number",
+          "optional": true,
+          "doc": "A symmetric-log taper with this knee, in value units (a frequency shift: fine within ±10 Hz, kHz at the ends). The detent, the marks' zone, the wheel and the keys then measure along the turn (`detent` 0.02 is 2 % of the turn, not of the range). Wins over `log` and `exponent`."
+        },
+        {
+          "name": "rose",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Draw the compass rose. On by default — the navigation knob. Module knobs turn it off and get a soft background disc instead."
+        },
+        {
+          "name": "sweep",
+          "kind": "number",
+          "optional": true,
+          "doc": "Degrees of travel. 360 (a full turn from 6 o'clock) by default; a smaller value leaves a gap centred at the bottom and draws a thin track over the usable arc."
+        },
+        {
+          "name": "originValue",
+          "kind": "number",
+          "optional": true,
+          "doc": "Overrides where a centre origin sits, in value units. Also the detent's snap target."
+        },
+        {
+          "name": "detent",
+          "kind": "number",
+          "optional": true,
+          "doc": "Snap zone around the origin. A value this close to the origin — as a fraction of the distance from the origin to the end of travel — becomes exactly the origin, so a sweep through it always lands on the neutral value. 0 (the default) turns it off."
+        },
+        {
+          "name": "mappedRange",
+          "kind": "other",
+          "type": "readonly [number, number] | readonly [number, number, number]",
+          "optional": true,
+          "doc": "A mapped range to show on the track ring, in value units — for example the part of the travel an automation axis drives. [from, to] is one arc. [min, rest, max] is one arc over all three values, with a tick at min and at max: a mapping that moves both ways from where it rests. Display only."
+        },
+        {
+          "name": "marks",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "Ticks on the rim at these values (a normal speed, a stop). With a `detent`, a value within `detent` × half the range of a tick lands exactly on it (half the turn with a `knee`)."
+        },
+        {
+          "name": "limit",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the nearest end. The refused parts of the track are drawn dashed. The value itself is left alone until it next changes."
+        },
+        {
+          "name": "steps",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Draw one dot per step position around the dial, lit up to the value. Snapping itself comes from `step`. No dots above `stepsMax` positions."
+        },
+        {
+          "name": "stepsMax",
+          "kind": "number",
+          "optional": true,
+          "doc": "The most step positions drawn as dots (default 32)."
+        },
+        {
+          "name": "snap",
+          "kind": "other",
+          "type": "(value: number) => number",
+          "optional": true,
+          "doc": "A rule every value lands on after the step and the detent (semitone ratios, say). A key or wheel step that would land back where it started carries on to the next value the rule gives."
+        },
+        {
+          "name": "stepLabels",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true,
+          "doc": "Optional name per step position for the readout, e.g. [\"1/4\", \"1/8\"]."
         },
         {
           "name": "colors",
           "kind": "string",
           "optional": true,
-          "doc": "Semicolon-separated colors for the knob visuals. Accepts any CSS color, including theme tokens via `var(--token)` (resolved live, re-resolves on theme change). Index mapping (five positions): 0: needle + fill color 1: compass-rose outline color 2: background circle fill color (use 'transparent' to disable) 3: reserved (unused) 4: reserved (unused) Defaults to theme tokens: needle = --primary, rose = --input."
+          "doc": "Semicolon-separated colors for the knob visuals. Accepts any CSS color, including theme tokens via `var(--token)` (resolved live, re-resolves on theme change). Plain colour values only — the canvas can't paint oklch. Index mapping (five positions): 0: needle + fill color 1: compass-rose outline color (also the sweep track) 2: background circle fill color (use 'transparent' to disable; with `rose={false}` a transparent slot falls back to a soft disc) 3: lit step dot 4: unlit step dot 5: rim marks and the dashed limit (default: the track colour) Defaults to theme tokens: needle = --primary, rose = --input."
         },
         {
           "name": "sensitivity",
@@ -3855,6 +9538,305 @@ export const componentManifest = {
         }
       ]
     },
+    "LevelMeter": {
+      "name": "LevelMeter",
+      "subpath": "plantasia.space-design/react/arrow",
+      "module": "react/arrow/arrow-level-meter.tsx",
+      "slot": "level-meter",
+      "variants": [
+        {
+          "name": "scale",
+          "options": [
+            "linear",
+            "db"
+          ],
+          "optional": true,
+          "doc": "`db` (default) reads the level as sound, on a dB axis, warning near full scale. `linear` reads it as a plain amount along `range` (0..1 by default), one colour: for a level that is not audio, or audio shown as how much of it there is (a light following the sound)."
+        },
+        {
+          "name": "orientation",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "optional": true,
+          "doc": "Which way the meter fills: bottom-up, or left-to-right."
+        }
+      ],
+      "props": [
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "() => number | readonly number[]",
+          "optional": false,
+          "doc": "Current linear level (0..1 unclipped, above 1 when hot); an array gives one per channel."
+        },
+        {
+          "name": "range",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "dB axis, low to high (on a linear scale: the level at each end). Must match the axis of any fader drawn on the same track."
+        },
+        {
+          "name": "width",
+          "kind": "string",
+          "optional": true,
+          "doc": "Thickness of the track, across the fill direction (CSS length)."
+        },
+        {
+          "name": "length",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extent of the track, along the fill direction (CSS length). Percentages resolve on the parent."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "Colour of the healthy part of the scale. Any CSS colour, including a custom property."
+        },
+        {
+          "name": "release",
+          "kind": "number",
+          "optional": true,
+          "doc": "Fall time in ms from a peak back down to a quieter signal. Attack is always instant."
+        }
+      ]
+    },
+    "LicenceCredits": {
+      "name": "LicenceCredits",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/licence.tsx",
+      "slot": "licence-credits",
+      "description": "Every author in a work's chain, each with what they made and their part's licence. `renderLink` lets the app use its own router link.",
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "string | (string & ReactElement<unknown, string | JSXElementConstructor<any>>) | (string & Iterable<ReactNode>) | (string & ReactPortal) | (string & Promise<...>)",
+          "optional": true
+        },
+        {
+          "name": "credits",
+          "kind": "other",
+          "type": "LicenceCredit[]",
+          "optional": false
+        },
+        {
+          "name": "renderLink",
+          "kind": "other",
+          "type": "(credit: LicenceCredit, children: ReactNode) => ReactNode",
+          "optional": true
+        }
+      ],
+      "forwardsTo": {
+        "target": "div",
+        "kind": "element"
+      }
+    },
+    "LicenceGuidance": {
+      "name": "LicenceGuidance",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/licence.tsx",
+      "slot": "licence-guidance",
+      "description": "The \"?\" beside Licensing & Rights: an info button opening every licensing detail, in a dialog (a drawer on a phone), so the box itself stays down to the one choice.",
+      "props": [
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<LicenceGuidanceLabels>",
+          "optional": true
+        },
+        {
+          "name": "sharingHref",
+          "kind": "string",
+          "optional": true,
+          "doc": "The sharing guide the sharing-rule box links to."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where the dialog portals to (a themed element); `document.body` by default."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "LicenceRights": {
+      "name": "LicenceRights",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/licence.tsx",
+      "slot": "licence-rights",
+      "description": "Licensing & Rights: the current licence and the one choice, the Noncommercial switch. The same box on every kind of work, so they all read alike. <LicenceRights noncommercial={nc} onNoncommercialChange={setNc} help={<Guidance />} labels={t} />",
+      "props": [
+        {
+          "name": "noncommercial",
+          "kind": "boolean",
+          "optional": false,
+          "doc": "Noncommercial on: CC BY-NC. Off: CC BY."
+        },
+        {
+          "name": "onNoncommercialChange",
+          "kind": "other",
+          "type": "(noncommercial: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "lockedNoncommercial",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A part of someone else's is CC BY-NC: the switch stays on and cannot be turned off."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "help",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The \"?\" beside the title (the app's guidance dialog)."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<LicenceRightsLabels>",
+          "optional": true
+        }
+      ]
+    },
+    "LicenseBadge": {
+      "name": "LicenseBadge",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-badges.tsx",
+      "slot": "licence-code",
+      "description": "The licence label: its short code. Every kind of work wears it (audio, Orbiter, Entangled World, collection, clip). `code` is the code the server already worked out (a release's licence block); `whenNone` says what a work with no licence chosen shows: all-rights-reserved (audio's legacy reading, the default) or nothing.",
+      "variants": [
+        {
+          "name": "whenNone",
+          "options": [
+            "hide",
+            "all-rights-reserved"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "licence",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "licenseDetails",
+          "kind": "other",
+          "type": "EntityLicenseDetails",
+          "optional": true
+        },
+        {
+          "name": "code",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "LoadFlask": {
+      "name": "LoadFlask",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/load-flask.tsx",
+      "slot": "load-flask",
+      "description": "How heavy an Orbiter's sound is: a lab flask filled to its load meter reading, in its step's colour. The Studio's meter draws it, and so does every card of an Orbiter (or of audio, for the Orbiter it opens in). Information, never a warning: no words beside it, no red.",
+      "variants": [
+        {
+          "name": "step",
+          "options": [
+            "light",
+            "medium",
+            "heavy",
+            "tooHeavy"
+          ],
+          "optional": false
+        }
+      ],
+      "props": [
+        {
+          "name": "total",
+          "kind": "number",
+          "optional": false,
+          "doc": "The load meter's reading: 100 is where \"too heavy\" begins."
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Height in px; the flask is 20 × 26."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name (the step's word). Translate at the call site. Without one the flask is decorative."
+        },
+        {
+          "name": "hint",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A contextual hint on hover and focus: what the reading means. Translate at the call site."
+        }
+      ]
+    },
+    "LoadMoreButton": {
+      "name": "LoadMoreButton",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/load-more-button.tsx",
+      "slot": "load-more-button",
+      "description": "The platform's one way to reveal more of a list that has been cut short — full width, borderless, with a double chevron that nudges down on hover so it reads as \"there is more below\" rather than as a form control. It was already the feed's load-more affordance; it lives here so every list that folds uses the same element instead of each surface inventing its own bordered button. Callers own the label, including its i18n and any loading text.",
+      "variants": [
+        {
+          "name": "size",
+          "options": [
+            "default",
+            "sm",
+            "lg",
+            "icon"
+          ],
+          "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "Text shown next to the chevrons, e.g. \"Show 3 more\"."
+        }
+      ]
+    },
     "LoopRegion": {
       "name": "LoopRegion",
       "subpath": "plantasia.space-design/react/timeline",
@@ -3912,6 +9894,1712 @@ export const componentManifest = {
           "type": "() => void",
           "optional": true,
           "doc": "Click the band WITHOUT dragging → a plain tap action (a completed drag is suppressed, so a move/resize never fires this). Use it to toggle the loop on/off from the band, for example."
+        }
+      ]
+    },
+    "ModelPicker": {
+      "name": "ModelPicker",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/model-picker.tsx",
+      "slot": "model-picker",
+      "variants": [
+        {
+          "name": "size",
+          "options": [
+            "default",
+            "sm"
+          ],
+          "optional": true,
+          "doc": "`sm` for tight rows (a compose box); `default` for forms."
+        },
+        {
+          "name": "side",
+          "options": [
+            "top",
+            "bottom"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "options",
+          "kind": "other",
+          "type": "ModelPickerOption[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": false,
+          "doc": "The chosen sku. A sku the options no longer list shows as nothing chosen."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(sku: string) => void",
+          "optional": false
+        },
+        {
+          "name": "priceWords",
+          "kind": "other",
+          "type": "CreditPriceWords",
+          "optional": true,
+          "doc": "The words for a price (`credits`, `upTo`). Without them no price shows."
+        },
+        {
+          "name": "costNote",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quieter word after each listed cost (\"per request\"): the unit the cost is for."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "The trigger's accessible name (\"Model\")."
+        },
+        {
+          "name": "placeholder",
+          "kind": "string",
+          "optional": true,
+          "doc": "The trigger's text while nothing is chosen. Defaults to `label`."
+        },
+        {
+          "name": "searchPlaceholder",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "currentLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Read out on the current model's row (\"current\")."
+        },
+        {
+          "name": "emptyLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown when the search matches nothing."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "contentClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Classes for the portalled list, so a host can theme its portal."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where the list portals to (a host's themed container, a fullscreen element)."
+        },
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ComponentType<{ className?: string; 'aria-hidden'?: boolean; }>",
+          "optional": true,
+          "doc": "The mark beside the chosen model and the ticked row (the service's kind); a robot by default."
+        }
+      ]
+    },
+    "ModuleArmButton": {
+      "name": "ModuleArmButton",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-panel-arm",
+      "description": "Arm, in the power's face: marks the module as a target of the host's REC (which records notes and control moves, never sound). One place wherever the module shows: right after its power and its action (`arm`, the panel's header; a host draws it the same beside its ModulePowerButton). An empty outline off, filled red while armed, pulsing while it records (armed, REC on and playing).",
+      "props": [
+        {
+          "name": "armed",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "recording",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Armed, the host's REC on and the transport playing: what is played here is being written."
+        },
+        {
+          "name": "onArmedChange",
+          "kind": "other",
+          "type": "(armed: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "small",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The folded header's size (18 px) instead of 20 px."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ModuleChain": {
+      "name": "ModuleChain",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-chain.tsx",
+      "slot": "module-chain",
+      "description": "A module chain in signal order: each child is one stage, joined by a short line, between an optional input and output caption. It scrolls sideways when the stages outgrow it; the stages keep their own widths.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "inLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Caption at the chain's input end (e.g. \"in\"); omit for none."
+        },
+        {
+          "name": "outLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Caption at the chain's output end (e.g. \"out\"); omit for none."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The modules, in signal order (ModulePanels), then optionally a ModuleChainAdd."
+        },
+        {
+          "name": "onScrollbarHeight",
+          "kind": "other",
+          "type": "(px: number) => void",
+          "optional": true,
+          "doc": "The height its sideways scrollbar (or overview strip) takes, whenever it changes: 0 while the stages fit (or the scrollbars overlay). The host takes it off the stages' height, so the chain never outgrows the box it sits in and no second, vertical scrollbar appears to show the first."
+        },
+        {
+          "name": "overview",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Replace the native sideways scrollbar with an overview strip under the chain: one block per stage, at its share of the chain's width, and a window for the part in view. Drag the window (or anywhere on the strip) to scroll, click a block to bring that stage into view, roll the wheel over it to scroll sideways. Shown only while the stages overflow. The browser's own bar is faint or hidden on many systems, and a sideways wheel is not something every mouse has."
+        },
+        {
+          "name": "selectable",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The modules in it can be selected, the same way in every rack: a press on a module selects it alone, Shift + a press on its header (or its folded column) adds it to the selection or takes it out, and ← / → on a header select the neighbour. Each ModulePanel that takes part names itself with `selectionId`, at any depth in the chain. Selected modules get the accent header (and their block on the overview strip). What a selection does is the host's. Every such module also folds to its column on a double-click on its header (and opens again), unless its host keeps its own `fold`: the chain keeps those folds while it is mounted."
+        },
+        {
+          "name": "selection",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "The selected modules' `selectionId`s, the last being the one the keyboard is on. Omit it and the chain keeps its own selection."
+        },
+        {
+          "name": "onSelectionChange",
+          "kind": "other",
+          "type": "(selection: string[]) => void",
+          "optional": true,
+          "doc": "The selection after a press or a key, for a host that keeps it (or acts on it)."
+        },
+        {
+          "name": "folded",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "The folded modules among those whose host keeps no fold of its own (by `selectionId`). Omit it and the chain keeps them while it is mounted; pass it to keep them past that (a drawer closed)."
+        },
+        {
+          "name": "onFoldedChange",
+          "kind": "other",
+          "type": "(folded: string[]) => void",
+          "optional": true
+        }
+      ]
+    },
+    "ModuleChainAdd": {
+      "name": "ModuleChainAdd",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-chain.tsx",
+      "slot": "module-chain-add",
+      "variants": [
+        {
+          "name": "orientation",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "optional": true,
+          "doc": "`vertical`: a narrow tile, its label read bottom to top, for a place between modules or a chain that needs its width for the modules. `horizontal` (the default): the label under the icon."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "What the tile says: \"Add module\", or why it can't."
+        }
+      ]
+    },
+    "ModuleControl": {
+      "name": "ModuleControl",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": null,
+      "description": "One control as a module's panel draws it, its caption over it and its value under it, outside a panel's group: for a module body that lays out its own controls (a drum kit's). `size` sets a knob's px (the column is at least {@link CONTROL_MIN_WIDTH}); without it the control takes its kind's own size. `playing` locks a structural control, as the panel does.",
+      "props": [
+        {
+          "name": "control",
+          "kind": "other",
+          "type": "ModulePanelControl",
+          "optional": false
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "playing",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "overlay",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "ModuleControlBadge": {
+      "name": "ModuleControlBadge",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-control-badge.tsx",
+      "slot": "module-control-badge",
+      "description": "The badge a host lays over a module control or switch (ModulePanel's `controlOverlay` and `switchOverlay`) while it assigns them to something: it fills the control and shows whether it is free, held by the one being assigned, or held by another. Presentation only: what \"held\" means is the host's.",
+      "variants": [
+        {
+          "name": "state",
+          "options": [
+            "open",
+            "other",
+            "own"
+          ],
+          "optional": false
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The face: a short word for `open` (\"map\"), the holder's letter otherwise (\"X\")."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "What a press does or why it can't, as the tooltip and the accessible name."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accent, any CSS color (default: the module accent)."
+        },
+        {
+          "name": "onPress",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Called on press, for `open` and `own`. Never called for `other`."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ModuleControlOverlay": {
+      "name": "ModuleControlOverlay",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-glyph.tsx",
+      "slot": "module-panel-switch",
+      "description": "A host's overlay (a map badge) over a control drawn outside a ModulePanel's groups, as the panel draws its own: the control takes no press under it. Nothing to overlay leaves the control bare.",
+      "props": [
+        {
+          "name": "overlay",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "bleed",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        }
+      ]
+    },
+    "ModuleEnvelope": {
+      "name": "ModuleEnvelope",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-envelope",
+      "description": "An ADSR envelope in a module's panel: the library Envelope's three points (the peak sets Attack, the corner Decay sideways and Sustain up and down, the end Release) over four ordinary parameters. An AD has two: the peak sets Attack, the end Decay; each takes half the width. Each stage owns a fixed share of the width and travels on its own scale (a time on its log scale), so the graph, the number boxes and an axis's mapped range all read the same travel. Under the graph each stage's caption, axis tag and number box (drag a digit or type). Double-click a point resets its stage(s). A mapped stage shows its range as a bar: along the bottom for a time, up the plateau for Sustain. With `curves`, attack, decay and release each bend from a hollow handle at their middle (see ModulePanelEnvelope).",
+      "props": [
+        {
+          "name": "envelope",
+          "kind": "other",
+          "type": "ModulePanelEnvelope",
+          "optional": false
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "playing",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The panel's `playing`: a structural stage locks while it is set."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "ModuleGlyph": {
+      "name": "ModuleGlyph",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-glyph.tsx",
+      "slot": "module-glyph",
+      "description": "A module line glyph (a kind, or a mode such as fold / clip / wrap), in `currentColor`.",
+      "variants": [
+        {
+          "name": "name",
+          "options": [
+            "wrap",
+            "clip",
+            "square",
+            "instrument",
+            "audio-effect",
+            "midi-effect",
+            "fold",
+            "clean",
+            "analog",
+            "slope12",
+            "slope24",
+            "lp",
+            "hp",
+            "bp",
+            "hp24",
+            "notch",
+            "lowshelf",
+            "bell",
+            "highshelf",
+            "morph",
+            "noise",
+            "env",
+            "soft",
+            "warm",
+            "tube",
+            "dynamics",
+            "sine",
+            "tri",
+            "sawup",
+            "sawdown",
+            "shm",
+            "shs"
+          ],
+          "optional": false
+        }
+      ],
+      "props": [
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        }
+      ],
+      "forwardsTo": {
+        "target": "span",
+        "kind": "element"
+      }
+    },
+    "ModuleHeaderButton": {
+      "name": "ModuleHeaderButton",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-panel-header-button",
+      "description": "A press-once action beside a module's power, in the power's face: the same square, outlined in the accent with the icon filling it (a 20 × 20 drawing), so it reads as an action at a glance (the power on is filled). The panel's header draws it right after the power, in its corner (`powerAction`); a host draws the same control where the module also shows, beside its ModulePowerButton.",
+      "props": [
+        {
+          "name": "icon",
+          "kind": "string",
+          "optional": false,
+          "doc": "An icon name from the library's set (`Icon`)."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "onPress",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "small",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The folded header's size (18 px) instead of 20 px."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ModuleKnob": {
+      "name": "ModuleKnob",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": null,
+      "description": "One control's knob on its own, as a module's panel draws it (the module knob: a soft disc, no compass rose, the module's colours), `size` px square. For a module's surface beside its panel (an arpeggiator's Gate, a knob left of its number); the caption and value are the host's.",
+      "props": [
+        {
+          "name": "control",
+          "kind": "other",
+          "type": "ModulePanelControl",
+          "optional": false
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "ModuleMeter": {
+      "name": "ModuleMeter",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-meter.tsx",
+      "slot": "module-meter",
+      "description": "The level between two modules: two bars (left and right) and the peak under them. Presentation only: `source` is sampled on the shared frame loop and painted straight to the DOM, so a live signal never re-renders anything. Sits in a ModuleChain as a stage of its own, between the modules it measures.",
+      "props": [
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "() => number | readonly number[]",
+          "optional": false,
+          "doc": "The current LINEAR level (0..1, above 1 when hot), sampled every frame. One number drives both bars; an array gives the left bar its first value and the right bar its second (a single value drives both). Read it from an analyser, a worklet, or a fake in a demo."
+        },
+        {
+          "name": "range",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "dB axis, low to high (default −48…+6, like LevelMeter)."
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true,
+          "doc": "Bar height in px (default 52)."
+        },
+        {
+          "name": "release",
+          "kind": "number",
+          "optional": true,
+          "doc": "Fall time in ms from a peak back down to a quieter signal. Attack is always instant."
+        },
+        {
+          "name": "hold",
+          "kind": "number",
+          "optional": true,
+          "doc": "How long the peak readout holds its highest reading before following the level, in ms."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accent, any CSS color (default: the module accent)."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "What the meter measures, for assistive tech (default \"Level\")."
+        }
+      ]
+    },
+    "ModuleMidiMeter": {
+      "name": "ModuleMidiMeter",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-meter.tsx",
+      "slot": "module-midi-meter",
+      "description": "The notes between two MIDI modules, in the level meter's place and in its style: empty with no note; a note fills the bar to its velocity and it falls back to empty as the note fades, with the note's name under it (\"—\" once it has gone). Presentation only: `source` is sampled on the shared frame loop and painted straight to the DOM.",
+      "props": [
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "() => ModuleMidiMeterReading | null",
+          "optional": false,
+          "doc": "The last note leaving the module, or null before any; sampled every frame."
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true,
+          "doc": "Bar height in px (default 52, the level meter's)."
+        },
+        {
+          "name": "fade",
+          "kind": "number",
+          "optional": true,
+          "doc": "How long a note's bar takes to fall back to empty after it begins, in ms (default 900)."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accent, any CSS color (default: the module accent)."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "What the meter shows, for assistive tech (default \"Notes\")."
+        }
+      ]
+    },
+    "ModuleOneBadge": {
+      "name": "ModuleOneBadge",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-panel-category",
+      "description": "The One badge: the One mark and the word One, unframed. A one-knob module's header shows it where the kind glyph would be; a module list puts it after the name. Not a button.",
+      "forwardsTo": {
+        "target": "span",
+        "kind": "element"
+      }
+    },
+    "ModuleOneIcon": {
+      "name": "ModuleOneIcon",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-one-icon",
+      "description": "The One series' mark (one-knob modules): a circle, in `currentColor`, `size` px square.",
+      "props": [
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    "ModulePad": {
+      "name": "ModulePad",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": null,
+      "description": "A big Off / On toggle on its own, as a module's panel draws it (`modes.big`): a borderless pad, its icon over its text, a faint wash while off, the accent while on. For a module's surface beside its panel (an arpeggiator's Hold and Grid next to its keys). 52 × 44 unless `className` sizes it.",
+      "props": [
+        {
+          "name": "modes",
+          "kind": "other",
+          "type": "ModulePanelModes",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "ModulePanel": {
+      "name": "ModulePanel",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-panel-drop-mark",
+      "description": "One module in a chain, as its panel: a header (power, kind, name, place, actions), the module's screen, and its parameter groups — mode buttons over Knob + ghost Param cells. Pure and controlled, like the arrow controls it is built from: every value comes in, every change goes out through the control's own callbacks.",
+      "variants": [
+        {
+          "name": "kind",
+          "options": [
+            "instrument",
+            "audio-effect",
+            "midi-effect"
+          ],
+          "optional": true
+        },
+        {
+          "name": "dropMark",
+          "options": [
+            "before",
+            "after"
+          ],
+          "optional": true,
+          "doc": "Where a module being dragged would land, next to this one: an accent bar on that edge. The host works out which panel and which side."
+        },
+        {
+          "name": "screenSize",
+          "options": [
+            "s",
+            "m"
+          ],
+          "optional": true,
+          "doc": "Plot height when there is no drawer: s = 64 px, m = 84 px (default)."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true,
+          "doc": "The module's width in px, when it is more than its controls need: the room goes to the screen. Never less than the controls' own width (nor MODULE_MIN_WIDTH)."
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The module's name (its real type)."
+        },
+        {
+          "name": "sub",
+          "kind": "string",
+          "optional": true,
+          "doc": "A second line under the name, e.g. a fantasy name or a preset."
+        },
+        {
+          "name": "stage",
+          "kind": "string",
+          "optional": true,
+          "doc": "Where it sits, e.g. \"2 of 3\"."
+        },
+        {
+          "name": "hint",
+          "kind": "string",
+          "optional": true,
+          "doc": "A line about the module itself, in the header's hint (the tooltip on its title), before what the header does when it drags or folds: e.g. how late the module plays its input."
+        },
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Drawn in the header instead of the kind glyph, for a module that isn't one of the kinds."
+        },
+        {
+          "name": "category",
+          "kind": "other",
+          "type": "\"one\"",
+          "optional": true,
+          "doc": "The module's category. \"one\", a one-knob module: the header shows the One badge (the One mark, a circle, and the word One) in the kind glyph's place, and the screen may draw a `scene`. A screen's scene is dropped on any other module, which keeps its plots."
+        },
+        {
+          "name": "picture",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The screen is a picture: its `scene` is drawn in place of plots (a MIDI effect's notes), as on a One module."
+        },
+        {
+          "name": "drawerHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "The drawer's height, 240–400 px, the same for every module in it: the panel takes exactly this height. Header and controls keep their size; the screen gets what is left and hides when that is under 40 px of plot, and the controls then stretch to the bottom. Omit it and the panel is as tall as its content. A module must fit its header and controls in 240 px."
+        },
+        {
+          "name": "focused",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The selected module in a chain: its header (or folded column) in the accent, no border. Omit it inside a `selectable` ModuleChain and the chain's selection decides (with `selectionId`)."
+        },
+        {
+          "name": "selectionId",
+          "kind": "string",
+          "optional": true,
+          "doc": "This module's id in a `selectable` ModuleChain's selection: a press selects it, Shift + a press on its header adds or removes it, ← / → on its header move to the neighbour."
+        },
+        {
+          "name": "power",
+          "kind": "other",
+          "type": "{ on: boolean; onToggle?: (() => void) | undefined; label?: string | undefined; lockedBy?: string | undefined; }",
+          "optional": true,
+          "doc": "The power (bypass) button. Omit it and the header shows none; `on: false` dims the controls. It only reports the press: bypassing the sound is the host's job."
+        },
+        {
+          "name": "powerAction",
+          "kind": "other",
+          "type": "{ icon: string; label: string; hint?: string | undefined; onPress?: (() => void) | undefined; disabled?: boolean | undefined; }",
+          "optional": true,
+          "doc": "A press-once action beside the power, in its face (ModuleHeaderButton): a generator's To piano roll. It shows in the power's corner (alone when there is no power); read-only, disabled, locked or with a driven power it takes no press."
+        },
+        {
+          "name": "arm",
+          "kind": "other",
+          "type": "{ armed: boolean; recording?: boolean | undefined; onArmedChange?: ((armed: boolean) => void) | undefined; hint?: string | undefined; }",
+          "optional": true,
+          "doc": "Arm (ModuleArmButton) after the power and its action: the module records into the host's REC. Read-only, disabled or locked it takes no press."
+        },
+        {
+          "name": "actions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Header actions at the right edge, e.g. a menu trigger."
+        },
+        {
+          "name": "headerDrag",
+          "kind": "other",
+          "type": "ModulePanelHeaderDrag",
+          "optional": true,
+          "doc": "Makes the whole header the module's drag surface, for reordering: no handle, the header itself grabs. A press that starts on one of the header's own buttons (power, the actions menu) stays that button's and never reaches `onPointerDown`. The header also takes focus, and `onKeyDown` hears the keys pressed on it (the host decides what they do: select a neighbour, remove the module…). Moving it is the host's job."
+        },
+        {
+          "name": "dragging",
+          "kind": "other",
+          "type": "{ offset: number; }",
+          "optional": true,
+          "doc": "While the host drags this module by its header: it lifts (shadow, a little see-through) and follows the pointer, `offset` px along the chain from where it sits. The host moves it on drop."
+        },
+        {
+          "name": "fold",
+          "kind": "other",
+          "type": "ModulePanelFold",
+          "optional": true,
+          "doc": "Makes the module foldable. The header gets slimmer (30 px) and centres the name, and `sub` replaces the name while the header is hovered; `stage` is not shown. Folded, the module is one column at the drawer's height holding the header's parts (power, kind, name read bottom to top, actions), 28 px wide (44 px on touch). A double-click on the header or the column, anywhere that isn't a button, calls `onToggle`. Folding changes nothing but the view."
+        },
+        {
+          "name": "screen",
+          "kind": "other",
+          "type": "ModulePanelScreen",
+          "optional": true,
+          "doc": "The screen strip under the header; omit for a module without one."
+        },
+        {
+          "name": "groups",
+          "kind": "other",
+          "type": "readonly ModulePanelGroup[]",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The module's own controls, drawn in the controls area instead of `groups`, for a module whose controls aren't parameter groups. Measured like the groups, so the drawer height fits it too."
+        },
+        {
+          "name": "lead",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The module's own tiles before its `groups` (a colour row before a group of knobs), in the same row and measured with them. Use ModulePanelTile for each, so they read as groups."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true,
+          "doc": "Drawn over a control (caption, control and value), filling it, e.g. the host's badge for assigning the control to something. The control takes no edits under it. Return nothing to leave the control bare."
+        },
+        {
+          "name": "switchOverlay",
+          "kind": "other",
+          "type": "(target: ModulePanelSwitch) => ReactNode",
+          "optional": true,
+          "doc": "The same for the switches: drawn over a set of choices (its buttons or its menu), a page's enable toggle in the tabs or the strip, or the power button, filling it (a little past a small one, so a badge's word fits). The switch takes no press under it. Return nothing to leave it bare."
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true,
+          "doc": "A right-click (or long-press menu) on a control: the host opens its own menu for it, e.g. one to mute, move or remove what drives it. The browser's menu is kept for controls this leaves alone."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accent, any CSS color (default: the preset's --highlight, weighted like ModuleScreen's)."
+        },
+        {
+          "name": "knobColors",
+          "kind": "string",
+          "optional": true,
+          "doc": "Passed to every Knob's `colors` (default: the module knob in the panel's accent)."
+        },
+        {
+          "name": "playing",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A voice is playing: structural modes lock until it stops."
+        },
+        {
+          "name": "requirement",
+          "kind": "other",
+          "type": "ModulePanelRequirement",
+          "optional": true,
+          "doc": "Something the module needs before some of its controls work, as a notice in the header: a padlock, the reason, and the one action that meets it. Lock the controls it holds back with their own `locked`."
+        },
+        {
+          "name": "onRequirement",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "The requirement's action was pressed. Meeting it is the host's job."
+        },
+        {
+          "name": "asset",
+          "kind": "other",
+          "type": "ModulePanelAsset",
+          "optional": true,
+          "doc": "What the module plays besides its parameters (a sampler's instrument), as a button in the header beside the title: its name, and while it loads a progress line and the percentage, or \"Failed\" and Retry. The list it opens is the host's (`InstrumentPicker`). Costs the panel no height."
+        },
+        {
+          "name": "onAssetOpen",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "The asset's button was pressed: open (or close) the host's list."
+        },
+        {
+          "name": "onAssetRetry",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Retry was pressed on a failed asset."
+        },
+        {
+          "name": "loading",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The module is getting ready (its program building) and plays as before until it is: a thin line in the accent sweeps under the header (folded, across its top), and assistive tech hears \"Loading\" once. Its controls keep working. Costs the panel no height."
+        },
+        {
+          "name": "flat",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Borderless buttons: no outline at rest, the accent fill when on."
+        },
+        {
+          "name": "screenSide",
+          "kind": "other",
+          "type": "\"left\"",
+          "optional": true,
+          "doc": "The screen as a column left of the groups, under the header, at the drawer's full height, instead of a strip above them. It shows at every drawer height, Compact included."
+        },
+        {
+          "name": "spread",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Each group's content is one block in its vertical middle (its table; or its envelope with its knobs under it; or the line above with its knobs), and its knobs share the free width, at most 112 px a control apart, so a few controls stay together."
+        },
+        {
+          "name": "grow",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The groups' graphs and tables grow with the drawer (`drawerHeight`), so a tall drawer is filled, not padded; knobs keep their sizes. From the Medium drawer (328 px) up `row` menus move to the line above; at every height an envelope takes a share of the room over the smallest drawer (70 % of it below Medium, 45 % from Medium up), and a table's `rowGap` range grows. So in a paged group the envelope sits at the same height on every page."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "ModulePanelTile": {
+      "name": "ModulePanelTile",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-tile.tsx",
+      "slot": "module-panel-tile",
+      "props": [
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": false,
+          "doc": "The tile's title, top left, as a parameter group's."
+        },
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true,
+          "doc": "A fixed width, px. Without it, in a module that has a width, the tile takes an even share of the room the module's other parts leave and its content never sizes it: a longer name or more digits inside truncate there, they never widen the tile or the module. In a module without a width it takes its content's width and grows with the row."
+        },
+        {
+          "name": "lead",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Washed in the accent: the tile whose choice sets the others (a theme before its fonts and colours)."
+        },
+        {
+          "name": "square",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Its content is a square filling the height under the title, and the tile is as wide as that square (a figure, a picture): never past the tile's padding, never wider than it needs."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    "ModulePowerButton": {
+      "name": "ModulePowerButton",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-panel.tsx",
+      "slot": "module-panel-power",
+      "description": "A module's power: filled with the accent while on, an empty outline while off, the power mark in it. The panel's header draws it; a host draws the same control where the module also shows (a play surface), so the module is switched on and off with one face everywhere.",
+      "props": [
+        {
+          "name": "on",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onToggle",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "hint",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "small",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The folded header's size (18 px) instead of 20 px."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ModuleRangeLine": {
+      "name": "ModuleRangeLine",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-range-line.tsx",
+      "slot": "module-range-line",
+      "description": "One value moving along a range, lighter than a module's screen, so several fit at once: the range as a line between two end triangles, where it rests as a tick, where it is as a caret, and the stretch from rest to where it is filled in the accent. Presentation only: the host places the value on the line (a log range, an inverse one).",
+      "variants": [
+        {
+          "name": "size",
+          "options": [
+            "s",
+            "m"
+          ],
+          "optional": true,
+          "doc": "Text size: s for a phone's monitor, m (default) elsewhere."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "What moves, e.g. \"Multimode Filter · Cutoff\"."
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": false,
+          "doc": "Where it is, as read (\"1.2 kHz\"), at the right."
+        },
+        {
+          "name": "position",
+          "kind": "number",
+          "optional": false,
+          "doc": "Where it is along the line, 0 (its min end) … 1 (its max end)."
+        },
+        {
+          "name": "rest",
+          "kind": "number",
+          "optional": false,
+          "doc": "Where it rests along the line, 0 … 1: a white tick."
+        },
+        {
+          "name": "muted",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Silenced (a muted mapping): the line dims and nothing fills."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "The accent, any CSS color (default: the module accent)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ModuleRows": {
+      "name": "ModuleRows",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-rows.tsx",
+      "slot": "module-rows",
+      "description": "Like items in a table, every row in view (an FM synth's operators): a header row of column captions, then per row its on/off hexagon (the band strip's), its label and one cell per column. Every cell is an ordinary parameter of the module (its own default, axis tag and map badge), so a table is a group's controls laid out as rows. Pure and controlled, like ModulePanel.",
+      "props": [
+        {
+          "name": "table",
+          "kind": "other",
+          "type": "ModuleRowsTable",
+          "optional": false
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "playing",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A voice plays: a structural cell or switch locks until it stops."
+        },
+        {
+          "name": "controlOverlay",
+          "kind": "other",
+          "type": "(control: ModulePanelControl) => ReactNode",
+          "optional": true,
+          "doc": "Drawn over a cell's control (a map badge), as ModulePanel's."
+        },
+        {
+          "name": "switchOverlay",
+          "kind": "other",
+          "type": "(target: ModulePanelSwitch) => ReactNode",
+          "optional": true,
+          "doc": "Drawn over a row's switch or a menu cell, as ModulePanel's."
+        },
+        {
+          "name": "onControlMenu",
+          "kind": "other",
+          "type": "(control: ModulePanelControl, event: MouseEvent<HTMLElement, MouseEvent>) => void",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "room",
+          "kind": "number",
+          "optional": true,
+          "doc": "The drawer's height over its smallest (240 px): what a `rowGap` range grows with."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "ModuleScreen": {
+      "name": "ModuleScreen",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-screen.tsx",
+      "slot": "module-screen",
+      "description": "A small display strip for audio modules: a framed plot of what the module does to the sound, with a state word, up to two readouts, and optional markers you can drag (a threshold, a cutoff). Pure and controlled — it draws what it is given and emits marker values; every curve comes from the module. A marker is only ever a second view of a parameter that also has a knob. Drag near a marker to move it; double-click resets it; arrow keys on a focused handle nudge 1% (Shift 0.1%). Numbered points (an EQ's bands) are picked by nearness, the selected one winning a near-tie; the selected point's width brackets are tested before any point, so a narrow band's width stays grabbable.",
+      "variants": [
+        {
+          "name": "state",
+          "options": [
+            "neutral",
+            "engaged",
+            "bypassed"
+          ],
+          "optional": true,
+          "doc": "Tone only: engaged → accent state word; bypassed → the plot dims."
+        },
+        {
+          "name": "grid",
+          "options": [
+            "linear",
+            "log-frequency"
+          ],
+          "optional": true,
+          "doc": "linear: eighths × quarters. log-frequency: 20 Hz–20 kHz decades, for response plots."
+        },
+        {
+          "name": "size",
+          "options": [
+            "s",
+            "m"
+          ],
+          "optional": true,
+          "doc": "Plot height: s = 64 px, m = 84 px."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "What the plot shows, top left."
+        },
+        {
+          "name": "stateLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The state word, top right (the module supplies it)."
+        },
+        {
+          "name": "layers",
+          "kind": "other",
+          "type": "readonly ModuleScreenLayer[]",
+          "optional": true
+        },
+        {
+          "name": "markers",
+          "kind": "other",
+          "type": "readonly ModuleScreenMarker[] | ((frame: ModuleScreenSceneFrame) => readonly ModuleScreenMarker[])",
+          "optional": true,
+          "doc": "Handles over the plot (see ModuleScreenMarker), or made from the screen's frame like `scene` (a handle on a drawn part)."
+        },
+        {
+          "name": "readouts",
+          "kind": "other",
+          "type": "readonly ModuleScreenReadout[]",
+          "optional": true,
+          "doc": "Up to two, bottom left and right."
+        },
+        {
+          "name": "corners",
+          "kind": "other",
+          "type": "Partial<Record<ModuleScreenCornerPlace, ModuleScreenCorner>>",
+          "optional": true,
+          "doc": "The screen's four corners, one control each (see ModuleScreenCorner): their captions take the label row and the readouts row in place of `label`, `stateLabel` and `readouts`, and each corner's rail half takes its input."
+        },
+        {
+          "name": "cornersInRows",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "A screen without rails (its plot is the value, edge to edge): each corner is its caption, in the label and readouts rows, dragged or keyed there, with a thin bar for its value. Nothing over the plot."
+        },
+        {
+          "name": "crosshairs",
+          "kind": "other",
+          "type": "readonly ModuleScreenCrosshair[]",
+          "optional": true,
+          "doc": "Points over the figure that move two values each (see ModuleScreenCrosshair)."
+        },
+        {
+          "name": "sliders",
+          "kind": "other",
+          "type": "readonly ModuleScreenSlider[] | ((frame: ModuleScreenSceneFrame) => readonly ModuleScreenSlider[])",
+          "optional": true,
+          "doc": "Handles on the figure, each moving one value along a line (see ModuleScreenSlider), or made from the screen's frame like `scene`."
+        },
+        {
+          "name": "ticks",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "y values drawn as short ticks on the right edge (e.g. quantisation levels)."
+        },
+        {
+          "name": "bands",
+          "kind": "other",
+          "type": "readonly ModuleScreenBand[]",
+          "optional": true,
+          "doc": "Reach bars along the bottom (see ModuleScreenBand)."
+        },
+        {
+          "name": "spans",
+          "kind": "other",
+          "type": "readonly ModuleScreenSpan[]",
+          "optional": true,
+          "doc": "Zones across the plot, under the curves (see ModuleScreenSpan)."
+        },
+        {
+          "name": "wave",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "A still waveform under everything: levels 0…1, evenly spaced across the plot, drawn mirrored about the plot's zero line as a faint fill (a whole track at a glance). Treated as immutable, like a layer's samples."
+        },
+        {
+          "name": "grains",
+          "kind": "other",
+          "type": "readonly ModuleScreenGrain[]",
+          "optional": true,
+          "doc": "The sounds a module is making right now, over the curves (see ModuleScreenGrain)."
+        },
+        {
+          "name": "art",
+          "kind": "other",
+          "type": "ModuleScreenArt | ((plot: ModuleScreenArtPlot) => ModuleScreenArt)",
+          "optional": true,
+          "doc": "A line drawing over the plot, stretched to it (see ModuleScreenArt); or made from the plot's size, for a drawing that spaces its rows by the real height (a signal-flow diagram whose words must never overlap on a short plot). Made once per function and size: pass a function that stays the same while its drawing does. Its first call, before the plot is measured, has width 0."
+        },
+        {
+          "name": "scene",
+          "kind": "other",
+          "type": "readonly ModuleScreenSceneItem[] | ((frame: ModuleScreenSceneFrame) => readonly ModuleScreenSceneItem[])",
+          "optional": true,
+          "doc": "A small line drawing instead of a plot (see ModuleScreenSceneItem), over everything else and at its true proportions. Items of the same look are drawn as one path, so a scene costs a few elements however many items it has. The grid dots hide while there is one."
+        },
+        {
+          "name": "taps",
+          "kind": "other",
+          "type": "readonly ModuleScreenTap[] | ((frame: ModuleScreenSceneFrame) => readonly ModuleScreenTap[])",
+          "optional": true,
+          "doc": "Press targets over the scene (see ModuleScreenTap), or made from the screen's frame like `scene`."
+        },
+        {
+          "name": "onZoom",
+          "kind": "other",
+          "type": "(steps: number, at: number) => boolean | void",
+          "optional": true,
+          "doc": "The wheel (or a trackpad pinch) over the plot zooms: `steps` > 0 in, < 0 out (one notch is about 1), `at` the pointer's place across the plot, 0…1. The page doesn't scroll meanwhile, unless it returns false (nothing to zoom: at a limit the wheel stays the page's). The module draws the zoomed view; the screen keeps its size."
+        },
+        {
+          "name": "range",
+          "kind": "other",
+          "type": "ScreenRange",
+          "optional": true,
+          "doc": "y domain of the plot, in the curves' units."
+        },
+        {
+          "name": "bare",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "No frame: no border, no background and no grid dots, so the plot sits on whatever is behind it (a screen shown over a scene, rather than in a panel)."
+        },
+        {
+          "name": "textless",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The picture alone: no label, state or readouts (a generator's screen in a monitor, over the scene)."
+        },
+        {
+          "name": "plotHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "The plot's height in px, overriding `size`: a module in a drawer gets what the drawer leaves."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A picture of the module's own, drawn in the plot's box in place of a plot (a type sample, a small panel in a look's colours): it fills the box, which keeps its frame, label and height."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "Semicolon-separated colors, any CSS color incl. `var(--token)`: 0 accent (default: the preset's --highlight, pulled toward --foreground on light surfaces by --highlight-weight) · 1 ink (default --foreground)."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "Multislider": {
+      "name": "Multislider",
+      "subpath": "plantasia.space-design/react/arrow",
+      "module": "react/arrow/arrow-multislider.tsx",
+      "slot": "multislider",
+      "description": "A row of values you draw: velocities, pitch offsets, probabilities, gates per step. Press and sweep across the bars — every bar under the pointer takes the value at its height, and fast moves fill the bars in between. Shift-click draws a straight line from the last bar you touched; Alt-click resets a bar. With focus, ←/→ pick a bar and ↑/↓ change it.",
+      "variants": [
+        {
+          "name": "style",
+          "options": [
+            "bar",
+            "bipolar"
+          ],
+          "optional": true,
+          "doc": "'bipolar' fills from the middle of the range, up or down."
+        },
+        {
+          "name": "orientation",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "optional": true,
+          "doc": "Bars side by side (default) or stacked rows whose values grow to the right."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "kind": "other",
+          "type": "number[]",
+          "optional": true,
+          "doc": "One value per bar; its length is the number of bars. Controlled."
+        },
+        {
+          "name": "defaultValue",
+          "kind": "other",
+          "type": "number[]",
+          "optional": true,
+          "doc": "Initial values when uncontrolled; also what Alt-click resets a bar to."
+        },
+        {
+          "name": "min",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "step",
+          "kind": "number",
+          "optional": true,
+          "doc": "Snap every bar to this grid."
+        },
+        {
+          "name": "playhead",
+          "kind": "number",
+          "optional": true,
+          "doc": "Index of the current step, drawn with the playhead colour so a sequencer can show where it is."
+        },
+        {
+          "name": "loop",
+          "kind": "other",
+          "type": "{ start: number; length: number; }",
+          "optional": true,
+          "doc": "The bars that play: `length` of them from `start`, wrapping past the last. The others are dimmed, still drawn and editable (a sequencer lane's own loop)."
+        },
+        {
+          "name": "showReadout",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show \"bar N · value\" while drawing."
+        },
+        {
+          "name": "format",
+          "kind": "other",
+          "type": "(x: number) => string",
+          "optional": true,
+          "doc": "Formats values for the readout and aria-valuetext."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "Semicolon-separated colors, any CSS color incl. `var(--token)`: 0 active fill · 1 track · 2 cap · 3 playhead cap."
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(values: number[], index: number) => void",
+          "optional": true,
+          "doc": "Live while drawing, with the bar just touched."
+        },
+        {
+          "name": "onValueCommit",
+          "kind": "other",
+          "type": "(values: number[], index: number) => void",
+          "optional": true,
+          "doc": "Once on release (or per key press), when anything changed."
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Defines a string value that labels the current element."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
         }
       ]
     },
@@ -3976,6 +11664,141 @@ export const componentManifest = {
         }
       ]
     },
+    "NameRegeneratorControls": {
+      "name": "NameRegeneratorControls",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/name-regenerator-controls.tsx",
+      "slot": "name-regenerator-controls",
+      "description": "Pick which source a generated name is drawn from, and run or stop the generation. The picker is the same `KingdomSelector` the image cropper shows beside its Regenerate, so choosing a source looks and behaves the same wherever it appears. Fetching the name is the app's `onRegenerate`.",
+      "variants": [
+        {
+          "name": "variant",
+          "options": [
+            "dropdown",
+            "icons"
+          ],
+          "optional": true,
+          "doc": "How the source picker is drawn. Defaults to the dropdown, because the list grows with the catalogue and a strip of glyphs stops being scannable past a handful; `icons` keeps the compact strip for a genuinely tight surface."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Optional field label on the left of the row."
+        },
+        {
+          "name": "helper",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Optional line under the row."
+        },
+        {
+          "name": "options",
+          "kind": "other",
+          "type": "KingdomOption[]",
+          "optional": false,
+          "doc": "The sources a name can be drawn from (kingdoms, and whatever the catalogue grows into)."
+        },
+        {
+          "name": "selectedValue",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": false
+        },
+        {
+          "name": "isRegenerating",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onRegenerate",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "onStop",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal target for the picker's menu and the tooltip."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<NameRegeneratorLabels>",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "NoteLoop": {
+      "name": "NoteLoop",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/loop-view.tsx",
+      "slot": "note-loop",
+      "description": "A melody loop read as a piano roll: a row per key with the black keys shaded, each note a bar as long as it lasts, the note playing lit. Read-only; it fills its parent.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "notes",
+          "kind": "other",
+          "type": "readonly LoopNote[]",
+          "optional": false
+        },
+        {
+          "name": "steps",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "playhead",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "range",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "The keys shown, lowest and highest (default: the notes' own, two keys of room each side)."
+        },
+        {
+          "name": "nameWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "Room for the C keys' names at the left, px (0: none)."
+        }
+      ]
+    },
     "NumericKeyboard": {
       "name": "NumericKeyboard",
       "subpath": "plantasia.space-design/react",
@@ -4036,11 +11859,46 @@ export const componentManifest = {
           "doc": "Report duration changes so the provider can remember them for the next open."
         },
         {
+          "name": "initialRows",
+          "kind": "other",
+          "type": "Partial<KeypadRows>",
+          "optional": true,
+          "doc": "The rows as a confirmed keypad left them (the provider's memory). A source this keypad doesn't offer is dropped; one that no longer gives the number on show comes back marked overridden."
+        },
+        {
           "name": "gridPresets",
           "kind": "other",
           "type": "DurationGridPreset[]",
           "optional": true,
           "doc": "Grid-tied duration presets, already resolved to ms by the consumer (which owns the voice's tempo/meter). Empty/absent = no preset row."
+        },
+        {
+          "name": "valueSources",
+          "kind": "other",
+          "type": "KeypadSource[]",
+          "optional": true,
+          "doc": "Sources for the VALUE, in the value's own unit: a row under the display. Empty/absent = no row."
+        },
+        {
+          "name": "glideSources",
+          "kind": "other",
+          "type": "KeypadSource[]",
+          "optional": true,
+          "doc": "More sources for the GLIDE (milliseconds), after the musical lengths built from `gridPresets`."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal target for the keypad's own menus (the same themed scope the keypad renders in)."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "NumericKeyboardLabels",
+          "optional": true,
+          "doc": "Localized words for the source row (English defaults)."
         },
         {
           "name": "onSubmit",
@@ -4102,6 +11960,1040 @@ export const componentManifest = {
           "kind": "string",
           "optional": true,
           "doc": "Accessible name and tooltip. Translate at the call site."
+        }
+      ]
+    },
+    "OrbitOverview": {
+      "name": "OrbitOverview",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/routing-diagram.tsx",
+      "slot": null,
+      "description": "The system as an orbit, fitted to its box: the main body at the centre of the source's orbit, the aux body on a small orbit around the source. Lines show the dry path, the send and the return; each node shows the body's name, its wiring and which parts are on. Pressing a node opens that body.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "RoutingBody",
+          "optional": false
+        },
+        {
+          "name": "aux",
+          "kind": "other",
+          "type": "RoutingBody",
+          "optional": false
+        },
+        {
+          "name": "main",
+          "kind": "other",
+          "type": "RoutingBody",
+          "optional": false
+        },
+        {
+          "name": "onOpen",
+          "kind": "other",
+          "type": "(role: RoutingBodyRole) => void",
+          "optional": true,
+          "doc": "Pressing a body."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<RoutingSystemLabels>",
+          "optional": true
+        },
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true,
+          "doc": "The box's size in px; the drawing fits it."
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "sends",
+          "kind": "other",
+          "type": "readonly RoutingSend[]",
+          "optional": true,
+          "doc": "The sends between the source and the aux body, for the count on the send line (\"3 sends\"), and dashed when none is live (or there is no aux body, or it is silent)."
+        },
+        {
+          "name": "sendLabel",
+          "kind": "other",
+          "type": "(live: number, kept: number) => string",
+          "optional": true,
+          "doc": "The send line's words for the live and the kept sends (\"3 sends\")."
+        }
+      ]
+    },
+    "OrbiterArchitectureDetails": {
+      "name": "OrbiterArchitectureDetails",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/orbiter-architecture.tsx",
+      "slot": "orbiter-architecture",
+      "props": [
+        {
+          "name": "architecture",
+          "kind": "other",
+          "type": "OrbiterArchitecture",
+          "optional": false
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "OrbiterArchitectureLabels",
+          "optional": false
+        }
+      ]
+    },
+    "OrbiterEntityCard": {
+      "name": "OrbiterEntityCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-view-card.tsx",
+      "slot": null,
+      "props": [
+        {
+          "name": "realm",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The Orbiter playing in the card (the site's realm), above everything."
+        },
+        {
+          "name": "cover",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "stats",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "owner",
+          "kind": "other",
+          "type": "{ avatar: ReactNode; name: ReactNode; lines?: (string | null | undefined)[] | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "architecture",
+          "kind": "other",
+          "type": "{ value: OrbiterArchitecture; labels: OrbiterArchitectureLabels; key?: string | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "plays",
+          "kind": "other",
+          "type": "{ value: \"audio\" | \"notes\"; label: string; }",
+          "optional": true,
+          "doc": "What it plays (World I's instrument), with its translated word."
+        },
+        {
+          "name": "load",
+          "kind": "other",
+          "type": "EntityCardLoad",
+          "optional": true
+        },
+        {
+          "name": "badges",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The site's own labels (archived, audience, role), between what it plays and the flask."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Under the labels (the site's collection extras)."
+        },
+        {
+          "name": "error",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "fold",
+          "kind": "other",
+          "type": "EntityCardFold",
+          "optional": true,
+          "doc": "The details' fold (a chevron at the foot). Without one the details are always open."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "after",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Rendered last, inside the card (an app's dialogs)."
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The entity's name."
+        },
+        {
+          "name": "official",
+          "kind": "string",
+          "optional": true,
+          "doc": "The official mark's label, when the release is official."
+        },
+        {
+          "name": "renderTitle",
+          "kind": "other",
+          "type": "(title: ReactNode) => ReactNode",
+          "optional": true,
+          "doc": "Wraps the title (official mark + name), e.g. in the app's link to the entity's page."
+        },
+        {
+          "name": "leftActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "rightActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    "OrbiterPlaysBadge": {
+      "name": "OrbiterPlaysBadge",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/orbiter-architecture.tsx",
+      "slot": "orbiter-plays-badge",
+      "description": "What the Orbiter plays, for the card's badge row. `label` is the translated word (Notes, Audio).",
+      "variants": [
+        {
+          "name": "plays",
+          "options": [
+            "audio",
+            "notes"
+          ],
+          "optional": false
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "OrbiterPowerIcon": {
+      "name": "OrbiterPowerIcon",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-card-parts.tsx",
+      "slot": null,
+      "description": "The Orbiter's power mark: it turns an Orbiter on, and counts the times one was used."
+    },
+    "Orchidea": {
+      "name": "Orchidea",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea/orchidea.tsx",
+      "slot": "orchidea",
+      "description": "Orchidea, the Plantasia Space orchid, as a small character: the brand mark's eleven parts (wings, top petal, lower petals, heart, lips, stem, leaves) moved on their own by CSS transforms. A flat SVG with no script per frame, so it costs about what an icon costs and can stay on screen anywhere. It takes the text colour; reduced motion holds it still.",
+      "variants": [
+        {
+          "name": "mood",
+          "options": [
+            "done",
+            "asleep",
+            "idle",
+            "listening",
+            "thinking",
+            "acting",
+            "asking",
+            "still"
+          ],
+          "optional": true
+        },
+        {
+          "name": "place",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place it works on. The orchid stays in ink (it is the brand); when it is `done`, its heart blooms once in this entity's colour, then returns with the rest."
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Width and height in px (any CSS length works through `style`)."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name. Without one the orchid is decorative. Translate at the call site."
+        }
+      ]
+    },
+    "OrchideaChat": {
+      "name": "OrchideaChat",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat",
+      "variants": [
+        {
+          "name": "layout",
+          "options": [
+            "panel",
+            "window"
+          ],
+          "optional": true,
+          "doc": "`panel`: fills its box (a side panel). `window`: a fixed-size card that floats over the page."
+        }
+      ]
+    },
+    "OrchideaChatActions": {
+      "name": "OrchideaChatActions",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-actions",
+      "description": "The row under a finished request: its actions (rate, copy, undo) on the left, a quiet note on the right.",
+      "props": [
+        {
+          "name": "meta",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quiet note at the right end (what the request cost)."
+        },
+        {
+          "name": "metaDetail",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A smaller second line under the note (how the cost came about)."
+        },
+        {
+          "name": "actions",
+          "kind": "other",
+          "type": "OrchideaChatAction[]",
+          "optional": true,
+          "doc": "Icon actions at the start of the row (rate, copy); more can join the list."
+        },
+        {
+          "name": "actionsLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The actions' group name for screen readers (\"Answer actions\")."
+        }
+      ]
+    },
+    "OrchideaChatComposer": {
+      "name": "OrchideaChatComposer",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-composer",
+      "props": [
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": false
+        },
+        {
+          "name": "onSubmit",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": false,
+          "doc": "Enter sends (Shift+Enter is a new line)."
+        },
+        {
+          "name": "running",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "While a request runs the send button becomes a stop button."
+        },
+        {
+          "name": "onStop",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Nothing can be sent (no credits, not allowed); the box still shows why through `meta`."
+        },
+        {
+          "name": "placeholder",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "inputLabel",
+          "kind": "string",
+          "optional": false,
+          "doc": "The text box's accessible name (\"Message\")."
+        },
+        {
+          "name": "sendLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "stopLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "tools",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Left of the send button: the platform's `ModelPicker`."
+        },
+        {
+          "name": "meta",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quiet line beside the tools (why sending is off)."
+        },
+        {
+          "name": "note",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A short, quiet line under the box (e.g. that answers can be wrong); read with the text box."
+        },
+        {
+          "name": "maxLength",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "inputRef",
+          "kind": "other",
+          "type": "Ref<HTMLTextAreaElement>",
+          "optional": true,
+          "doc": "Gets the text box, to focus it from outside."
+        }
+      ]
+    },
+    "OrchideaChatConfirm": {
+      "name": "OrchideaChatConfirm",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-confirm",
+      "variants": [
+        {
+          "name": "place",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place Orchidea works on: the kicker's Breath orb (waiting for the OK) takes its colour."
+        }
+      ],
+      "props": [
+        {
+          "name": "kicker",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The small line above (\"Needs your OK\")."
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "confirmLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "cancelLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "onConfirm",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "onCancel",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "destructive",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Removing or replacing something: the confirm button reads destructive."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "More to answer before confirming (a rating, a note), between the words and the buttons."
+        },
+        {
+          "name": "orb",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The kicker's Breath orb: on for a question Orchidea waits on (the default); off for a card the person opened."
+        }
+      ]
+    },
+    "OrchideaChatConversation": {
+      "name": "OrchideaChatConversation",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-conversation",
+      "description": "One stored conversation in a list: open it with a click, rename it with a double-click, delete it.",
+      "props": [
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "meta",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quiet note at the right end (the date of the last activity)."
+        },
+        {
+          "name": "current",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The conversation on show now."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpen",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false
+        },
+        {
+          "name": "onRename",
+          "kind": "other",
+          "type": "(title: string) => void",
+          "optional": true,
+          "doc": "Given: a double-click renames it in place."
+        },
+        {
+          "name": "renameLabel",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "renameHint",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "onDelete",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Given: a delete button at the end (the consumer asks for the OK)."
+        },
+        {
+          "name": "deleteLabel",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "maxLength",
+          "kind": "number",
+          "optional": true
+        }
+      ]
+    },
+    "OrchideaChatDivider": {
+      "name": "OrchideaChatDivider",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-divider",
+      "description": "A quiet line across the feed with a few words in it (\"Orchidea remembers from here\")."
+    },
+    "OrchideaChatFeed": {
+      "name": "OrchideaChatFeed",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-feed",
+      "description": "The scrolling list of messages. It follows the newest line while the person is at the bottom, and stays put once they scroll up to read."
+    },
+    "OrchideaChatHeader": {
+      "name": "OrchideaChatHeader",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-header",
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The conversation's name (an `OrchideaChatTitle`), centred between the corners (under the figure when there is one)."
+        },
+        {
+          "name": "figure",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Orchidea's picture (a character, an icon). Shown centred above the name."
+        },
+        {
+          "name": "name",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "showName",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show the name under the figure. Off when the figure and the page already say who it is; it is still read out."
+        },
+        {
+          "name": "status",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "One or two words for what it is doing now (\"thinking\", \"needs your OK\"), read out to screen readers only."
+        },
+        {
+          "name": "leading",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Actions on the left corner (the menu)."
+        },
+        {
+          "name": "trailing",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Actions on the right corner (minimise, close)."
+        }
+      ]
+    },
+    "OrchideaChatLoading": {
+      "name": "OrchideaChatLoading",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-loading",
+      "description": "The panel's one loading state: Orchidea's loader in the middle of the body, saying what it is doing.",
+      "variants": [
+        {
+          "name": "place",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place it works on, for the loader's colour."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "What it is doing now, typed in Terminal style (\"Loading assistant\", \"Opening conversation\")."
+        }
+      ]
+    },
+    "OrchideaChatMessage": {
+      "name": "OrchideaChatMessage",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-message",
+      "variants": [
+        {
+          "name": "from",
+          "options": [
+            "orchidea",
+            "person"
+          ],
+          "optional": false,
+          "doc": "`person` sits right, `orchidea` left."
+        },
+        {
+          "name": "tone",
+          "options": [
+            "default",
+            "error"
+          ],
+          "optional": true,
+          "doc": "A line that failed (a refusal, an error): drawn quieter, with a destructive edge."
+        }
+      ]
+    },
+    "OrchideaChatNotice": {
+      "name": "OrchideaChatNotice",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-notice",
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "What the person should know before the first request (where it goes, a policy link)."
+        },
+        {
+          "name": "checkLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A box the person has to tick first (\"I'm 18 or older\"). Omit for a notice with no box."
+        },
+        {
+          "name": "optionLabel",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A choice offered with the notice, unticked, that never holds back accepting (a separate consent). Its value arrives with `onAccept`."
+        },
+        {
+          "name": "acceptLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "onAccept",
+          "kind": "other",
+          "type": "(choices: { option: boolean; }) => void",
+          "optional": false
+        },
+        {
+          "name": "busy",
+          "kind": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    "OrchideaChatRating": {
+      "name": "OrchideaChatRating",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-rating",
+      "description": "Good or not good, optional: the lib's single-choice ToggleGroup with two thumbs.",
+      "variants": [
+        {
+          "name": "value",
+          "options": [
+            "up",
+            "down"
+          ],
+          "optional": false
+        }
+      ],
+      "props": [
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: \"up\" | \"down\" | null) => void",
+          "optional": false,
+          "doc": "Pressing the chosen one again clears it."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "The group's name for screen readers (\"Rate this conversation\")."
+        },
+        {
+          "name": "upLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "downLabel",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        }
+      ]
+    },
+    "OrchideaChatSteps": {
+      "name": "OrchideaChatSteps",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-steps",
+      "variants": [
+        {
+          "name": "place",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place Orchidea works on: a running step's orb takes its colour."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The summary row (\"Working · 3\", \"4 changes\"). Click it to fold or unfold the list."
+        },
+        {
+          "name": "steps",
+          "kind": "other",
+          "type": "OrchideaChatStep[]",
+          "optional": false
+        },
+        {
+          "name": "defaultOpen",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Uncontrolled starting state; folded lists still show the title."
+        },
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": true
+        }
+      ]
+    },
+    "OrchideaChatSuggestions": {
+      "name": "OrchideaChatSuggestions",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-suggestions",
+      "description": "A few short ways to start or go on, as quiet links (under the welcome, under the last answer).",
+      "props": [
+        {
+          "name": "suggestions",
+          "kind": "other",
+          "type": "OrchideaChatSuggestion[]",
+          "optional": false,
+          "doc": "Short ways to start or go on (\"Add a reverb\"); each is one button."
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "(suggestion: OrchideaChatSuggestion) => void",
+          "optional": false,
+          "doc": "A suggestion was picked: the site puts its prompt in the text box for the person to send."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "The group's name for screen readers (\"Ways to start\")."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "kind": "number",
+          "optional": true,
+          "doc": "The most that ever show at once (the first ones given). Three by default."
+        }
+      ]
+    },
+    "OrchideaChatText": {
+      "name": "OrchideaChatText",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat-text.tsx",
+      "slot": "orchidea-chat-text",
+      "description": "What Orchidea says, lightly formatted: bold, italic, code, short lists and allowed links, so a reply can lean on its key word. Built from React elements, never from HTML, so the words cannot add markup of their own. Anything outside the set reads as the plain text it is.",
+      "props": [
+        {
+          "name": "children",
+          "kind": "string",
+          "optional": false,
+          "doc": "The words, in a small Markdown set: **bold**, *italic*, `code`, `- ` and `1. ` lists, [links](https://…)."
+        },
+        {
+          "name": "linkAllowed",
+          "kind": "other",
+          "type": "(href: URL) => boolean",
+          "optional": true,
+          "doc": "Whether a link may be a link. One it refuses (and any that is not http/https) shows as its words only. Without one, no link is a link: model text can hold any address."
+        }
+      ]
+    },
+    "OrchideaChatTitle": {
+      "name": "OrchideaChatTitle",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-title",
+      "description": "The name of the conversation on show, above its messages; a double-click renames it.",
+      "props": [
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": false,
+          "doc": "The conversation's name."
+        },
+        {
+          "name": "onRename",
+          "kind": "other",
+          "type": "(title: string) => void",
+          "optional": true,
+          "doc": "Given: a double-click turns the name into a text box."
+        },
+        {
+          "name": "renameLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The text box's name for screen readers."
+        },
+        {
+          "name": "renameHint",
+          "kind": "string",
+          "optional": true,
+          "doc": "The hint on the name (\"Double-click to rename\")."
+        },
+        {
+          "name": "maxLength",
+          "kind": "number",
+          "optional": true
+        }
+      ]
+    },
+    "OrchideaChatWait": {
+      "name": "OrchideaChatWait",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-chat/orchidea-chat.tsx",
+      "slot": "orchidea-chat-wait",
+      "description": "A row that waits: the orb and a word (\"Thinking\", \"Loading conversations\"). Shown while a request runs and no step is running (after it starts, between steps). With `open`, the bud stays open: the request is done.",
+      "variants": [
+        {
+          "name": "orb",
+          "options": [
+            "scan",
+            "shape",
+            "compose",
+            "constellation",
+            "breath",
+            "bud"
+          ],
+          "optional": true,
+          "doc": "The orb: `bud` (default) while Orchidea thinks, or a step orb (`constellation` while the conversations load)."
+        },
+        {
+          "name": "place",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place Orchidea works on, for the orb's colour."
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Bud fully open: how a finished request ends, in the place's colour, instead of a check."
         }
       ]
     },
@@ -4328,7 +13220,7 @@ export const componentManifest = {
             "chip"
           ],
           "optional": true,
-          "doc": "Readout treatment. `chip` (default) is the bordered black box of the synth UI. `ghost` drops the box and the fill so the NUMBER is the control — for a bar of borderless tools, where a chip reads as a form field wedged into the row. Ghost still shows a hover wash: the value is drag-to-adjust and click-to-type, and needs to say so. Colours follow the theme, not the synth's black."
+          "doc": "Readout treatment. `chip` (default) is the bordered number box of the synth UI, drawn from the theme (foreground text on a lifted fill), so it reads in light and dark. `ghost` drops the box and the fill so the NUMBER is the control — for a bar of borderless tools, where a chip reads as a form field wedged into the row. Ghost still shows a hover wash: the value is drag-to-adjust and click-to-type, and needs to say so. Colours follow the theme, not the synth's black."
         }
       ],
       "props": [
@@ -4384,9 +13276,24 @@ export const componentManifest = {
           "optional": true
         },
         {
+          "name": "snap",
+          "kind": "other",
+          "type": "(value: number) => number",
+          "optional": true,
+          "doc": "A rule every value lands on after the step (semitone ratios, say). A key or wheel step that would land back where it started carries on to the next value the rule gives."
+        },
+        {
+          "name": "limit",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the nearest end."
+        },
+        {
           "name": "showInfinityAtMin",
           "kind": "boolean",
-          "optional": true
+          "optional": true,
+          "doc": "Show `-∞` once the value reaches `min` — the convention for a control whose floor means \"off\" (a fader at the bottom). Defaults to the `log` scale, which is how it has always behaved; pass it explicitly to opt a LINEAR control in (e.g. a dB fader) or a log one out."
         },
         {
           "name": "editable",
@@ -4400,6 +13307,12 @@ export const componentManifest = {
           "type": "() => void",
           "optional": true,
           "doc": "Replace the built-in inline text editor with an EXTERNAL editor. When set (and the control is interactive), a click/tap or Enter/Space calls this instead of opening the inline `<input>` — e.g. an on-screen numeric keyboard for users without a physical keyboard. Drag-to-adjust, wheel, and arrow-key stepping stay live (it only swaps the text-entry affordance). No-op when readOnly/disabled/locked."
+        },
+        {
+          "name": "keypad",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Type the value on the app's numeric keypad (`NumericKeyboardProvider`) instead of the inline `<input>`, which on a phone raises the system keyboard. Without a provider the inline editor stays; an `onRequestEdit` wins over it. The entry lands like a typed one (clamp, step, snap)."
         },
         {
           "name": "label",
@@ -4430,6 +13343,12 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "Render the built-in padlock glyph when `locked`. Defaults to `true`. Set `false` for a small readout that sits beside a control already showing the lock (e.g. a numeric value under its knob) — the `locked` dimming and non-interactive gating stay; only the redundant, overlapping padlock is dropped."
+        },
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true,
+          "doc": "The box at exactly this many px, the number centred in it, whatever its length: cells in a column that read as equal whether they hold one digit or three. Without it the box sizes to its text."
         },
         {
           "name": "readOnly",
@@ -4468,6 +13387,797 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "Emit `onValueCommit` even when the stepped value did not change since the last commit. Mirrors WAC's `commitCurrentValue({ notifyIfUnchanged: true })` so the orbiters seam keeps release-commit parity. Default `false` (the EW timeline-seek behavior — no redundant commit)."
+        }
+      ]
+    },
+    "PatternPad": {
+      "name": "PatternPad",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/pattern-pads.tsx",
+      "slot": "pattern-pad",
+      "description": "A pattern as a round pad: its ring, its number in the middle, its name under it. It plays (filled), waits for the launch grid (outlined, blinking), holds a pattern, or is empty (dashed). Naming, as a Drum sequencer's beat: a finger held on the pad (its pick then waits for the finger to lift, so a hold never launches), or a double click (on its name, when a double tap opens the pad). Enter keeps, Escape leaves. With `onSelect`, a click on the name selects the pad, never pressing it.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "pad",
+          "kind": "other",
+          "type": "PatternPadData",
+          "optional": false
+        },
+        {
+          "name": "text",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "With its name under it and its tag above (\"edited\", \"next\"). Off: the ring and its number only."
+        },
+        {
+          "name": "ring",
+          "kind": "number",
+          "optional": true,
+          "doc": "The widest its ring grows, px: it sizes to its cell below that, so circles never touch."
+        },
+        {
+          "name": "onPress",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onOpen",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Two quick taps or clicks on the pad: open it (a clip in its editor), without a press. Given, a single tap presses once the double tap's moment has passed (a key's press stays at once), and naming moves to a double click on the name under the pad; a finger held on the pad still names it."
+        },
+        {
+          "name": "stop",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Empty, it is a stop (a clip launcher's empty slot): a small square in place of its number, no name."
+        },
+        {
+          "name": "numbered",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Its number in the middle (default). Off where the host shows it already (a scene's row)."
+        },
+        {
+          "name": "sweep",
+          "kind": "other",
+          "type": "PatternPadSweep",
+          "optional": true,
+          "doc": "Where it plays in its loop, round its edge; none while it does not play."
+        },
+        {
+          "name": "naming",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Its name is being typed (the host says so: the grid opens one at a time)."
+        },
+        {
+          "name": "onStartNaming",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Asked to be named: a finger held on it, or a double click (on its name when `onOpen` is given). Without it the pad takes no name; a stop never does."
+        },
+        {
+          "name": "onFinishNaming",
+          "kind": "other",
+          "type": "(name: string | null) => void",
+          "optional": true,
+          "doc": "The field was left: the name to keep (empty: none), or null (Escape: as it was)."
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "A click on its name: select it, without a press (the host's own pick, for its edits: delete, duplicate, copy, move). Given, the name is a button (an empty pad's and a stop's too: a place to paste into); a double click on it still names the pad."
+        },
+        {
+          "name": "selected",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The host's pick: a ring round the pad, clear of its sweep, and its name underlined."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "PatternPads": {
+      "name": "PatternPads",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/pattern-pads.tsx",
+      "slot": "pattern-pads",
+      "description": "A sequencer's patterns as a grid of round pads (2 × 8, or 4 × 4): tap one to launch it. A circle sizes to its cell, so circles never touch at any width. A pattern is named as a Drum sequencer's beat is: a finger held on its pad, a double click (on its name, with `onOpen`), or Ctrl+R / F2 for the pad picked last while the focus is inside the grid.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "pads",
+          "kind": "other",
+          "type": "readonly PatternPadData[]",
+          "optional": false
+        },
+        {
+          "name": "columns",
+          "kind": "number",
+          "optional": true,
+          "doc": "How many a row holds: 8 across a desktop surface, 4 on a phone and on a module's screen."
+        },
+        {
+          "name": "text",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Names and tags (default). Off, for a module's screen: rings and numbers, the name on hover."
+        },
+        {
+          "name": "ring",
+          "kind": "number",
+          "optional": true,
+          "doc": "The widest a ring grows, px."
+        },
+        {
+          "name": "selected",
+          "kind": "number",
+          "optional": true,
+          "doc": "The pad picked last, 1-based: the one Ctrl+R or F2 names."
+        },
+        {
+          "name": "onPick",
+          "kind": "other",
+          "type": "(number: number) => void",
+          "optional": true,
+          "doc": "A pad tapped."
+        },
+        {
+          "name": "onOpen",
+          "kind": "other",
+          "type": "(number: number) => void",
+          "optional": true,
+          "doc": "A pad tapped twice: open it, no pick (naming moves to a double click on its name)."
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "(number: number) => void",
+          "optional": true,
+          "doc": "A click on a pad's name: the host's pick, without a press (`PatternPad.onSelect`); given, `selected` draws its ring."
+        },
+        {
+          "name": "onRename",
+          "kind": "other",
+          "type": "(number: number, name: string) => void",
+          "optional": true,
+          "doc": "A pattern's new name (empty: none), one commit. Without it no pad takes a name."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "PatternRing": {
+      "name": "PatternRing",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/pattern-pads.tsx",
+      "slot": "pattern-ring",
+      "props": [
+        {
+          "name": "steps",
+          "kind": "other",
+          "type": "readonly PatternRingStep[]",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "PianoRoll": {
+      "name": "PianoRoll",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/piano-roll.tsx",
+      "slot": "piano-roll-playhead",
+      "description": "PianoRoll — see the file header. Two tools, B switches them. Select (the default): a double-click on empty space adds a note one grid step long (keep dragging for its length), a drag there is a marquee (Shift adds) and a click leaves the insert point Paste uses; on a note, a click selects (Shift toggles), a drag moves the selection in time and pitch, Alt-drag duplicates, a double-click deletes. Draw: a press on empty space draws a note (drag for its length), a press on a note removes it. In both, either edge of a note drags its length, and the cursor shows which of these a press would do. Cmd / Ctrl places freely. Keys: arrows move (Shift: octave up / down, length left / right; Alt: a bar left / right), Delete, 0 mutes, Cmd / Ctrl + A / C / X / V / D / U, Esc clears. A right-click opens the same edits as a menu.",
+      "variants": [
+        {
+          "name": "tab",
+          "options": [
+            "notes",
+            "envelopes"
+          ],
+          "optional": true,
+          "doc": "The tab shown (uncontrolled when absent)."
+        },
+        {
+          "name": "defaultTab",
+          "options": [
+            "notes",
+            "envelopes"
+          ],
+          "optional": true
+        },
+        {
+          "name": "defaultMode",
+          "options": [
+            "select",
+            "draw"
+          ],
+          "optional": true
+        },
+        {
+          "name": "defaultGrid",
+          "options": [
+            "none",
+            "auto",
+            "8bar",
+            "4bar",
+            "2bar",
+            "1bar",
+            "1/2",
+            "1/2T",
+            "1/4",
+            "1/4T",
+            "1/8",
+            "1/8T",
+            "1/16",
+            "1/16T",
+            "1/32"
+          ],
+          "optional": true
+        },
+        {
+          "name": "defaultLane",
+          "options": [
+            "velocity",
+            "release",
+            "chance"
+          ],
+          "optional": true
+        },
+        {
+          "name": "surface",
+          "options": [
+            "glass",
+            "clear",
+            "solid",
+            "frosted"
+          ],
+          "optional": true,
+          "doc": "The surface level, as Panel's: \"solid\" (opaque, default), \"frosted\", \"glass\" or \"clear\" over a live stage. Below solid the frame, the grid's rows and the bars let what is behind show through."
+        }
+      ],
+      "props": [
+        {
+          "name": "notes",
+          "kind": "other",
+          "type": "ClipNote[]",
+          "optional": false
+        },
+        {
+          "name": "onNotesChange",
+          "kind": "other",
+          "type": "(notes: ClipNote[], reason: NotesChangeReason) => void",
+          "optional": true,
+          "doc": "Live during a gesture."
+        },
+        {
+          "name": "onNotesCommit",
+          "kind": "other",
+          "type": "(notes: ClipNote[], reason: NotesChangeReason) => void",
+          "optional": true,
+          "doc": "Once per gesture or action."
+        },
+        {
+          "name": "loop",
+          "kind": "other",
+          "type": "ClipLoop",
+          "optional": false,
+          "doc": "The clip loop, in beats. The piano roll owns it; the host plays it."
+        },
+        {
+          "name": "onLoopChange",
+          "kind": "other",
+          "type": "(loop: ClipLoop) => void",
+          "optional": true
+        },
+        {
+          "name": "onLoopCommit",
+          "kind": "other",
+          "type": "(loop: ClipLoop) => void",
+          "optional": true
+        },
+        {
+          "name": "length",
+          "kind": "number",
+          "optional": true,
+          "doc": "The timeline's length in beats when it runs past the clip and its loop (a track's): it scrolls to there."
+        },
+        {
+          "name": "loopActive",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Loop on / off is the host's: the band dims when off, and a tap on it asks to toggle."
+        },
+        {
+          "name": "onLoopToggle",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "position",
+          "kind": "number",
+          "optional": true,
+          "doc": "The transport position in beats (the playhead); null hides it."
+        },
+        {
+          "name": "readPosition",
+          "kind": "other",
+          "type": "() => number | null",
+          "optional": true,
+          "doc": "The transport position, read once per animation frame while `playing` (every 100 ms while not): the playhead and the sounding notes follow it without re-rendering the editor, so the host never has to render it for the position. Takes over from `position` when given."
+        },
+        {
+          "name": "playing",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The transport runs: the notes under the playhead show as sounding."
+        },
+        {
+          "name": "onSeek",
+          "kind": "other",
+          "type": "(beat: number) => void",
+          "optional": true,
+          "doc": "Click the loop row (or drag the playhead knob): seek intent, in beats."
+        },
+        {
+          "name": "keyNames",
+          "kind": "other",
+          "type": "(pitch: number) => KeyName | null",
+          "optional": true,
+          "doc": "What a key is called where the host says otherwise (a kit's \"Snare\"); null or absent: its note name."
+        },
+        {
+          "name": "kitKeys",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "A kit's keys: Fold shows them with the notes in use, and the roll opens folded while there are any."
+        },
+        {
+          "name": "scale",
+          "kind": "other",
+          "type": "{ root: number; intervals: readonly number[]; }",
+          "optional": true,
+          "doc": "The host's scale: out-of-scale rows darken. Null: plain piano rows."
+        },
+        {
+          "name": "beatsPerBar",
+          "kind": "number",
+          "optional": true,
+          "doc": "Beats per bar (default 4)."
+        },
+        {
+          "name": "bpm",
+          "kind": "number",
+          "optional": true,
+          "doc": "Tempo, for the clock row's labels and the zoom caption (default 120)."
+        },
+        {
+          "name": "selection",
+          "kind": "other",
+          "type": "string[]",
+          "optional": true,
+          "doc": "Controlled selection (note ids). Uncontrolled when absent."
+        },
+        {
+          "name": "onSelectionChange",
+          "kind": "other",
+          "type": "(ids: string[]) => void",
+          "optional": true
+        },
+        {
+          "name": "onAudition",
+          "kind": "other",
+          "type": "(pitch: number, velocity: number, on: boolean) => void",
+          "optional": true,
+          "doc": "A key tap or a note press: the host plays the sound."
+        },
+        {
+          "name": "makeNoteId",
+          "kind": "other",
+          "type": "() => string",
+          "optional": true,
+          "doc": "Ids for new notes (default a session-unique id)."
+        },
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "PianoRollSource",
+          "optional": true,
+          "doc": "In place of the notes: another source the Envelopes tab automates over (a track's audio)."
+        },
+        {
+          "name": "automationControls",
+          "kind": "other",
+          "type": "AutomationControl[]",
+          "optional": true,
+          "doc": "What the Envelopes tab can automate. None: the tab is hidden."
+        },
+        {
+          "name": "automation",
+          "kind": "other",
+          "type": "Record<string, AutomationLaneValue | undefined>",
+          "optional": true,
+          "doc": "The lanes, by control id."
+        },
+        {
+          "name": "onAutomationChange",
+          "kind": "other",
+          "type": "(controlId: string, lane: AutomationLaneValue) => void",
+          "optional": true
+        },
+        {
+          "name": "onAutomationCommit",
+          "kind": "other",
+          "type": "(controlId: string, lane: AutomationLaneValue) => void",
+          "optional": true
+        },
+        {
+          "name": "automationTarget",
+          "kind": "string",
+          "optional": true,
+          "doc": "The control shown on Envelopes (uncontrolled when absent)."
+        },
+        {
+          "name": "onAutomationTargetChange",
+          "kind": "other",
+          "type": "(controlId: string) => void",
+          "optional": true
+        },
+        {
+          "name": "armed",
+          "kind": "other",
+          "type": "{ notes?: boolean | undefined; envelopes?: boolean | undefined; }",
+          "optional": true,
+          "doc": "What is armed to record when the host's REC is on: Notes (what is played goes into the clip) and Envelopes (the lane of every control a hand moves, several at once, each from its first move to the take's end). An arm only marks a target; the host records, and draws its Arm (ModuleArmButton) in the title row's left corner (`headStart`), as every module's beside its power."
+        },
+        {
+          "name": "recording",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The host's REC is on: an armed tab records while the transport plays."
+        },
+        {
+          "name": "headStart",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's controls in the title row's left corner (its Arm), never folded."
+        },
+        {
+          "name": "recordingControls",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "The lanes the take is writing now (control ids): shown as recording."
+        },
+        {
+          "name": "onTabChange",
+          "kind": "other",
+          "type": "(tab: PianoRollTab) => void",
+          "optional": true
+        },
+        {
+          "name": "surfaces",
+          "kind": "other",
+          "type": "SurfacePick",
+          "optional": true,
+          "doc": "The host's input surfaces (this roll among them): the shown one is the block's title at the left of its first row, a dropdown of the others when there are more; the roll's own views (Notes · Envelopes) sit at the row's right. The host swaps the editor on `onChange`."
+        },
+        {
+          "name": "caption",
+          "kind": "string",
+          "optional": true,
+          "doc": "What the roll edits, in the host's words (\"World I · Lead\"): centred in the first row as its name (SurfaceCaption), cut short with an ellipsis when the row runs out of room."
+        },
+        {
+          "name": "captionIcon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The caption's icon in place of its dot (the body's glyph), 14 px."
+        },
+        {
+          "name": "toolbarEnd",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's own controls at the toolbar's right end, after the edit tools (a fold for a panel the host shows with the roll), on every tab. Not over a `source`: its toolbar is the host's already."
+        },
+        {
+          "name": "compact",
+          "kind": "other",
+          "type": "boolean | \"auto\"",
+          "optional": true,
+          "doc": "Phone layout: taller rows, fewer of them, two bars in view, Start / Length on their own row. 'auto' (default) follows the editor's own width."
+        },
+        {
+          "name": "gridHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "The note grid's height in px (the keys beside it, and the Envelopes lane, follow). Default 352 in the phone layout, 288 otherwise; a host with less room passes what it has (never below 48)."
+        },
+        {
+          "name": "colors",
+          "kind": "string",
+          "optional": true,
+          "doc": "'active; grid; dim' colour tokens. Active defaults to the ring colour; time chrome stays primary."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "PickOrderList": {
+      "name": "PickOrderList",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/pick-order-list.tsx",
+      "slot": "pick-order-list",
+      "description": "Rows to pick and put in order: a checkbox to pick each one and a handle to drag it to its place. The handle also moves its row with the arrow keys (up and down), so the order never needs a pointer. A disabled row can't be picked but can still be moved. Controlled: the host keeps the order and the pick.",
+      "props": [
+        {
+          "name": "items",
+          "kind": "other",
+          "type": "readonly PickOrderItem[]",
+          "optional": false,
+          "doc": "Every row, in the order they are now."
+        },
+        {
+          "name": "picked",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": false,
+          "doc": "The ids picked. A disabled row is never in it."
+        },
+        {
+          "name": "onPickedChange",
+          "kind": "other",
+          "type": "(picked: string[]) => void",
+          "optional": false
+        },
+        {
+          "name": "onOrderChange",
+          "kind": "other",
+          "type": "(order: string[]) => void",
+          "optional": false,
+          "doc": "The ids of every row in their new order."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<PickOrderListLabels>",
+          "optional": true
+        }
+      ]
+    },
+    "PinchZoom": {
+      "name": "PinchZoom",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/pinch-zoom.tsx",
+      "slot": "pinch-zoom",
+      "props": [
+        {
+          "name": "maxScale",
+          "kind": "number",
+          "optional": true,
+          "doc": "How far it zooms. Default 4."
+        },
+        {
+          "name": "tapScale",
+          "kind": "number",
+          "optional": true,
+          "doc": "The zoom a double tap goes to. Default 2.5."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "No gesture zooms while true, and any zoom is dropped."
+        },
+        {
+          "name": "onZoomedChange",
+          "kind": "other",
+          "type": "(zoomed: boolean) => void",
+          "optional": true,
+          "doc": "Told when it becomes zoomed, and when it is back to its own size."
+        },
+        {
+          "name": "resetKey",
+          "kind": "other",
+          "type": "Key",
+          "optional": true,
+          "doc": "Back to no zoom when this changes."
+        }
+      ]
+    },
+    "PlantLoader": {
+      "name": "PlantLoader",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/plant-loader.tsx",
+      "slot": "plant-loader",
+      "description": "A plant loader (Seedhead, Sprout, Tendril, Bloom, Mycelium, Wreath, Dandelion, Leaf or Reeds): a few thin strokes on one 5.6 s loop, in the colour of what is loading, with the Terminal words under it. A `role=\"status\"` region.",
+      "variants": [
+        {
+          "name": "kind",
+          "options": [
+            "connecting",
+            "creating",
+            "waiting",
+            "orchidea"
+          ],
+          "optional": true,
+          "doc": "What it waits for, when the page knows: `connecting` (Seedhead), `creating` (Sprout), `waiting` on someone else (Tendril), `orchidea` opening (Bloom). Without one, a random plant, picked once when the loader appears and never the same as the last one."
+        },
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The entity of what is loading, for its colour. Plain ink (`currentColor`) without one."
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Size in px (16, 24, 48, 96 are the designed ones). Default 48."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "The words under the loader, typed in Terminal style. Translate at the call site."
+        },
+        {
+          "name": "detail",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quieter line under the words, shown as it is (what is happening, in a sentence)."
+        }
+      ]
+    },
+    "PlantLoaderOverlay": {
+      "name": "PlantLoaderOverlay",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/plant-loader.tsx",
+      "slot": "plant-loader-overlay",
+      "description": "A full-page loader: the `PlantLoader` centred in a fixed overlay over the visible screen (`100dvh`, clear of notches and home bars), on the page background. Use it whenever a loader stands in for the whole page, instead of an app wrapper with `h-screen` / `100vh`, which sits below the middle on phones. Size 96 by default.",
+      "variants": [
+        {
+          "name": "kind",
+          "options": [
+            "connecting",
+            "creating",
+            "waiting",
+            "orchidea"
+          ],
+          "optional": true,
+          "doc": "What it waits for, when the page knows: `connecting` (Seedhead), `creating` (Sprout), `waiting` on someone else (Tendril), `orchidea` opening (Bloom). Without one, a random plant, picked once when the loader appears and never the same as the last one."
+        },
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The entity of what is loading, for its colour. Plain ink (`currentColor`) without one."
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "The words under the loader, typed in Terminal style. Translate at the call site."
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Size in px (16, 24, 48, 96 are the designed ones). Default 48."
+        },
+        {
+          "name": "detail",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A quieter line under the words, shown as it is (what is happening, in a sentence)."
+        },
+        {
+          "name": "loaderClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Classes for the loader inside the overlay (the overlay itself takes `className`)."
         }
       ]
     },
@@ -4872,7 +14582,8 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true,
           "doc": "Trigger button variant (default \"outline\"; e.g. \"ghost\" for a lighter chrome control)."
@@ -5038,6 +14749,495 @@ export const componentManifest = {
         "kind": "primitive",
         "module": "@radix-ui/react-radio-group"
       }
+    },
+    "ReadinessChecklist": {
+      "name": "ReadinessChecklist",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/readiness-checklist.tsx",
+      "slot": "readiness-checklist",
+      "description": "What a release still needs, as a checklist: a header with the count of required checks done and a bar, over the named checks (a compact grid, or one row each), each ticked, crossed or waiting. It opens while something required is missing and folds away once all is done; the person can open or fold it either way. Purely presentational: the host evaluates the checks and names them.",
+      "variants": [
+        {
+          "name": "layout",
+          "options": [
+            "grid",
+            "list"
+          ],
+          "optional": true,
+          "doc": "`grid` (default): compact cells side by side, for a wide form. `list`: one row per check with its whole name, for a narrow panel where the cells would cut the names short."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The header's name: \"Audio Readiness\", \"Release readiness\"."
+        },
+        {
+          "name": "items",
+          "kind": "other",
+          "type": "readonly ReadinessItem[]",
+          "optional": false
+        },
+        {
+          "name": "completeLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The word after the count: \"6/8 Complete\"."
+        },
+        {
+          "name": "notes",
+          "kind": "other",
+          "type": "readonly ReadinessNote[]",
+          "optional": true,
+          "doc": "Lines under the grid while it is open: how to meet what is missing, and anything else the release should know. Drawn one way, so every note reads at one size and one spacing."
+        },
+        {
+          "name": "action",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "One action under the notes, while open: a way to fix what is missing (a \"Fix with …\" button)."
+        }
+      ]
+    },
+    "ResizeHandle": {
+      "name": "ResizeHandle",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/resize-handle.tsx",
+      "slot": "resize-handle",
+      "props": [
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": false,
+          "doc": "The section's size now, px."
+        },
+        {
+          "name": "onSizeChange",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": false,
+          "doc": "Fires continuously while resizing, with the size the gesture asks for (already within min … max)."
+        },
+        {
+          "name": "onResizeEnd",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": true,
+          "doc": "Fires once when a drag or key resize settles: the moment to keep the size."
+        },
+        {
+          "name": "min",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name of the handle."
+        }
+      ]
+    },
+    "RoutingDiagram": {
+      "name": "RoutingDiagram",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/routing-diagram.tsx",
+      "slot": "routing-diagram-node",
+      "description": "One body's wiring: input → stages → output, fitted to the box it is given. Each part is a ring with its label and its summary under it; serial stages join with a line, a parallel stage splits and merges with curves and a square dot at each end, each branch with its level hint. No stage boxes or column labels — the drawing carries the meaning.",
+      "variants": [
+        {
+          "name": "sendsSide",
+          "options": [
+            "in",
+            "out"
+          ],
+          "optional": true,
+          "doc": "Where each part's `sends` are drawn. `out`: a box by the ring (a World ring's sends, its tab Pre or Post). `in`: a box feeding the ring (a Moon ring's entry); a body that takes its parts' inputs this way has no shared input, so nothing is drawn into its first stage."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "stages",
+          "kind": "other",
+          "type": "RoutingStages",
+          "optional": false,
+          "doc": "The stages, in series; each a list of indexes into `dimensions` that run in parallel."
+        },
+        {
+          "name": "dimensions",
+          "kind": "other",
+          "type": "readonly RoutingDimension[]",
+          "optional": false,
+          "doc": "Every part the stages may name, by index."
+        },
+        {
+          "name": "selected",
+          "kind": "number",
+          "optional": true,
+          "doc": "The selected part's index."
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "(d: number) => void",
+          "optional": true,
+          "doc": "Pressing a ring."
+        },
+        {
+          "name": "onOpen",
+          "kind": "other",
+          "type": "(d: number) => void",
+          "optional": true,
+          "doc": "Double-pressing a ring: open what it holds (its module chain)."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true,
+          "doc": "Rings and lines. Defaults to the module accent."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Rings take no press and the drawing dims."
+        },
+        {
+          "name": "inLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Caption at the input end."
+        },
+        {
+          "name": "outLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Caption at the output end."
+        },
+        {
+          "name": "parallelHint",
+          "kind": "other",
+          "type": "(count: number) => string | undefined",
+          "optional": true,
+          "doc": "The level hint beside each branch of a parallel stage of `count` (e.g. \"−6 dB\"); omit for none."
+        },
+        {
+          "name": "soloDirect",
+          "kind": "other",
+          "type": "readonly number[]",
+          "optional": true,
+          "doc": "Parts soloed ahead of later stages: each reaches the output directly, drawn as a line under the rings."
+        },
+        {
+          "name": "directLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The direct line's name (\"direct\")."
+        },
+        {
+          "name": "sendAccent",
+          "kind": "string",
+          "optional": true,
+          "doc": "The colour of the sends' boxes and lines: the body they go to (the Moon's)."
+        },
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true,
+          "doc": "The box's size in px; the drawing fits it: rings grow with the height (radius 14–26)."
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        }
+      ]
+    },
+    "RoutingPartCard": {
+      "name": "RoutingPartCard",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/routing-diagram.tsx",
+      "slot": "routing-part-card",
+      "description": "One part of a body as a card: pressing it selects the part, the switch (the library's own, as every on / off in the platform) turns it on or off.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "Its label (\"II\")."
+        },
+        {
+          "name": "summary",
+          "kind": "string",
+          "optional": true,
+          "doc": "Its line: the module chain."
+        },
+        {
+          "name": "note",
+          "kind": "string",
+          "optional": true,
+          "doc": "Why the switch is fixed (\"always on\", \"enable II first\"); shown at the right."
+        },
+        {
+          "name": "on",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onToggle",
+          "kind": "other",
+          "type": "(on: boolean) => void",
+          "optional": true,
+          "doc": "Flipping the switch; omit when it can't be flipped now (it dims)."
+        },
+        {
+          "name": "selected",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "switchLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The switch's accessible name (\"Dimension II\")."
+        }
+      ]
+    },
+    "RoutingPreset": {
+      "name": "RoutingPreset",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/routing-diagram.tsx",
+      "slot": "routing-preset",
+      "description": "A common wiring shape as a button: a small drawing of it and its name.",
+      "props": [
+        {
+          "name": "stages",
+          "kind": "other",
+          "type": "RoutingStages",
+          "optional": false,
+          "doc": "The shape it applies."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "Its name (\"I → II + III\")."
+        },
+        {
+          "name": "selected",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "It is the current shape: drawn in the accent, takes no press."
+        },
+        {
+          "name": "accent",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ScoreHeader": {
+      "name": "ScoreHeader",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/score-header.tsx",
+      "slot": "score-header",
+      "description": "The room's score transport — and, when a host gives it a `title`, the header that names what is playing. Leave `sections` out and it is that title alone; pass them and the score joins the same bar, so a studio never stacks a name bar on top of a score bar. One component for both modes rather than one each: a room opens with no score and gains one, and swapping components at that moment would remount the whole bar — closing a menu somebody had open on the name, and dropping their focus with it.",
+      "props": [
+        {
+          "name": "sections",
+          "kind": "other",
+          "type": "readonly ScoreHeaderSection[]",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ScoreHeaderTitle",
+          "optional": true
+        },
+        {
+          "name": "trailing",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's controls that have to BE a trigger (a popover, a menu): `ScoreHeaderControl`s, so they match the bar. With no score they sit in the trailing corner and the title stays centred; with a score they follow `actions`, and chat still keeps the corner."
+        },
+        {
+          "name": "roomPlayers",
+          "kind": "other",
+          "type": "readonly ScoreHeaderPlayer[]",
+          "optional": true,
+          "doc": "Everyone in the room — shown in place of a section's own players while `free` is on."
+        },
+        {
+          "name": "positionMs",
+          "kind": "number",
+          "optional": true,
+          "doc": "Position within the whole score."
+        },
+        {
+          "name": "running",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "free",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "canControl",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "False for anyone who cannot steer the score: the score controls dim and stop responding."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "ScoreHeaderLabels",
+          "optional": true
+        },
+        {
+          "name": "onTogglePaused",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onToggleFree",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "onOpenChat",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true
+        },
+        {
+          "name": "chatUnread",
+          "kind": "number",
+          "optional": true,
+          "doc": "Unread chat lines — the bar carries the badge once it owns the bubble."
+        },
+        {
+          "name": "actions",
+          "kind": "other",
+          "type": "readonly ScoreHeaderAction[]",
+          "optional": true,
+          "doc": "The host's own controls, in the order given, between the score controls and chat. Chat keeps the trailing corner by construction — it is the bar's own last control, not the last item, so no host can take that corner off it by appending one more action. Budget one or two visible at a time. Each is a fixed 24px that never shrinks, while the section name beside them is the only thing here that gives way — so on a narrow phone a crowded cluster does not overflow, it quietly truncates the bar's primary readout to nothing. The bar picks its layout from its own width and cannot know how many are coming, so this is the host's call."
+        },
+        {
+          "name": "onMoreOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "doc": "The folded section list opened or closed. It only exists in the phone layout, where it hangs from the same corner as anything else the bar opens — so a host that owns a panel there (a chat rail hanging off the bubble beside it) closes that panel on open, rather than letting the two stack on top of each other. The bar cannot do it itself: it does not render the other panel."
+        },
+        {
+          "name": "moreContentClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extra classes for the folded section list's portalled surface."
+        }
+      ]
+    },
+    "ScoreHeaderControl": {
+      "name": "ScoreHeaderControl",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/score-header.tsx",
+      "slot": null,
+      "description": "Every control in the bar is one of these — including the ones that are somebody else's trigger. Unmatched props are forwarded (ref included), so this can sit under a Radix `asChild` trigger without swallowing the wiring that makes it open anything. Exported because `actions` only covers a control that is a button. A host whose control has to BE a trigger — a menu, a popover — renders one of these itself and still matches the bar exactly, rather than re-deriving these sizes and that pressed treatment from the outside and drifting.",
+      "variants": [
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
+        }
+      ],
+      "props": [
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": true,
+          "doc": "The native hover tooltip, defaulting to `label`. Pass `\"\"` to remove it — which is what a host wrapping this in its own tooltip primitive wants, or the browser's tooltip and that one both appear on hover."
+        },
+        {
+          "name": "asChild",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "Accessible name, and — unless `title` says otherwise — the control's hover tooltip."
+        },
+        {
+          "name": "pressed",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "glyph",
+          "kind": "string",
+          "optional": true,
+          "doc": "The one glyph-colour utility for this control. Defaults to the bar's own foreground. Scope it to the icon — `[&_svg]:text-…`, not a bare `text-…` — so it colours the glyph rather than the button, which is the only way it survives the pressed state."
+        }
+      ]
     },
     "ScrollArea": {
       "name": "ScrollArea",
@@ -5275,7 +15475,16 @@ export const componentManifest = {
       "name": "SelectItem",
       "subpath": "plantasia.space-design/react",
       "module": "react/select.tsx",
-      "slot": "select-item"
+      "slot": "select-item",
+      "props": [
+        {
+          "name": "action",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "A control at the row's end (a voice's sample play button). It is never copied into the closed picker (only the row's text is), and pressing it neither picks the row nor closes the list."
+        }
+      ]
     },
     "SelectTrigger": {
       "name": "SelectTrigger",
@@ -5328,15 +15537,15 @@ export const componentManifest = {
           "doc": "A non-audio lane toggle (visibility/bypass) with a kind-appropriate icon — use INSTEAD of `muted`/`onMuteToggle` for visual/world/automation lanes (a speaker on an image lane is wrong). Ignored when `onMuteToggle` is set (audio mute wins). The lane dims when `!toggle.active`."
         },
         {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
           "name": "muted",
           "kind": "boolean",
           "optional": true,
           "doc": "When provided, render an audio MUTE toggle (speaker) in the gutter; `muted` dims the lane."
-        },
-        {
-          "name": "height",
-          "kind": "number",
-          "optional": true
         },
         {
           "name": "clips",
@@ -5431,6 +15640,123 @@ export const componentManifest = {
         }
       ]
     },
+    "SharingCard": {
+      "name": "SharingCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/sharing-card.tsx",
+      "slot": "sharing-card",
+      "description": "Who an entity is shared with and who else can reach it: add xPlorers from a search in a role, see them listed by role and remove them, and set general access — restricted, or anyone with the link in a role. Controlled and data-free: the roster and access come in as props, every change goes out through `onRosterChange` / `onAccessChange`, and the app runs the search.",
+      "props": [
+        {
+          "name": "roster",
+          "kind": "other",
+          "type": "SharingRoster",
+          "optional": false
+        },
+        {
+          "name": "onRosterChange",
+          "kind": "other",
+          "type": "(next: SharingRoster) => void",
+          "optional": true
+        },
+        {
+          "name": "access",
+          "kind": "other",
+          "type": "SharingAccess",
+          "optional": false
+        },
+        {
+          "name": "onAccessChange",
+          "kind": "other",
+          "type": "(next: SharingAccess) => void",
+          "optional": true
+        },
+        {
+          "name": "canManageRoles",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Owner and editors may change the roster. Off unless given."
+        },
+        {
+          "name": "canManageGeneralAccess",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Only the owner may open the entity to anyone with the link. Off unless given."
+        },
+        {
+          "name": "ownerId",
+          "kind": "string",
+          "optional": true,
+          "doc": "The owner, who is never on the roster: picking them from the search does nothing."
+        },
+        {
+          "name": "searchPeople",
+          "kind": "other",
+          "type": "(query: string) => Promise<SharingSearchAnswer>",
+          "optional": false,
+          "doc": "Finds people to add; an empty query asks for suggestions. The app owns the request, the card only shows the answer."
+        },
+        {
+          "name": "people",
+          "kind": "other",
+          "type": "Record<string, SharingPerson>",
+          "optional": true,
+          "doc": "What the app knows about the people on the roster; an unknown id is shown as-is."
+        },
+        {
+          "name": "onPersonPicked",
+          "kind": "other",
+          "type": "(person: SharingPerson) => void",
+          "optional": true,
+          "doc": "Called with each person picked from the search, so the app can remember their details."
+        },
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ComponentType<{ size?: number; className?: string; }>",
+          "optional": true,
+          "doc": "Icon beside the title."
+        },
+        {
+          "name": "searchIcon",
+          "kind": "other",
+          "type": "ComponentType<{ className?: string; }>",
+          "optional": true,
+          "doc": "Icon of the people search."
+        },
+        {
+          "name": "headerAction",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Extra header content on the right (an info button, a docs link)."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal target for the menus."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<Omit<SharingCardLabels, \"roles\" | \"headings\">> & { roles?: Partial<Record<SharingRole, string>> | undefined; headings?: Partial<...> | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "framed",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Drawn in its corner frame (default). Off where the card sits in a panel that frames it already (a Studio's side panel): no frame, no padding of its own."
+        }
+      ]
+    },
     "Sheet": {
       "name": "Sheet",
       "subpath": "plantasia.space-design/react",
@@ -5465,10 +15791,10 @@ export const componentManifest = {
         {
           "name": "side",
           "options": [
-            "left",
+            "top",
             "right",
             "bottom",
-            "top"
+            "left"
           ],
           "optional": true
         },
@@ -5496,6 +15822,19 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "Bottom side only: dock the sheet ABOVE the mobile nav bar (offset its bottom by `--nav-mobile-bar-height`) instead of covering it — mirrors root's mini-player docking."
+        },
+        {
+          "name": "showClose",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Render the corner close button. false when the content brings its own (e.g. a step card)."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal container (a themed scope); defaults to `document.body`."
         }
       ],
       "forwardsTo": {
@@ -5562,6 +15901,277 @@ export const componentManifest = {
         "module": "@radix-ui/react-dialog"
       }
     },
+    "ShiftButton": {
+      "name": "ShiftButton",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/shift-button.tsx",
+      "slot": "shift-button",
+      "description": "Shift: one modifier for a whole play surface, one button for every sequencer. Hold it, or tap it to keep it on; the host joins it with the Shift key.",
+      "props": [
+        {
+          "name": "on",
+          "kind": "boolean",
+          "optional": false,
+          "doc": "Shift is on: held here, held on the keyboard, or latched."
+        },
+        {
+          "name": "onHeldChange",
+          "kind": "other",
+          "type": "(held: boolean) => void",
+          "optional": false,
+          "doc": "The button went down, or was let go."
+        },
+        {
+          "name": "onLatch",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false,
+          "doc": "A short tap, or Enter / Space: flip the latch."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": true,
+          "doc": "What Shift flips on this surface."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    "ShortcutKeys": {
+      "name": "ShortcutKeys",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/shortcut-keys.tsx",
+      "slot": "shortcut-keys",
+      "description": "One key as people press it: its parts side by side (`⌘` `Z`, or `G` `H` for a sequence), each a key cap. The one look for a key in every shortcut list, sheet and menu.",
+      "props": [
+        {
+          "name": "parts",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": false
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "ShortcutsDialog": {
+      "name": "ShortcutsDialog",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/shortcuts-dialog.tsx",
+      "slot": "shortcuts-dialog",
+      "description": "The keyboard shortcuts of an app, to look up: its sections and actions with their keys, and a search over what they do and which keys they are. The app hands in the list, already in the words and key symbols its people read; the dialog only shows and filters it.",
+      "props": [
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": false
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "aside",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Beside the title, at the right (\"? opens this · ⌘K every command\")."
+        },
+        {
+          "name": "sections",
+          "kind": "other",
+          "type": "ShortcutsDialogSection[]",
+          "optional": false
+        },
+        {
+          "name": "searchLabel",
+          "kind": "string",
+          "optional": false,
+          "doc": "The search field's label and placeholder."
+        },
+        {
+          "name": "emptyLabel",
+          "kind": "other",
+          "type": "(query: string) => ReactNode",
+          "optional": false,
+          "doc": "Shown when nothing matches the search."
+        },
+        {
+          "name": "noKeyLabel",
+          "kind": "string",
+          "optional": false,
+          "doc": "Shown beside an action that has no key."
+        },
+        {
+          "name": "footer",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Something under the list (e.g. where to change the keys)."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Where the dialog is portalled (a fullscreen element, a themed scope)."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "SideDock": {
+      "name": "SideDock",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/side-dock.tsx",
+      "slot": "side-dock",
+      "variants": [
+        {
+          "name": "surface",
+          "options": [
+            "glass",
+            "clear",
+            "solid",
+            "frosted"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "kind": "other",
+          "type": "(open: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Width in px."
+        },
+        {
+          "name": "defaultSize",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "onSizeChange",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": true,
+          "doc": "Fires continuously while resizing, and when a stored width is clamped to the room."
+        },
+        {
+          "name": "onResizeEnd",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": true,
+          "doc": "Fires once when a drag or key resize settles — the moment to persist the size."
+        },
+        {
+          "name": "onResizeStart",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Fires when a drag takes hold of the edge: from then on the width is the person's."
+        },
+        {
+          "name": "onShownSizeChange",
+          "kind": "other",
+          "type": "(size: number) => void",
+          "optional": true,
+          "doc": "The width it shows (px; 0 closed): a stored width wider than the room is shown clamped. For a host insetting its stage."
+        },
+        {
+          "name": "minSize",
+          "kind": "number",
+          "optional": true,
+          "doc": "Narrowest width in px."
+        },
+        {
+          "name": "maxSize",
+          "kind": "number",
+          "optional": true,
+          "doc": "Widest width in px. The fraction below still applies when it is smaller."
+        },
+        {
+          "name": "maxFraction",
+          "kind": "number",
+          "optional": true,
+          "doc": "Widest width as a fraction of the dock's parent width (ignored when unmeasurable), so the stage keeps its share."
+        },
+        {
+          "name": "resizable",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "False: a fixed rail, no handle."
+        },
+        {
+          "name": "closeBelow",
+          "kind": "number",
+          "optional": true,
+          "doc": "Let go of a drag narrower than this (px) and the dock closes; closed, its handle on the edge pulls it back out."
+        },
+        {
+          "name": "reopenSize",
+          "kind": "number",
+          "optional": true,
+          "doc": "The least width it reopens at after a drag closed it."
+        },
+        {
+          "name": "resizeLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name of the resize handle."
+        }
+      ]
+    },
     "Sidebar": {
       "name": "Sidebar",
       "subpath": "plantasia.space-design/react",
@@ -5572,8 +16182,8 @@ export const componentManifest = {
         {
           "name": "side",
           "options": [
-            "left",
-            "right"
+            "right",
+            "left"
           ],
           "optional": true
         },
@@ -5978,9 +16588,20 @@ export const componentManifest = {
             "outline",
             "outlineAccent",
             "secondary",
-            "ghost"
+            "ghost",
+            "ghostToggle"
           ],
           "optional": true
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`; use `truncate` or `wrap` for labels of unknown length. See `ContentFit`."
         }
       ],
       "props": [
@@ -6062,6 +16683,20 @@ export const componentManifest = {
           "optional": true
         },
         {
+          "name": "snap",
+          "kind": "other",
+          "type": "(value: number) => number",
+          "optional": true,
+          "doc": "A rule every value lands on after the step (semitone ratios, say). A key or wheel step that would land back where it started carries on to the next value the rule gives."
+        },
+        {
+          "name": "limit",
+          "kind": "other",
+          "type": "readonly [number, number]",
+          "optional": true,
+          "doc": "The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the nearest end."
+        },
+        {
           "name": "colors",
           "kind": "string",
           "optional": true,
@@ -6072,6 +16707,13 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "Degradé fill: the filled track is drawn as a gradient from the base color (dim, at the low end) to the filled color (bright, at the high end), so more value reads as more colour. Off by default."
+        },
+        {
+          "name": "trackColors",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "Paint the WHOLE track with these colours, evenly spaced from the low end to the high end (any CSS colour, `var(--token)` included): a temperature strip, a hue strip, a mix from one colour to another. The track says what each value looks like, so no filled part is drawn over it, and it is drawn thicker than a plain track. One colour paints it solid. Takes over from `gradient`."
         },
         {
           "name": "sensitivity",
@@ -6181,10 +16823,10 @@ export const componentManifest = {
         {
           "name": "side",
           "options": [
-            "left",
+            "top",
             "right",
             "bottom",
-            "top"
+            "left"
           ],
           "optional": true,
           "doc": "Which way the slider opens. Default `top` (drop-up)."
@@ -6336,6 +16978,613 @@ export const componentManifest = {
         }
       ]
     },
+    "SourceMark": {
+      "name": "SourceMark",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/source-mark.tsx",
+      "slot": "source-mark",
+      "description": "Where a setting's value comes from, at the end of its row: a small square and the source's name in the accent while the value follows it, or amber \"own\" with a × that goes back to it. For any value that follows something unless set (a colour or a font that follows a theme).",
+      "props": [
+        {
+          "name": "source",
+          "kind": "string",
+          "optional": false,
+          "doc": "Where the value comes from: the name of what it follows (a theme's name)."
+        },
+        {
+          "name": "own",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The value is its own, not the source's: the mark turns amber and reads `ownLabel`."
+        },
+        {
+          "name": "ownLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The word an own value shows (default \"own\")."
+        },
+        {
+          "name": "onReset",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "Puts an own value back on its source: with it, the mark shows a × that calls it."
+        },
+        {
+          "name": "resetLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The ×'s accessible name and tooltip (default \"Back to {source}\")."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    "StatePage": {
+      "name": "StatePage",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/state-page.tsx",
+      "slot": "state-page",
+      "description": "A whole page that says why an entity cannot be shown here (not found, no access, archived, still processing) and offers the ways on. Data-free: the app words it and wires the actions. It centres itself in whatever height its container gives it.",
+      "variants": [
+        {
+          "name": "titleAs",
+          "options": [
+            "h1",
+            "h2",
+            "h3"
+          ],
+          "optional": true,
+          "doc": "Heading level of the title. Defaults to `h3`; a page where this is the main content (a route's not-found or no-access page) passes `h1`."
+        }
+      ],
+      "props": [
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Shown large in the disc above the title, usually the entity's icon."
+        },
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "description",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "actions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The ways on from here (go back, try again, create one), in a centred row."
+        },
+        {
+          "name": "footer",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Small print under the actions, such as the entity's id."
+        }
+      ]
+    },
+    "StatusDot": {
+      "name": "StatusDot",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/status-dot.tsx",
+      "slot": "status-dot",
+      "variants": [
+        {
+          "name": "tone",
+          "options": [
+            "default",
+            "error",
+            "ok",
+            "warn",
+            "busy"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible description of the state; omit when the dot is purely decorative."
+        }
+      ]
+    },
+    "StepLanes": {
+      "name": "StepLanes",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/step-lanes.tsx",
+      "slot": "step-lanes-on",
+      "description": "A step sequencer's editor: a loop ruler, a row of On cells, then its lanes as Multisliders, each with its own length beside it (a Param chip and a loop icon, lit while it follows the loop). Drag the ruler's ends to set the loop's start or end, its middle to move it, an empty stretch to draw a new one. A lane with `onShift` gets − / + (every step one down or up) and one with `onRandomize` a dice, beside its loop icon. On a phone one lane shows at a time, picked from tabs.",
+      "variants": [
+        {
+          "name": "device",
+          "options": [
+            "desktop",
+            "phone"
+          ],
+          "optional": true,
+          "doc": "A phone: one lane at a time behind tabs, taller."
+        }
+      ],
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "steps",
+          "kind": "number",
+          "optional": false,
+          "doc": "Steps stored (32): every lane has this many values."
+        },
+        {
+          "name": "loop",
+          "kind": "other",
+          "type": "{ start: number; length: number; }",
+          "optional": false,
+          "doc": "The loop: `length` steps from `start` (0-based), wrapping past the last."
+        },
+        {
+          "name": "onLoopChange",
+          "kind": "other",
+          "type": "(loop: { start: number; length: number; }) => void",
+          "optional": true,
+          "doc": "Live while the ruler is dragged; `onLoopCommit` once on release."
+        },
+        {
+          "name": "onLoopCommit",
+          "kind": "other",
+          "type": "(loop: { start: number; length: number; }) => void",
+          "optional": true
+        },
+        {
+          "name": "on",
+          "kind": "other",
+          "type": "readonly boolean[]",
+          "optional": false,
+          "doc": "Each step plays (true) or rests."
+        },
+        {
+          "name": "onOnChange",
+          "kind": "other",
+          "type": "(index: number, on: boolean) => void",
+          "optional": true
+        },
+        {
+          "name": "onRandomizeOn",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "The On row's dice: which steps play, drawn by the caller. No dice without it."
+        },
+        {
+          "name": "playing",
+          "kind": "number",
+          "optional": true,
+          "doc": "The step whose On cell is outlined (it is sounding), or null."
+        },
+        {
+          "name": "lanes",
+          "kind": "other",
+          "type": "readonly StepLane[]",
+          "optional": false
+        },
+        {
+          "name": "loopIcon",
+          "kind": "string",
+          "optional": true,
+          "doc": "The loop icon each lane's follow button wears (an icon in the shared set)."
+        },
+        {
+          "name": "footer",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Under the lanes, across the width: the sequencer's own parameters."
+        },
+        {
+          "name": "anchored",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The loop always starts at step 1 (an arpeggiator's grid): a press or a drag on the ruler sets its length, to the step under it."
+        },
+        {
+          "name": "lengths",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Each lane's own length beside it (default). Off, the lanes all follow the loop and take the width."
+        },
+        {
+          "name": "toggles",
+          "kind": "other",
+          "type": "readonly StepToggleRow[]",
+          "optional": true,
+          "doc": "Rows of on / off cells under the lanes (a chord per step), each with its label."
+        },
+        {
+          "name": "loopLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "The ruler's label (default \"Loop\")."
+        },
+        {
+          "name": "sideWidth",
+          "kind": "number",
+          "optional": true,
+          "doc": "The width of the column right of the steps, px (it holds lengths and tools): set it to line up with a host's column."
+        },
+        {
+          "name": "laneHeight",
+          "kind": "number",
+          "optional": true,
+          "doc": "On a phone, the lane's bars' height, px (default 150): lower it when other controls share the screen."
+        },
+        {
+          "name": "euclid",
+          "kind": "other",
+          "type": "StepEuclid",
+          "optional": true,
+          "doc": "Euclid: a rhythm set once, on a line of its own above the lanes (never among them), then written into any row by that row's Euclid button, beside its dice. No Euclid without it."
+        },
+        {
+          "name": "onEuclidOn",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "The On row's Euclid button: the rhythm written into which steps play, by the caller. No button without it."
+        },
+        {
+          "name": "header",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Above the ruler, across the width: what the host puts over the lanes (a mode switch, its patterns)."
+        },
+        {
+          "name": "headerEnd",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "At the header line's right end, after Euclid: the module's power (ModulePowerButton). Desktop only."
+        },
+        {
+          "name": "body",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "In place of the ruler and the lanes: another view of the same sequencer (its patterns as pads). The footer stays."
+        },
+        {
+          "name": "readOnly",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Monitor / read-only: render the value, accept no input. (WAC monitor mode.)"
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed — the control is unavailable in this context."
+        },
+        {
+          "name": "locked",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Inert + dimmed + padlock — a per-dimension lock. Decision stays app-side."
+        }
+      ]
+    },
+    "StepNav": {
+      "name": "StepNav",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/step-nav.tsx",
+      "slot": "step-nav",
+      "variants": [
+        {
+          "name": "tooltipSide",
+          "options": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "optional": true
+        }
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "kind": "other",
+          "type": "readonly StepNavStep<V>[]",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "kind": "other",
+          "type": "V",
+          "optional": false
+        },
+        {
+          "name": "onValueChange",
+          "kind": "other",
+          "type": "(value: V) => void",
+          "optional": false
+        },
+        {
+          "name": "onBlockedSelect",
+          "kind": "other",
+          "type": "(value: V) => void",
+          "optional": true,
+          "doc": "Called when a blocked step is chosen, e.g. to point at what still has to be done."
+        },
+        {
+          "name": "compact",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Icons only; labels become accessible names and tooltips."
+        },
+        {
+          "name": "collapsed",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "One button naming the current step, opening the steps as a menu. Wins over `compact`."
+        },
+        {
+          "name": "positionLabel",
+          "kind": "other",
+          "type": "(at: { index: number; count: number; }) => ReactNode",
+          "optional": true,
+          "doc": "Where you are among the steps, in the app's language; the step's name follows it. `index` counts from 1. Default: `Step {index} of {count}`."
+        },
+        {
+          "name": "menuContainer",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal container for the collapsed menu (as `tooltipContainer` is for the tooltips)."
+        },
+        {
+          "name": "menuClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extra classes for the collapsed menu, e.g. a theme scope for the portalled surface."
+        },
+        {
+          "name": "tooltipContainer",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal container for the tooltips, so they inherit a themed scope rather than the page's."
+        },
+        {
+          "name": "tooltipClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extra classes for the tooltips, e.g. a theme scope for the portalled surface."
+        },
+        {
+          "name": "itemClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extra classes for each step button."
+        }
+      ]
+    },
+    "StepOrb": {
+      "name": "StepOrb",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/orchidea-orbs.tsx",
+      "slot": "step-orb",
+      "description": "A running step of Orchidea's, drawn in characters, one design per kind. Decorative: the row says what it means.",
+      "variants": [
+        {
+          "name": "entity",
+          "options": [
+            "track",
+            "world",
+            "orbiter",
+            "collection",
+            "clip"
+          ],
+          "optional": true,
+          "doc": "The place Orchidea is working on, for its colour. Plain ink (`currentColor`) without one."
+        },
+        {
+          "name": "kind",
+          "options": [
+            "scan",
+            "shape",
+            "compose",
+            "constellation",
+            "breath"
+          ],
+          "optional": false,
+          "doc": "What the step does: `scan` reads, `shape` changes something, `compose` makes something new (see `stepOrbForCapability`), `constellation` loads conversations, `breath` waits for the person's OK."
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "kind": "number",
+          "optional": true,
+          "doc": "Size in px. Default 20, the conversation's row size, which has its own small design."
+        }
+      ]
+    },
+    "SurfaceCaption": {
+      "name": "SurfaceCaption",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/surface-title.tsx",
+      "slot": "surface-caption",
+      "description": "What a surface is editing (\"World I · Clip 1\"), as the name of the work, not a control: the host's icon for it (the body's glyph), else a small dot, in the tabs' ink, then the words, muted, cut short with an ellipsis past 16rem (40 % of a narrow viewport, measured as it shows) or the room the row leaves it. Never a button: no hover, no pointer, nothing to press. Centred in a surface's title row (a FoldRow's `center`).",
+      "props": [
+        {
+          "name": "text",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "icon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "ink",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "SurfaceTitle": {
+      "name": "SurfaceTitle",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/surface-title.tsx",
+      "slot": "surface-title",
+      "description": "The name of the input surface shown, as a title; with more than one surface to show, a chevron and a dropdown of them. The surface is one level above a surface's own views (Notes · Envelopes): the title at the block's left, the views at its right, one row (Bruna, 21 Oct).",
+      "props": [
+        {
+          "name": "options",
+          "kind": "other",
+          "type": "readonly SurfaceOption[]",
+          "optional": false,
+          "doc": "The surfaces a host offers (the piano roll, a Step sequencer, an Arpeggiator…): any number."
+        },
+        {
+          "name": "value",
+          "kind": "string",
+          "optional": false,
+          "doc": "The one shown."
+        },
+        {
+          "name": "onChange",
+          "kind": "other",
+          "type": "(value: string) => void",
+          "optional": true
+        },
+        {
+          "name": "tabs",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Every surface as a tab in a row instead of the dropdown (a FoldRow decides by the room)."
+        },
+        {
+          "name": "big",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "The tabs' size: the big one with room, the small one on a phone (the views' size beside it)."
+        },
+        {
+          "name": "probe",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Draw the dropdown's trigger as a plain span (a FoldRow's hidden probe measures it; no menu)."
+        },
+        {
+          "name": "ink",
+          "kind": "string",
+          "optional": true,
+          "doc": "The tabs' underline colour."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    "SurfaceTitleRow": {
+      "name": "SurfaceTitleRow",
+      "subpath": "plantasia.space-design/react/timeline",
+      "module": "react/timeline/components/surface-title.tsx",
+      "slot": null,
+      "description": "The surfaces' title row on its own, above a surface that does not draw it in its first row.",
+      "props": [
+        {
+          "name": "surfaces",
+          "kind": "other",
+          "type": "SurfacePick",
+          "optional": false
+        },
+        {
+          "name": "caption",
+          "kind": "string",
+          "optional": true,
+          "doc": "What the surface is editing, centred in the row (SurfaceCaption)."
+        },
+        {
+          "name": "captionIcon",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The caption's icon in place of its dot (the body's glyph), 14 px."
+        },
+        {
+          "name": "start",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's controls in the row's left corner (the module's power, then its action), never folded."
+        },
+        {
+          "name": "end",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The host's controls at the row's right end, never folded."
+        },
+        {
+          "name": "ink",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "slot",
+          "kind": "string",
+          "optional": true,
+          "doc": "The row's data-slot."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
     "SwatchRow": {
       "name": "SwatchRow",
       "subpath": "plantasia.space-design/react",
@@ -6412,8 +17661,8 @@ export const componentManifest = {
         {
           "name": "direction",
           "options": [
-            "left",
             "right",
+            "left",
             "up",
             "down"
           ],
@@ -6563,6 +17812,86 @@ export const componentManifest = {
         }
       ]
     },
+    "SystemDiagram": {
+      "name": "SystemDiagram",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/routing-diagram.tsx",
+      "slot": "routing-system-port",
+      "description": "Every body in one view, fitted to its box: the source at the left and the main body at the right, full height; the aux body between them, a little shorter. The source's output splits into a send to the aux body and a dry path under it; the return and the dry path sum into the main body. With `sends`, each leaves from its own ring and enters its own aux ring. Pressing a body opens it.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "source",
+          "kind": "other",
+          "type": "RoutingBody",
+          "optional": false
+        },
+        {
+          "name": "aux",
+          "kind": "other",
+          "type": "RoutingBody",
+          "optional": false
+        },
+        {
+          "name": "main",
+          "kind": "other",
+          "type": "RoutingBody",
+          "optional": false
+        },
+        {
+          "name": "onOpen",
+          "kind": "other",
+          "type": "(role: RoutingBodyRole) => void",
+          "optional": true,
+          "doc": "Pressing a body."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<RoutingSystemLabels>",
+          "optional": true
+        },
+        {
+          "name": "width",
+          "kind": "number",
+          "optional": true,
+          "doc": "The box's size in px; the drawing fits it."
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "sends",
+          "kind": "other",
+          "type": "readonly RoutingSend[]",
+          "optional": true,
+          "doc": "Each send from a source part to an aux part, in place of the one send from the source's output: from the ring that sends it (its tab Pre or Post), up to a lane of its own, along to the aux part's entry, with its value at the dot where it drops in. The aux body has no shared input: each part is fed by its own sends."
+        },
+        {
+          "name": "sendsUnit",
+          "kind": "string",
+          "optional": true,
+          "doc": "The unit the sends' values share, written once beside the lanes so each value is just a number (\"dB\")."
+        }
+      ]
+    },
     "Table": {
       "name": "Table",
       "subpath": "plantasia.space-design/react",
@@ -6696,6 +18025,150 @@ export const componentManifest = {
         "kind": "primitive",
         "module": "@radix-ui/react-tabs"
       }
+    },
+    "TerminalLabel": {
+      "name": "TerminalLabel",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/plant-loader.tsx",
+      "slot": "terminal-label",
+      "description": "The loader's words, as an old-machine terminal: typed in, with a block cursor that keeps blinking while it waits. In the title font. Screen readers get the whole line.",
+      "props": [
+        {
+          "name": "text",
+          "kind": "string",
+          "optional": false,
+          "doc": "The line to show. A new line deletes back to what it shares with the last one, then types the rest."
+        }
+      ]
+    },
+    "Textarea": {
+      "name": "Textarea",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/textarea.tsx",
+      "slot": "textarea",
+      "description": "Textarea component for capturing several lines of text. Renders a styled textarea element in the same tokens and states as `Input`. It grows by its bottom edge only. `rows` sets its starting height, never under four rem: pass `min-h-0` for a field of one or two lines. @param {Object} props - Component props @param {string} [props.className] - Additional CSS classes @returns {JSX.Element} The textarea component @example // Basic text area <Textarea rows={4} placeholder=\"Tell us more\" /> @example // With a length limit and a custom class <Textarea rows={3} maxLength={500} className=\"max-w-sm\" />",
+      "forwardsTo": {
+        "target": "textarea",
+        "kind": "element"
+      }
+    },
+    "ThemeSwatches": {
+      "name": "ThemeSwatches",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/theme-tile.tsx",
+      "slot": "theme-swatches",
+      "description": "A theme's three colours as a strip of equal swatches, `height` px tall (for a tile, or a menu row).",
+      "props": [
+        {
+          "name": "colors",
+          "kind": "other",
+          "type": "readonly [string, string, string]",
+          "optional": false
+        },
+        {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true
+        }
+      ]
+    },
+    "ThemeTile": {
+      "name": "ThemeTile",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/theme-tile.tsx",
+      "slot": "theme-tile",
+      "props": [
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The theme's name."
+        },
+        {
+          "name": "selected",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Picked (or, as a menu's trigger, the one in use): the accent frame. Default true."
+        },
+        {
+          "name": "colors",
+          "kind": "other",
+          "type": "readonly [string, string, string]",
+          "optional": false,
+          "doc": "The theme's three colours, in order: primary, secondary, accent C. Any CSS colour."
+        },
+        {
+          "name": "titleFont",
+          "kind": "string",
+          "optional": true,
+          "doc": "Its title and body faces, as CSS font-family lists."
+        },
+        {
+          "name": "bodyFont",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "TieChip": {
+      "name": "TieChip",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/module-tile.tsx",
+      "slot": "tie-chip",
+      "description": "A module header's chip for a setting shared across places (tied) or kept by this one (untied). It says the state in words; a press toggles it.",
+      "props": [
+        {
+          "name": "tied",
+          "kind": "boolean",
+          "optional": false,
+          "doc": "Shared (tied) or the module's own (untied): amber, so the own state reads at a glance."
+        },
+        {
+          "name": "tiedLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "What each state says (defaults \"Tied · all bodies\" and \"Untied · own look\")."
+        },
+        {
+          "name": "untiedLabel",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "onToggle",
+          "kind": "other",
+          "type": "() => void",
+          "optional": true,
+          "doc": "The chip was pressed: tie or untie is the host's job (and asking first, when it loses something)."
+        },
+        {
+          "name": "title",
+          "kind": "string",
+          "optional": true,
+          "doc": "Its tooltip: what a press does now."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
     },
     "TimeReadout": {
       "name": "TimeReadout",
@@ -6907,6 +18380,16 @@ export const componentManifest = {
           ],
           "optional": true,
           "default": "default"
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`. See `ContentFit`."
         }
       ],
       "forwardsTo": {
@@ -6941,6 +18424,17 @@ export const componentManifest = {
           ],
           "optional": true,
           "default": "default"
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "wrap",
+            "shrink",
+            "scroll"
+          ],
+          "optional": true,
+          "doc": "What the group does when its items don't fit: `nowrap` (default), `wrap` or `scroll`. See `GroupFit`."
         }
       ],
       "forwardsTo": {
@@ -6975,6 +18469,16 @@ export const componentManifest = {
           ],
           "optional": true,
           "default": "default"
+        },
+        {
+          "name": "fit",
+          "options": [
+            "nowrap",
+            "truncate",
+            "wrap"
+          ],
+          "optional": true,
+          "doc": "What the label does when it is wider than the room it has. Default `nowrap`. See `ContentFit`."
         }
       ],
       "forwardsTo": {
@@ -7064,6 +18568,149 @@ export const componentManifest = {
         "kind": "primitive",
         "module": "@radix-ui/react-tooltip"
       }
+    },
+    "TrackEntityCard": {
+      "name": "TrackEntityCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-view-card.tsx",
+      "slot": null,
+      "props": [
+        {
+          "name": "realm",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The Orbiter playing the audio in the card (the site's realm), above the cover."
+        },
+        {
+          "name": "cover",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The cover block, its own spacing included (`EntityCover` where the app has no framing of its own)."
+        },
+        {
+          "name": "stats",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "artists",
+          "kind": "other",
+          "type": "{ label: string; people: EntityCardPerson[]; }",
+          "optional": false,
+          "doc": "Who made it: the heading (\"Artist\", \"Artists\") and each artist."
+        },
+        {
+          "name": "versions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The version browser, when the audio has more than one: under the artists while folded, under the date in the details."
+        },
+        {
+          "name": "owner",
+          "kind": "other",
+          "type": "{ label: string; avatar: ReactNode; name: ReactNode; handle?: string | null | undefined; }",
+          "optional": true
+        },
+        {
+          "name": "description",
+          "kind": "other",
+          "type": "{ label: string; content: ReactNode; }",
+          "optional": true
+        },
+        {
+          "name": "credits",
+          "kind": "other",
+          "type": "{ label: string; text: string; }",
+          "optional": true
+        },
+        {
+          "name": "createdOn",
+          "kind": "other",
+          "type": "{ label: string; value: ReactNode; }",
+          "optional": true
+        },
+        {
+          "name": "related",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Its World and Orbiter: their mini cards, laid out side by side on a wide screen."
+        },
+        {
+          "name": "badges",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The site's own labels (kind, audience, licence), before the flask."
+        },
+        {
+          "name": "load",
+          "kind": "other",
+          "type": "EntityCardLoad",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Rows under the labels (archived, scheduled)."
+        },
+        {
+          "name": "fold",
+          "kind": "other",
+          "type": "EntityCardFold",
+          "optional": true,
+          "doc": "The details' fold (a chevron at the foot). Without one the details are always open."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "after",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Rendered last, inside the card (an app's dialogs)."
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The entity's name."
+        },
+        {
+          "name": "official",
+          "kind": "string",
+          "optional": true,
+          "doc": "The official mark's label, when the release is official."
+        },
+        {
+          "name": "renderTitle",
+          "kind": "other",
+          "type": "(title: ReactNode) => ReactNode",
+          "optional": true,
+          "doc": "Wraps the title (official mark + name), e.g. in the app's link to the entity's page."
+        },
+        {
+          "name": "leftActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "rightActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
     },
     "TrackGroup": {
       "name": "TrackGroup",
@@ -7200,6 +18847,74 @@ export const componentManifest = {
         }
       ]
     },
+    "TrackTypeBadge": {
+      "name": "TrackTypeBadge",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-badges.tsx",
+      "slot": null,
+      "description": "What kind of audio it is (Music, Spoken word, Soundscape, Other). `label` is the translated word.",
+      "props": [
+        {
+          "name": "type",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "TrackVersionSelector": {
+      "name": "TrackVersionSelector",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-badges.tsx",
+      "slot": null,
+      "description": "A card's own, read-only version browser: choosing a version re-feeds only the card that owns it — no rollback, the latest release is always the default.",
+      "props": [
+        {
+          "name": "versions",
+          "kind": "other",
+          "type": "TrackVersionRow[]",
+          "optional": false
+        },
+        {
+          "name": "latestVersion",
+          "kind": "number",
+          "optional": false,
+          "doc": "The live/default version — always the latest release."
+        },
+        {
+          "name": "shownVersion",
+          "kind": "number",
+          "optional": false,
+          "doc": "Which version's snapshot the card is showing."
+        },
+        {
+          "name": "onSelect",
+          "kind": "other",
+          "type": "(version: number) => void",
+          "optional": false
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "TrackVersionSelectorLabels",
+          "optional": false
+        }
+      ]
+    },
     "TransportBar": {
       "name": "TransportBar",
       "subpath": "plantasia.space-design/react/timeline",
@@ -7292,6 +19007,113 @@ export const componentManifest = {
         }
       ]
     },
+    "TutorialOffer": {
+      "name": "TutorialOffer",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/tutorial-offer.tsx",
+      "slot": null,
+      "props": [
+        {
+          "name": "open",
+          "kind": "boolean",
+          "optional": false
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "TutorialOfferLabels",
+          "optional": false
+        },
+        {
+          "name": "onStart",
+          "kind": "other",
+          "type": "() => void",
+          "optional": false,
+          "doc": "Start pressed. The dialog closes."
+        },
+        {
+          "name": "onDecline",
+          "kind": "other",
+          "type": "(never: boolean) => void",
+          "optional": false,
+          "doc": "Closed without Start. `never`: the \"don't show this tutorial again\" box was ticked."
+        }
+      ]
+    },
+    "TutorialRunner": {
+      "name": "TutorialRunner",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/tutorial-runner.tsx",
+      "slot": "tutorial-card",
+      "props": [
+        {
+          "name": "tutorial",
+          "kind": "other",
+          "type": "Tutorial",
+          "optional": false
+        },
+        {
+          "name": "initialStep",
+          "kind": "number",
+          "optional": true,
+          "doc": "Saved step to resume at. A hidden step resumes at the next shown one. Default 1."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "TutorialRunnerLabels",
+          "optional": false
+        },
+        {
+          "name": "onStep",
+          "kind": "other",
+          "type": "(step: number) => void",
+          "optional": true,
+          "doc": "Called on start and every time the step changes."
+        },
+        {
+          "name": "onFinish",
+          "kind": "other",
+          "type": "(step: number) => void",
+          "optional": true,
+          "doc": "The last shown step was completed."
+        },
+        {
+          "name": "onSkip",
+          "kind": "other",
+          "type": "(step: number) => void",
+          "optional": true,
+          "doc": "\"Skip tutorial\": never suggest it again."
+        },
+        {
+          "name": "onClose",
+          "kind": "other",
+          "type": "(step: number) => void",
+          "optional": true,
+          "doc": "The close button (or Escape): the card became the pill; the step is kept."
+        },
+        {
+          "name": "onReopen",
+          "kind": "other",
+          "type": "(step: number) => void",
+          "optional": true,
+          "doc": "The pill was pressed: the card is back."
+        },
+        {
+          "name": "container",
+          "kind": "other",
+          "type": "HTMLElement",
+          "optional": true,
+          "doc": "Portal container (a themed scope); defaults to `document.body`."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true,
+          "doc": "Extra classes for the card."
+        }
+      ]
+    },
     "TwoCornerCard": {
       "name": "TwoCornerCard",
       "subpath": "plantasia.space-design/react",
@@ -7313,8 +19135,8 @@ export const componentManifest = {
         {
           "name": "side",
           "options": [
-            "left",
-            "right"
+            "right",
+            "left"
           ],
           "optional": true,
           "doc": "Which side to render the bracket on. Defaults to 'left'"
@@ -7422,6 +19244,170 @@ export const componentManifest = {
           "kind": "boolean",
           "optional": true,
           "doc": "If false, hide the horizontal corner caps and keep only the vertical stroke."
+        }
+      ]
+    },
+    "UpsellCard": {
+      "name": "UpsellCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/upsell-card.tsx",
+      "slot": "upsell-card",
+      "description": "A plan invitation. Presentation only: the host supplies words and destination.",
+      "props": [
+        {
+          "name": "title",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "href",
+          "kind": "string",
+          "optional": false
+        },
+        {
+          "name": "linkLabel",
+          "kind": "string",
+          "optional": false
+        }
+      ]
+    },
+    "UserCard": {
+      "name": "UserCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/user-card/user-card.tsx",
+      "slot": "user-card",
+      "props": [
+        {
+          "name": "user",
+          "kind": "other",
+          "type": "Partial<UserCardUser>",
+          "optional": true,
+          "doc": "Whatever is known about the person. Partial on purpose — a card renders from a name alone."
+        },
+        {
+          "name": "loading",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Show skeletons in place of the stats and bio."
+        },
+        {
+          "name": "href",
+          "kind": "string",
+          "optional": true,
+          "doc": "Profile URL. Omit to render the card without making it a link."
+        },
+        {
+          "name": "linkAs",
+          "kind": "other",
+          "type": "ElementType<any, keyof IntrinsicElements>",
+          "optional": true,
+          "doc": "What to link WITH. A framework's client-side Link (root passes `next/link`), or the default plain anchor. The library must not depend on any router."
+        },
+        {
+          "name": "linkProps",
+          "kind": "other",
+          "type": "Record<string, unknown>",
+          "optional": true,
+          "doc": "Extra props for the link element (e.g. `prefetch={false}`, `target`)."
+        },
+        {
+          "name": "action",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "App-owned action, in practice a follow button. The library has no opinion on following."
+        },
+        {
+          "name": "renderBio",
+          "kind": "other",
+          "type": "(bio: string) => ReactNode",
+          "optional": true,
+          "doc": "Bio renderer, for apps that support inline markdown. Defaults to plain text."
+        },
+        {
+          "name": "labels",
+          "kind": "other",
+          "type": "Partial<UserCardLabels>",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        }
+      ]
+    },
+    "UserCardPreview": {
+      "name": "UserCardPreview",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/user-card/user-card-preview.tsx",
+      "slot": "user-card-preview",
+      "props": [
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The thing you hover or stand the info button next to — usually the person's name."
+        },
+        {
+          "name": "card",
+          "kind": "other",
+          "type": "ReactNode | ((open: boolean) => ReactNode)",
+          "optional": false,
+          "doc": "The card. As a function it receives whether the preview is open, for lazy fetching."
+        },
+        {
+          "name": "label",
+          "kind": "string",
+          "optional": false,
+          "doc": "The person's name. Titles the dialog, and names the trigger when `triggerLabel` is absent."
+        },
+        {
+          "name": "triggerLabel",
+          "kind": "string",
+          "optional": true,
+          "doc": "Accessible name for the touch trigger. A button announced as just \"Alice, button\" does not say what pressing it DOES — pass something like \"Preview Alice\", localised by the consumer (the library holds no copy of its own)."
+        },
+        {
+          "name": "showTouchTrigger",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Render the inline info button on touch devices."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Skip the preview entirely and render the trigger alone."
+        },
+        {
+          "name": "openDelay",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "closeDelay",
+          "kind": "number",
+          "optional": true
+        },
+        {
+          "name": "contentClassName",
+          "kind": "string",
+          "optional": true,
+          "doc": "Class for the portalled surface (hover content and dialog alike). Apps that portal into their own theme need this — without it a portalled card resolves its tokens against the host document and can come out unreadable."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
         }
       ]
     },
@@ -7586,6 +19572,13 @@ export const componentManifest = {
           "doc": "Extra classes for the value box (defaults to a compact fixed-width readout)."
         },
         {
+          "name": "trackColors",
+          "kind": "other",
+          "type": "readonly string[]",
+          "optional": true,
+          "doc": "Paint the slider's whole track with these colours (a temperature or hue strip): see Slider."
+        },
+        {
           "name": "readOnly",
           "kind": "boolean",
           "optional": true,
@@ -7658,15 +19651,15 @@ export const componentManifest = {
           "doc": "A non-audio lane toggle (visibility/bypass) with a kind-appropriate icon — use INSTEAD of `muted`/`onMuteToggle` for visual/world/automation lanes (a speaker on an image lane is wrong). Ignored when `onMuteToggle` is set (audio mute wins). The lane dims when `!toggle.active`."
         },
         {
+          "name": "height",
+          "kind": "number",
+          "optional": true
+        },
+        {
           "name": "muted",
           "kind": "boolean",
           "optional": true,
           "doc": "When provided, render an audio MUTE toggle (speaker) in the gutter; `muted` dims the lane."
-        },
-        {
-          "name": "height",
-          "kind": "number",
-          "optional": true
         },
         {
           "name": "clips",
@@ -7799,7 +19792,7 @@ export const componentManifest = {
           "name": "previewCount",
           "kind": "number",
           "optional": true,
-          "doc": "Max number of cards shown per group (e.g. 4 or 8). Defaults to 8."
+          "doc": "How many cards to show before a \"show more\" appears (e.g. 4 or 8). Defaults to 8. It is a fold, never a limit — everything `search` returns stays reachable, because an entity the user cannot get to may as well not exist."
         },
         {
           "name": "labels",
@@ -7900,7 +19893,7 @@ export const componentManifest = {
           "name": "previewCount",
           "kind": "number",
           "optional": true,
-          "doc": "Max number of cards shown per group (e.g. 4 or 8). Defaults to 8."
+          "doc": "How many cards to show before a \"show more\" appears (e.g. 4 or 8). Defaults to 8. It is a fold, never a limit — everything `search` returns stays reachable, because an entity the user cannot get to may as well not exist."
         },
         {
           "name": "labels",
@@ -7977,6 +19970,210 @@ export const componentManifest = {
           "kind": "string",
           "optional": true,
           "doc": "Canvas only: an explicit fill colour (any CSS colour). The svg renderer follows `fill-*` live, but a canvas paints a baked colour — so pass the resolved token (e.g. the orbiter's Color A) here and the canvas re-paints whenever it changes (theme rotation). Omitted → resolved from `currentColor` once per draw (fine for a static palette, but won't follow a live theme swap on its own)."
+        }
+      ]
+    },
+    "WorldEntityCard": {
+      "name": "WorldEntityCard",
+      "subpath": "plantasia.space-design/react",
+      "module": "react/entity-view-card/entity-view-card.tsx",
+      "slot": null,
+      "props": [
+        {
+          "name": "stage",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": false,
+          "doc": "The World itself (the site's realm, or its cover), its own spacing included."
+        },
+        {
+          "name": "stats",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "owner",
+          "kind": "other",
+          "type": "{ avatar: ReactNode; name?: ReactNode; }",
+          "optional": true
+        },
+        {
+          "name": "scientificName",
+          "kind": "other",
+          "type": "{ label: string; value: string; }",
+          "optional": true
+        },
+        {
+          "name": "createdOn",
+          "kind": "other",
+          "type": "{ label: string; value: string; }",
+          "optional": true
+        },
+        {
+          "name": "introduction",
+          "kind": "other",
+          "type": "{ heading: string; text: string; }",
+          "optional": true
+        },
+        {
+          "name": "details",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "More details (the site's World media and its elemental balance)."
+        },
+        {
+          "name": "detailsStyle",
+          "kind": "other",
+          "type": "CSSProperties",
+          "optional": true,
+          "doc": "The details' own open and close timing."
+        },
+        {
+          "name": "badges",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "The site's own labels (audience, archived, role), their own spacing included."
+        },
+        {
+          "name": "children",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Between the owner and the details (the site's hidden image preloads)."
+        },
+        {
+          "name": "fold",
+          "kind": "other",
+          "type": "EntityCardFold",
+          "optional": true,
+          "doc": "The details' fold (a chevron at the foot). Without one the details are always open."
+        },
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "after",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true,
+          "doc": "Rendered last, inside the card (an app's dialogs)."
+        },
+        {
+          "name": "name",
+          "kind": "string",
+          "optional": false,
+          "doc": "The entity's name."
+        },
+        {
+          "name": "official",
+          "kind": "string",
+          "optional": true,
+          "doc": "The official mark's label, when the release is official."
+        },
+        {
+          "name": "renderTitle",
+          "kind": "other",
+          "type": "(title: ReactNode) => ReactNode",
+          "optional": true,
+          "doc": "Wraps the title (official mark + name), e.g. in the app's link to the entity's page."
+        },
+        {
+          "name": "leftActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "rightActions",
+          "kind": "other",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ]
+    },
+    "XYZPad": {
+      "name": "XYZPad",
+      "subpath": "plantasia.space-design/react/module-components",
+      "module": "react/module-components/xyz-pad.tsx",
+      "slot": "xyz-pad",
+      "description": "A square X / Y pad with a Z strip under it: the point is a circle (bigger for a higher Z) on a faint crosshair, with a short trail of where it was. A drag on the pad moves X and Y, a drag on the strip moves Z; the readouts under each name the values. The pad fills its parent's width.",
+      "props": [
+        {
+          "name": "className",
+          "kind": "string",
+          "optional": true
+        },
+        {
+          "name": "x",
+          "kind": "number",
+          "optional": false,
+          "doc": "Where the point is, −1 … 1 on each axis (0, the centre, at rest)."
+        },
+        {
+          "name": "y",
+          "kind": "number",
+          "optional": false
+        },
+        {
+          "name": "z",
+          "kind": "number",
+          "optional": false
+        },
+        {
+          "name": "trail",
+          "kind": "other",
+          "type": "readonly (readonly [number, number])[]",
+          "optional": true,
+          "doc": "Where the point was, oldest first, −1 … 1: drawn as a fading trail."
+        },
+        {
+          "name": "onChange",
+          "kind": "other",
+          "type": "(x: number, y: number) => void",
+          "optional": true,
+          "doc": "While a drag moves the point, and once it is let go."
+        },
+        {
+          "name": "onCommit",
+          "kind": "other",
+          "type": "(x: number, y: number) => void",
+          "optional": true
+        },
+        {
+          "name": "onZChange",
+          "kind": "other",
+          "type": "(z: number) => void",
+          "optional": true,
+          "doc": "While the Z strip is dragged, and once it is let go."
+        },
+        {
+          "name": "onZCommit",
+          "kind": "other",
+          "type": "(z: number) => void",
+          "optional": true
+        },
+        {
+          "name": "zOff",
+          "kind": "boolean",
+          "optional": true,
+          "doc": "Z doesn't apply (a two-axis space): its strip dims and the point keeps one size."
+        },
+        {
+          "name": "disabled",
+          "kind": "boolean",
+          "optional": true
+        },
+        {
+          "name": "names",
+          "kind": "other",
+          "type": "{ x?: string | undefined; y?: string | undefined; z?: string | undefined; }",
+          "optional": true,
+          "doc": "The axes' names, for the readouts and the screen reader."
         }
       ]
     },
@@ -8128,6 +20325,10 @@ export const componentManifest = {
       "PaginationNext",
       "PaginationPrevious"
     ],
+    "react/entity-preview-row.tsx": [
+      "EntityPreviewRow",
+      "EntityThumb"
+    ],
     "react/visual-entity-picker.tsx": [
       "VisualEntityPicker",
       "VisualEntitySelector"
@@ -8164,6 +20365,55 @@ export const componentManifest = {
     "react/inspector-panel.tsx": [
       "InspectorPanel",
       "InspectorPanelContent"
+    ],
+    "react/score-header.tsx": [
+      "ScoreHeader",
+      "ScoreHeaderControl"
+    ],
+    "react/plant-loader.tsx": [
+      "PlantLoader",
+      "PlantLoaderOverlay",
+      "TerminalLabel"
+    ],
+    "react/orchidea-orbs.tsx": [
+      "BudOrb",
+      "StepOrb"
+    ],
+    "react/floating-dock.tsx": [
+      "FloatingDock",
+      "FloatingDockHome"
+    ],
+    "react/orchidea-chat/orchidea-chat.tsx": [
+      "OrchideaChat",
+      "OrchideaChatActions",
+      "OrchideaChatComposer",
+      "OrchideaChatConfirm",
+      "OrchideaChatConversation",
+      "OrchideaChatDivider",
+      "OrchideaChatFeed",
+      "OrchideaChatHeader",
+      "OrchideaChatLoading",
+      "OrchideaChatMessage",
+      "OrchideaChatNotice",
+      "OrchideaChatRating",
+      "OrchideaChatSteps",
+      "OrchideaChatSuggestions",
+      "OrchideaChatTitle",
+      "OrchideaChatWait"
+    ],
+    "react/credit-usage-card.tsx": [
+      "CreditDetailsDialog",
+      "CreditRing",
+      "CreditUsageCard"
+    ],
+    "react/choice-tiles.tsx": [
+      "ChoiceTile",
+      "ChoiceTiles"
+    ],
+    "react/licence.tsx": [
+      "LicenceCredits",
+      "LicenceGuidance",
+      "LicenceRights"
     ],
     "react/accordion.tsx": [
       "Accordion",
@@ -8210,6 +20460,7 @@ export const componentManifest = {
     "react/carousel.tsx": [
       "Carousel",
       "CarouselContent",
+      "CarouselDots",
       "CarouselItem",
       "CarouselNext",
       "CarouselPrevious"
@@ -8247,6 +20498,10 @@ export const componentManifest = {
       "DrawerPortal",
       "DrawerTitle",
       "DrawerTrigger"
+    ],
+    "react/bottom-dock.tsx": [
+      "BottomDock",
+      "BottomDockTrigger"
     ],
     "react/drawer-panels.tsx": [
       "DrawerPanel",
@@ -8358,6 +20613,33 @@ export const componentManifest = {
       "TooltipProvider",
       "TooltipTrigger"
     ],
+    "react/entity-view-card/entity-card-parts.tsx": [
+      "CardExpandFooter",
+      "EntityAvatar",
+      "EntityBadgeRow",
+      "EntityCardHeader",
+      "EntityHint",
+      "EntityStats",
+      "OrbiterPowerIcon"
+    ],
+    "react/entity-view-card/orbiter-architecture.tsx": [
+      "OrbiterArchitectureDetails",
+      "OrbiterPlaysBadge"
+    ],
+    "react/entity-view-card/entity-view-card.tsx": [
+      "EntityCardLoadFlask",
+      "EntityCover",
+      "OrbiterEntityCard",
+      "TrackEntityCard",
+      "WorldEntityCard"
+    ],
+    "react/entity-view-card/entity-badges.tsx": [
+      "AudienceBadge",
+      "EntityLabel",
+      "LicenseBadge",
+      "TrackTypeBadge",
+      "TrackVersionSelector"
+    ],
     "react/arrow/arrow-slider.tsx": [
       "SegmentSlider",
       "Slider"
@@ -8365,6 +20647,72 @@ export const componentManifest = {
     "react/arrow/arrow-switch.tsx": [
       "Switch",
       "SwitchGroup"
+    ],
+    "react/module-components/module-panel.tsx": [
+      "ModuleArmButton",
+      "ModuleControl",
+      "ModuleEnvelope",
+      "ModuleHeaderButton",
+      "ModuleKnob",
+      "ModuleOneBadge",
+      "ModuleOneIcon",
+      "ModulePad",
+      "ModulePanel",
+      "ModulePowerButton"
+    ],
+    "react/module-components/module-glyph.tsx": [
+      "ModuleControlOverlay",
+      "ModuleGlyph"
+    ],
+    "react/module-components/module-chain.tsx": [
+      "ModuleChain",
+      "ModuleChainAdd"
+    ],
+    "react/module-components/module-meter.tsx": [
+      "ModuleMeter",
+      "ModuleMidiMeter"
+    ],
+    "react/module-components/routing-diagram.tsx": [
+      "OrbitOverview",
+      "RoutingDiagram",
+      "RoutingPartCard",
+      "RoutingPreset",
+      "SystemDiagram"
+    ],
+    "react/module-components/pattern-pads.tsx": [
+      "PatternPad",
+      "PatternPads",
+      "PatternRing"
+    ],
+    "react/module-components/shift-button.tsx": [
+      "FlatButton",
+      "ShiftButton"
+    ],
+    "react/module-components/drum-sequencer.tsx": [
+      "DrumSequencerModule",
+      "DrumSequencerScreen",
+      "DrumSequencerSurface"
+    ],
+    "react/module-components/theme-tile.tsx": [
+      "ThemeSwatches",
+      "ThemeTile"
+    ],
+    "react/module-components/module-tile.tsx": [
+      "ModulePanelTile",
+      "TieChip"
+    ],
+    "react/module-components/loop-view.tsx": [
+      "DrumLoop",
+      "NoteLoop"
+    ],
+    "react/timeline/components/surface-title.tsx": [
+      "SurfaceCaption",
+      "SurfaceTitle",
+      "SurfaceTitleRow"
+    ],
+    "react/timeline/components/automation-lane.tsx": [
+      "AutomationLane",
+      "AutomationShapeMenu"
     ]
   }
 } as unknown as ComponentManifest;

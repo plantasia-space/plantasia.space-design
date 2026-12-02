@@ -44,8 +44,22 @@ export function resolvePresetUid(
 export function getCatalogFonts(catalog: DesignThemeCatalog): DesignFontItem[] {
   return catalog.fontsByVersion[catalog.configVersion] ?? [];
 }
+/**
+ * The preset's style block for a mode.
+ *
+ * Asking for DARK never falls back to the light block. The old order
+ * (`styles[mode] ?? styles.light ?? styles.dark`) put LIGHT ahead of dark for every lookup, so a
+ * preset that defines only a light block answered a dark request with light values — and callers
+ * paint these as INLINE custom properties on the element, which outrank every class rule. That is
+ * how a page asking for dark ended up permanently white with no way to take it back off. Returning
+ * undefined instead leaves the stock tokens in place, and those now default to dark.
+ *
+ * Light keeps a cross-mode fallback: a light request landing on a dark-only preset is unusual, and
+ * dark is the safe direction to fail in.
+ */
 export function getStyle(preset: DesignThemePreset, mode: ThemeMode): DesignThemeStyle | undefined {
-  return preset.styles?.[mode] ?? preset.styles?.light ?? preset.styles?.dark;
+  if (mode === 'dark') return preset.styles?.dark;
+  return preset.styles?.light ?? preset.styles?.dark;
 }
 
 // Compose the 8-level box-shadow scale from a preset's shadow tokens (shadow-color/opacity/blur/
@@ -143,7 +157,7 @@ export function buildThemeVars(
 // ── brand ─────────────────────────────────────────────────────────────────────
 /**
  * Build :root CSS custom properties from the catalog's GLOBAL brand record — the brand primitives
- * (--xplorer-col-1/2) + entity accents (--ps-entity-*). Apps apply these once at :root (NOT per
+ * (--xplorer-col-1/2). The entity colours are per preset and come through buildThemeVars. Apps apply these once at :root (NOT per
  * preset); they sit beneath the per-theme semantic tokens. Returns {} when no brand is present.
  */
 export function buildBrandVars(brand?: Record<string, string>): Record<string, string> {
@@ -215,6 +229,55 @@ export function resolveThemeFonts(
   };
 }
 
+const FONT_KEYS = ['font-sans', 'font-serif', 'font-mono', 'font-title'] as const;
+
+/**
+ * The four font CSS vars exactly as the preset's style declares them for `mode` (the other mode's
+ * value when this one leaves a key out). These are the dashboard's Typography fields, written
+ * straight through — the only place an app gets its font families from.
+ */
+export function buildFontVars(preset: DesignThemePreset, mode: ThemeMode): Record<string, string> {
+  const style = getStyle(preset, mode);
+  const otherStyle = mode === 'light' ? preset.styles?.dark : preset.styles?.light;
+  const vars: Record<string, string> = {};
+  for (const key of FONT_KEYS) {
+    const value = style?.[key] ?? otherStyle?.[key];
+    if (value) vars[`--${key}`] = value;
+  }
+  return vars;
+}
+
+const cssDeclarations = (vars: Record<string, string>) =>
+  Object.entries(vars)
+    .map(([key, value]) => `${key}:${value.replace(/[<>{};]/g, '')};`)
+    .join('');
+
+/**
+ * The preset's fonts as one stylesheet: dark on `:root` (the resting mode) and light on
+ * `:root.light`. Apps put it in a `<style id="theme-fonts">` so it sits under any inline font a
+ * person picks, and switching mode needs no script.
+ */
+export function buildFontCss(preset: DesignThemePreset): string {
+  return `:root{${cssDeclarations(buildFontVars(preset, 'dark'))}}:root.light{${cssDeclarations(buildFontVars(preset, 'light'))}}`;
+}
+
+/**
+ * The CSS `font-family` a font picker renders a catalogue font's NAME in: `'<Name> Preview'`, a face
+ * holding only the glyphs of that name (declared by `styles/font-previews.css`), then the font's
+ * generic fallback. A picker can show every font in its own face for a couple of KB each instead of
+ * downloading every family; the full family still loads only once it is picked. For any other text,
+ * use the font's own `family`.
+ */
+export function fontPreviewFamily(family: string): string {
+  const [first = '', ...rest] = family.split(',').map((part) => part.trim());
+  const name = first.replace(/^['"]|['"]$/g, '');
+  const generic = rest.filter((part) => !/^['"]/.test(part)).join(', ') || 'sans-serif';
+  return `'${name} Preview', ${generic}`;
+}
+
+/** The id of the `<style>` element that holds `buildFontCss` output — one per document. */
+export const THEME_FONTS_STYLE_ID = 'theme-fonts';
+
 // ── top-level resolve ────────────────────────────────────────────────────────
 export type ResolvedTheme = {
   /** Matched preset, or null when the id is unknown. */
@@ -254,4 +317,36 @@ export function resolvePreset(
       : undefined;
 
   return { preset, vars, fonts };
+}
+
+/**
+ * A preset's three signature colours in a mode: its primary, secondary and ring. The colours a theme
+ * picker shows beside a theme's name (the design library's `ThemeSwatches`), and what an Orbiter's
+ * look paints with. A colour the preset does not set is undefined.
+ */
+export function presetColors(
+  preset: DesignThemePreset,
+  mode: ThemeMode
+): { primary?: string; secondary?: string; highlight?: string } {
+  const style = (getStyle(preset, mode) ?? {}) as Record<string, unknown>;
+  const read = (key: string) => {
+    const value = style[key];
+    return typeof value === 'string' ? value : undefined;
+  };
+  return { primary: read('primary'), secondary: read('secondary'), highlight: read('highlight') };
+}
+
+/**
+ * The three colours a look's theme reference (`"<preset>::<light|dark>"`, as an Orbiter's look
+ * keeps it) resolves to: its {@link presetColors}. An unknown preset falls back to the default one,
+ * then to the catalog's first.
+ */
+export function themeRefColors(
+  catalog: DesignThemeCatalog,
+  ref: string | undefined
+): { primary?: string; secondary?: string; highlight?: string } {
+  const [presetId, variant] = typeof ref === 'string' ? ref.split('::') : [];
+  const preset =
+    (presetId && getPreset(catalog, presetId)) || getPreset(catalog, DEFAULT_THEME_PRESET_ID) || catalog.presets[0];
+  return preset ? presetColors(preset, variant === 'light' ? 'light' : 'dark') : {};
 }

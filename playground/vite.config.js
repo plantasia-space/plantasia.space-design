@@ -45,7 +45,9 @@ export default {
     // `$`-anchored regex so they match ONLY the exact specifier (not its subpaths).
     alias: [
       { find: 'plantasia.space-design/react/timeline', replacement: path.join(wt, 'src/react/timeline/index.ts') },
+      { find: 'plantasia.space-design/react/module-components', replacement: path.join(wt, 'src/react/module-components/index.ts') },
       { find: /^plantasia\.space-design\/react$/, replacement: path.join(wt, 'src/react/index.ts') },
+      { find: /^plantasia\.space-design\/loaders$/, replacement: path.join(wt, 'src/loaders/index.ts') },
       { find: 'entangled-worlds-orbiters-shared/clock/musical', replacement: path.join(clockDist, 'musical.js') },
       { find: 'entangled-worlds-orbiters-shared/clock/sync', replacement: path.join(clockDist, 'sync.js') },
       { find: 'entangled-worlds-orbiters-shared/clock/curves', replacement: path.join(clockDist, 'curves.js') },
@@ -55,6 +57,9 @@ export default {
   },
   server: {
     port: 3007,
+    // The lib's fonts come from ../src/styles/fonts, outside the playground folder; node_modules is
+    // a symlink to the primary checkout's, where Vite's own client lives.
+    fs: { allow: [wt, fs.realpathSync(path.join(__dirname, 'node_modules'))] },
     host: hasCerts ? 'local.plantasia.space' : 'localhost',
     https: hasCerts ? { key: fs.readFileSync(certKey), cert: fs.readFileSync(certPem) } : undefined,
     // No API proxy needed: the theme panel resolves presets/fonts from the package's baked catalog

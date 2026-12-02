@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { entityColor, type FrameEntity } from "./four-corner-card"
+import { entityColor, muteCornerColor, type FrameEntity } from "./four-corner-card"
 
 // Borderless bracket: elevation must follow the LINES, not the bounding box (a box-shadow would
 // paint a phantom rectangle). We drop-shadow the overlay so the shadow is shaped like the bracket.
@@ -77,8 +77,10 @@ const TwoCornerCard = React.forwardRef<HTMLDivElement, Props>(function TwoCorner
   anchorBottom,
   showCaps = true,
 }: Props, ref) {
-  // Explicit color wins, else the entity accent (if given), else the neutral border token.
-  const strokeColor = color ?? entityColor(entity) ?? "var(--color-border)"
+  // Explicit color wins, else the entity accent (if given), else the neutral border token — then
+  // diluted to the same corner strength the four-corner card uses, so the two brackets read as the
+  // same quiet family in both themes rather than as a hard rule down the side.
+  const strokeColor = muteCornerColor(color ?? entityColor(entity) ?? "var(--color-border)")
   const isLeft = side === "left"
   const verticalClass = isLeft ? "border-solid left-0" : "border-solid right-0"
   const topCapClass = isLeft

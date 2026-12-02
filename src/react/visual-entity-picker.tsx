@@ -5,6 +5,7 @@ import { Loader2, Search } from 'lucide-react';
 
 import { cn } from './utils';
 import { Input } from './input';
+import { LoadMoreButton } from './load-more-button';
 import {
   Dialog,
   DialogContent,
@@ -50,6 +51,8 @@ export interface VisualEntitySelectorLabels {
   noResults?: string;
   /** The search request threw. */
   error?: string;
+  /** Reveals the entries beyond `previewCount`. Receives the hidden count. */
+  showMore?: (hiddenCount: number) => string;
 }
 
 /** Renders a single result card, wired for selection by the picker. */
@@ -70,7 +73,11 @@ export interface VisualEntityPickerProps<T extends { id: string }> {
   onSelect: (item: T) => void;
   /** Currently selected entity id, used to mark a card selected. */
   selectedId?: string | null;
-  /** Max number of cards shown per group (e.g. 4 or 8). Defaults to 8. */
+  /**
+   * How many cards to show before a "show more" appears (e.g. 4 or 8). Defaults
+   * to 8. It is a fold, never a limit — everything `search` returns stays
+   * reachable, because an entity the user cannot get to may as well not exist.
+   */
   previewCount?: number;
   labels?: VisualEntitySelectorLabels;
   className?: string;
@@ -142,6 +149,12 @@ export function VisualEntityPicker<T extends { id: string }>({
 
   const resolvedPreviewCount = Math.max(1, previewCount);
   const isSearching = debouncedQuery.trim().length > 0;
+  // Collapse again whenever the list underneath changes, so a new query starts
+  // folded instead of inheriting the previous one's expansion.
+  const [isExpanded, setIsExpanded] = React.useState(false);
+  React.useEffect(() => {
+    setIsExpanded(false);
+  }, [debouncedQuery]);
 
   // Debounce the typed query.
   React.useEffect(() => {
@@ -189,10 +202,14 @@ export function VisualEntityPicker<T extends { id: string }>({
     [onSelect]
   );
 
-  const items = (isSearching ? groups.results : groups.suggested).slice(
-    0,
-    resolvedPreviewCount
-  );
+  // `previewCount` folds the grid, it does not truncate it. Slicing with no
+  // affordance for the remainder is how an entity becomes unreachable: the
+  // create-clip picker showed 8 of 11 available worlds, and the only way to
+  // reach the other 3 was to guess a search term. Both lists fold,
+  // and both can be unfolded.
+  const source = isSearching ? groups.results : groups.suggested;
+  const items = isExpanded ? source : source.slice(0, resolvedPreviewCount);
+  const hiddenCount = source.length - items.length;
   const heading = isSearching
     ? labels?.resultsHeading ?? 'Results'
     : labels?.suggestedHeading ?? 'Suggestions';
@@ -263,6 +280,15 @@ export function VisualEntityPicker<T extends { id: string }>({
             ))}
           </div>
         )}
+
+        {hiddenCount > 0 && !showLoading && !showEmpty ? (
+          // The platform's shared reveal affordance, not a bordered form control.
+          <LoadMoreButton
+            className="mt-3"
+            label={labels?.showMore?.(hiddenCount) ?? `Show ${hiddenCount} more`}
+            onClick={() => setIsExpanded(true)}
+          />
+        ) : null}
       </div>
     </div>
   );

@@ -4,12 +4,28 @@ import * as React from "react"
 import { cn } from "../utils"
 import { type ArrowGateProps, type ArrowValueCallbacks, isInteractive } from "./types"
 import { LockOverlay, gateClasses } from "./arrow-overlay"
+import { chainHandlers, composeHandlers, acceptedSpan, localBox, resolveColors, stepOn, useCanvasPaint, useThemeVersion, useWheelHandler } from "./arrow-shared"
+import {
+  clockToCanvas,
+  knobArc,
+  knobOrigin,
+  knobRatio,
+  knobStepDots,
+  knobValue,
+  markZone,
+  normSweep,
+  ratioFromClockAngle,
+  snapOnTurn,
+  snapToDetent,
+  snapToMarks,
+  sweepStart,
+} from "./knob-geometry"
 
 type Tracking = "rel" | "abs"
 
-// Zero faces down (6 o'clock): WAC's knob canvas is CSS-rotated 90° (wac-knob.js),
-// which our canvas drawing reproduces by offsetting the needle/fill by +π/2.
-const ANGLE_OFFSET = Math.PI / 2
+// Zero faces down (6 o'clock), as on WAC's knob. All angles go through
+// knob-geometry (clock degrees, 180° = 6 o'clock) so a shorter sweep keeps its
+// gap centred at the bottom.
 
 export type KnobProps = {
   className?: string
@@ -18,16 +34,89 @@ export type KnobProps = {
   min?: number
   max?: number
   step?: number
+  /** Logarithmic mapping. Kept for existing callers; prefer `exponent`. */
   log?: boolean
+  /**
+   * Curve between the turn and the value: 1 is linear, above 1 spends more of
+   * the turn on low values (frequencies, times), below 1 on high ones.
+   * Ignored when `log` is set.
+   */
+  exponent?: number
+  /**
+   * A symmetric-log taper with this knee, in value units (a frequency shift: fine within ±10 Hz,
+   * kHz at the ends). The detent, the marks' zone, the wheel and the keys then measure along the
+   * turn (`detent` 0.02 is 2 % of the turn, not of the range). Wins over `log` and `exponent`.
+   */
+  knee?: number
+  /**
+   * Draw the compass rose. On by default — the navigation knob. Module knobs
+   * turn it off and get a soft background disc instead.
+   */
+  rose?: boolean
+  /**
+   * Degrees of travel. 360 (a full turn from 6 o'clock) by default; a smaller
+   * value leaves a gap centred at the bottom and draws a thin track over the
+   * usable arc.
+   */
+  sweep?: number
+  /**
+   * Where the fill starts: the zero end, or the centre for values that go both ways. The centre
+   * sits on 0 when the range crosses it (e.g. −24…+12 dB), otherwise on the middle.
+   */
+  origin?: "start" | "center"
+  /** Overrides where a centre origin sits, in value units. Also the detent's snap target. */
+  originValue?: number
+  /**
+   * Snap zone around the origin. A value this close to the origin — as a
+   * fraction of the distance from the origin to the end of travel — becomes
+   * exactly the origin, so a sweep through it always lands on the neutral value.
+   * 0 (the default) turns it off.
+   */
+  detent?: number
+  /**
+   * A mapped range to show on the track ring, in value units — for example the part of the travel
+   * an automation axis drives. [from, to] is one arc. [min, rest, max] is one arc over all three
+   * values, with a tick at min and at max: a mapping that moves both ways from where it rests.
+   * Display only.
+   */
+  mappedRange?: readonly [number, number] | readonly [number, number, number] | null
+  /**
+   * Ticks on the rim at these values (a normal speed, a stop). With a `detent`, a value within
+   * `detent` × half the range of a tick lands exactly on it (half the turn with a `knee`).
+   */
+  marks?: readonly number[] | null
+  /**
+   * The only values accepted right now, [lo, hi], inside min…max: a value outside is held at the
+   * nearest end. The refused parts of the track are drawn dashed. The value itself is left alone
+   * until it next changes.
+   */
+  limit?: readonly [number, number] | null
+  /**
+   * Draw one dot per step position around the dial, lit up to the value.
+   * Snapping itself comes from `step`. No dots above `stepsMax` positions.
+   */
+  steps?: boolean
+  /** The most step positions drawn as dots (default 32). */
+  stepsMax?: number
+  /**
+   * A rule every value lands on after the step and the detent (semitone ratios, say). A key or wheel
+   * step that would land back where it started carries on to the next value the rule gives.
+   */
+  snap?: (value: number) => number
+  /** Optional name per step position for the readout, e.g. ["1/4", "1/8"]. */
+  stepLabels?: string[]
   /**
    * Semicolon-separated colors for the knob visuals. Accepts any CSS color,
    * including theme tokens via `var(--token)` (resolved live, re-resolves on
-   * theme change). Index mapping (five positions):
+   * theme change). Plain colour values only — the canvas can't paint oklch.
+   * Index mapping (five positions):
    * 0: needle + fill color
-   * 1: compass-rose outline color
-   * 2: background circle fill color (use 'transparent' to disable)
-   * 3: reserved (unused)
-   * 4: reserved (unused)
+   * 1: compass-rose outline color (also the sweep track)
+   * 2: background circle fill color (use 'transparent' to disable; with
+   *    `rose={false}` a transparent slot falls back to a soft disc)
+   * 3: lit step dot
+   * 4: unlit step dot
+   * 5: rim marks and the dashed limit (default: the track colour)
    * Defaults to theme tokens: needle = --primary, rose = --input.
    */
   colors?: string
@@ -53,6 +142,20 @@ export function Knob({
   max = 100,
   step = 1,
   log = false,
+  exponent = 1,
+  knee,
+  rose = true,
+  sweep = 360,
+  origin = "start",
+  originValue,
+  detent = 0,
+  mappedRange = null,
+  marks = null,
+  limit = null,
+  steps = false,
+  stepsMax,
+  snap,
+  stepLabels,
   colors = "var(--primary);var(--input);transparent;var(--primary);var(--input)",
   sensitivity = 0.8,
   tracking = "rel",
@@ -69,6 +172,10 @@ export function Knob({
   format,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  onPointerDown: onPointerDownProp,
+  onKeyDown: onKeyDownProp,
+  onMouseEnter: onMouseEnterProp,
+  onMouseLeave: onMouseLeaveProp,
   ...rest
 }: KnobProps) {
   const interactive = isInteractive({ readOnly, disabled, locked })
@@ -83,8 +190,8 @@ export function Knob({
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null)
   const ctxRef = React.useRef<CanvasRenderingContext2D | null>(null)
 
-  // Bump to trigger color recompute on theme changes
-  const [themeVersion, setThemeVersion] = React.useState(0)
+  // Moves on theme changes, so the colours are resolved again
+  const themeVersion = useThemeVersion()
 
   const isControlled = value !== undefined
   const [internalValue, setInternalValue] = React.useState<number>(() => {
@@ -121,48 +228,22 @@ export function Knob({
     radius: 0,
   })
 
-  // Watch for theme toggles (.dark class) and system scheme changes
-  React.useEffect(() => {
-    if (typeof window === "undefined") return
-    const el = document.documentElement
-    const mo = new MutationObserver(muts => {
-      for (const m of muts) {
-        if (m.type === "attributes" && m.attributeName === "class") {
-          setThemeVersion(v => v + 1)
-          break
-        }
-      }
-    })
-    mo.observe(el, { attributes: true, attributeFilter: ["class"] })
-
-    const mql = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)")
-    const onMql = () => setThemeVersion(v => v + 1)
-    mql?.addEventListener?.("change", onMql)
-
-    return () => {
-      mo.disconnect()
-      mql?.removeEventListener?.("change", onMql)
-    }
-  }, [])
-
   // Parse colors (supports CSS var(...), nested vars, and converts to computed color)
   const coltab = React.useMemo(() => {
     const parts = colors.split(";").map(s => s.trim())
     while (parts.length < 5) parts.push("#000")
+    if (parts.length < 6) parts.push(parts[1])
     if (typeof window === "undefined") return parts
-    const anchor = scopeEl ?? document.body
-    const resolveColor = (c: string) => {
-      const tmp = document.createElement("span")
-      tmp.style.color = c
-      anchor.appendChild(tmp)
-      const out = getComputedStyle(tmp).color || c
-      tmp.remove()
-      return out
-    }
-    return parts.map(resolveColor)
+    return resolveColors(parts, scopeEl ?? document.body)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [colors, themeVersion, scopeEl])
 
-  const clamp = (v: number) => Math.min(max, Math.max(min, v))
+  const clamp = (v: number) => {
+    const c = Math.min(max, Math.max(min, v))
+    return limit ? Math.min(Math.max(c, limit[0]), limit[1]) : c
+  }
+  // Every rule a value passes, in order; clamped again last, so a step or a mark never leaves the limit.
+  const land = (v: number) => clamp(applyRules(applyStep(clamp(v))))
 
   const applyStep = (v: number) => {
     if (!step || step <= 0) return v
@@ -171,24 +252,51 @@ export function Knob({
     return parseFloat(snapped.toFixed(Math.min(decimals, 6)))
   }
 
-  const ratioFromValue = (v: number) => {
-    if (log) {
-      const lo = Math.max(min, Number.EPSILON)
-      const hi = Math.max(max, lo + Number.EPSILON)
-      const vv = Math.max(v, lo)
-      return Math.log(vv / lo) / Math.log(hi / lo)
-    }
-    return (v - min) / (max - min)
+  const curve = { min, max, log, exponent, knee }
+  const turned = !!(knee && knee > 0)
+  const ratioFromValue = (v: number) => knobRatio(v, curve)
+  const valueFromRatio = (r: number) => knobValue(r, curve)
+
+  const applyRules = (v: number) => {
+    const held = turned
+      ? snapOnTurn(v, curve, { origin, originValue, detent, marks })
+      : snapToMarks(snapToDetent(v, { min, max, origin, originValue, detent }), { min, max, marks, detent })
+    return snap ? snap(held) : held
   }
 
-  const valueFromRatio = (r: number) => {
-    const rr = Math.max(0, Math.min(1, r))
-    if (log) {
-      const lo = Math.max(min, Number.EPSILON)
-      const hi = Math.max(max, lo + Number.EPSILON)
-      return lo * Math.pow(hi / lo, rr)
+  // A key or wheel step smaller than the detent, a mark's zone or the snap's spacing would land
+  // back where it started, or behind it: from there it carries on until it reaches the next value
+  // in the direction pressed.
+  const nudge = (delta: number) => {
+    let from = currentValue + delta
+    const o = knobOrigin({ min, max, origin, originValue })
+    if (delta !== 0 && (land(from) - currentValue) * Math.sign(delta) <= 0) {
+      if (detent > 0 && currentValue === o) {
+        const reach = delta > 0 ? max - o : o - min
+        from = o + Math.sign(delta) * (detent * reach + Math.abs(delta))
+      } else if (detent > 0 && marks?.includes(currentValue)) {
+        from = currentValue + Math.sign(delta) * (markZone({ min, max, detent }) + Math.abs(delta))
+      }
     }
-    return rr * (max - min) + min
+    // Whatever still holds it (a snap's wider spacing) steps on, up to the end it accepts.
+    const next = stepOn(currentValue, delta, land, acceptedSpan(min, max, limit), from)
+    if (next !== null) setValue(next, true)
+  }
+  // The same along the turn, for a knee taper: `dr` is a fraction of the turn, so a key moves as far
+  // near 0 as at the ends, and steps past the detent or a mark's zone measured the same way.
+  const nudgeTurn = (dr: number) => {
+    const r = ratioFromValue(currentValue)
+    const landR = (x: number) => ratioFromValue(land(valueFromRatio(x)))
+    let from = r + dr
+    if (dr !== 0 && detent > 0 && (landR(from) - r) * Math.sign(dr) <= 0) {
+      const o = knobOrigin({ min, max, origin, originValue })
+      const ro = ratioFromValue(o)
+      if (currentValue === o) from = ro + Math.sign(dr) * (detent * (dr > 0 ? 1 - ro : ro) + Math.abs(dr))
+      else if (marks?.includes(currentValue)) from = r + Math.sign(dr) * (detent / 2 + Math.abs(dr))
+    }
+    const [lo, hi] = acceptedSpan(min, max, limit)
+    const next = stepOn(r, dr, landR, [ratioFromValue(lo), ratioFromValue(hi)], from)
+    if (next !== null) setValue(valueFromRatio(next), true)
   }
 
   const fire = (v: number) => {
@@ -198,7 +306,7 @@ export function Knob({
 
   const setValue = React.useCallback(
     (v: number, shouldFire = true) => {
-      const clamped = applyStep(clamp(v))
+      const clamped = land(v)
       // Keep latestValueRef current synchronously so commit() fired right after
       // setValue (wheel / keys) reports the new value, not the pre-change one.
       latestValueRef.current = clamped
@@ -242,7 +350,7 @@ export function Knob({
     const ctx = ctxRef.current
     if (!el || !canvas || !ctx) return
 
-    const rect = el.getBoundingClientRect()
+    const rect = localBox(el)
     const width = Math.max(1, rect.width)
     const height = Math.max(1, rect.height)
     const dpr = window.devicePixelRatio || 1
@@ -255,6 +363,7 @@ export function Knob({
     // Reset transform each time to avoid accumulating scale
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
+    // Room outside the dial for the track ring, its rim ticks (to r + 5.5) and the mapped arc.
     const pad = 6
     const radius = Math.max(1, Math.min(width, height) / 2 - pad)
     layoutRef.current = {
@@ -316,24 +425,102 @@ export function Knob({
     const { width, height, cx, cy, radius } = layoutRef.current
     ctx.clearRect(0, 0, width, height)
 
-    // Background circle (optional)
-    if (coltab[2] && coltab[2] !== "transparent" && coltab[2] !== "rgba(0, 0, 0, 0)") {
+    const transparent = (c: string | undefined) => !c || c === "transparent" || c === "rgba(0, 0, 0, 0)"
+    const sw = normSweep(sweep)
+
+    // Background circle: the colour in slot 2, or a soft disc on a module knob.
+    if (!transparent(coltab[2]) || !rose) {
+      ctx.save()
       ctx.beginPath()
       ctx.arc(cx, cy, radius, 0, Math.PI * 2)
-      ctx.fillStyle = coltab[2]
+      if (transparent(coltab[2])) {
+        ctx.globalAlpha = 0.08
+        ctx.fillStyle = coltab[0]
+      } else {
+        ctx.fillStyle = coltab[2]
+      }
       ctx.fill()
+      ctx.restore()
     }
 
-    // Value ratio and angle [0..2π), offset so zero faces down (6 o'clock).
-    const ratio = Math.max(0, Math.min(1, ratioFromValue(currentValue)))
-    const angle = ratio * Math.PI * 2
-    const drawAngle = angle + ANGLE_OFFSET
+    // Thin track over the usable arc when the sweep leaves a gap; with a limit, only over the part it
+    // accepts, so the refused parts read dashed (drawn below).
+    if (sw < 360) {
+      const s0 = sweepStart(sw)
+      const from = limit && limit[0] > min ? knobArc(Math.max(0, Math.min(1, ratioFromValue(limit[0]))), sw).needle : s0
+      const to = limit && limit[1] < max ? knobArc(Math.max(0, Math.min(1, ratioFromValue(limit[1]))), sw).needle : s0 + sw
+      ctx.beginPath()
+      if (to > from) ctx.arc(cx, cy, radius + 3.5, clockToCanvas(from), clockToCanvas(to), false)
+      ctx.strokeStyle = coltab[1] || "#333"
+      ctx.lineWidth = 1
+      ctx.stroke()
+    }
 
-    // Partial circular fill (from the zero angle)
-    if (ratio > 0) {
+    const angleOf = (v: number) => knobArc(Math.max(0, Math.min(1, ratioFromValue(v))), sw).needle
+    const tick = (v: number, r0: number, r1: number) => {
+      const a = clockToCanvas(angleOf(v))
+      ctx.moveTo(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a))
+      ctx.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a))
+    }
+
+    // Limit: the refused parts of the track, dashed.
+    if (limit) {
+      const s0 = sweepStart(sw)
+      const parts: [number, number][] = []
+      if (limit[0] > min) parts.push([s0, angleOf(limit[0])])
+      if (limit[1] < max) parts.push([angleOf(limit[1]), s0 + sw])
+      ctx.save()
+      ctx.setLineDash([1.5, 2])
+      ctx.strokeStyle = coltab[5]
+      ctx.lineWidth = 1.5
+      for (const [a, b] of parts) {
+        if (b - a < 0.01) continue
+        ctx.beginPath()
+        ctx.arc(cx, cy, radius + 3.5, clockToCanvas(a), clockToCanvas(b), false)
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+
+    // Marks: ticks across the rim.
+    const shownMarks = (marks ?? []).filter(m => m >= min && m <= max)
+    if (shownMarks.length) {
+      ctx.beginPath()
+      for (const m of shownMarks) tick(m, radius + 2, radius + 5.5)
+      ctx.strokeStyle = coltab[5]
+      ctx.lineWidth = 1
+      ctx.stroke()
+    }
+
+    // Mapped range: a slightly heavier arc on the track ring; three values get end ticks.
+    if (mappedRange) {
+      const a = angleOf(Math.min(...mappedRange))
+      const b = angleOf(Math.max(...mappedRange))
+      ctx.strokeStyle = coltab[0] || "#fff"
+      ctx.lineWidth = 1.5
+      if (b - a > 0.01) {
+        ctx.beginPath()
+        ctx.arc(cx, cy, radius + 4.5, clockToCanvas(a), clockToCanvas(b), false)
+        ctx.stroke()
+      }
+      if (mappedRange.length === 3) {
+        ctx.beginPath()
+        tick(mappedRange[0], radius + 2, radius + 5.5)
+        tick(mappedRange[2], radius + 2, radius + 5.5)
+        ctx.stroke()
+      }
+    }
+
+    const ratio = Math.max(0, Math.min(1, ratioFromValue(currentValue)))
+    const arc = knobArc(ratio, sw, origin, ratioFromValue(knobOrigin({ min, max, origin, originValue })))
+    const drawAngle = clockToCanvas(arc.needle)
+
+    // Fill wedge — from the zero end, or from 12 o'clock for a centre origin.
+    if (arc.fillTo - arc.fillFrom > 0.01) {
       ctx.beginPath()
       ctx.moveTo(cx, cy)
-      ctx.arc(cx, cy, radius, ANGLE_OFFSET, drawAngle, false)
+      if (arc.fillTo - arc.fillFrom >= 359.9) ctx.arc(cx, cy, radius, 0, Math.PI * 2)
+      else ctx.arc(cx, cy, radius, clockToCanvas(arc.fillFrom), clockToCanvas(arc.fillTo), false)
       ctx.closePath()
       ctx.save()
       ctx.globalAlpha = 0.5
@@ -342,8 +529,8 @@ export function Knob({
       ctx.restore()
     }
 
-    // Compass-rose outline
-    drawCompassRose(ctx, cx, cy, radius * 0.9, coltab[1] || "#333")
+    // Compass-rose outline (navigation knob)
+    if (rose) drawCompassRose(ctx, cx, cy, radius * 0.9, coltab[1] || "#333")
 
     // Needle
     const nx = cx + radius * 0.9 * Math.cos(drawAngle)
@@ -354,37 +541,33 @@ export function Knob({
     ctx.strokeStyle = coltab[0] || "#e00"
     ctx.lineWidth = 1
     ctx.stroke()
-  }, [currentValue, coltab])
 
-  // Resize observer
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-    if (!containerRef.current) return
-    const ro = new ResizeObserver(() => {
-      setupMetrics()
-      draw()
-    })
-    ro.observe(containerRef.current)
-    return () => ro.disconnect()
-  }, [setupMetrics, draw])
+    // Step dots, 4px outside the dial.
+    if (steps) {
+      const dots = knobStepDots(currentValue, { min, max, step, sweep: sw, origin, originValue, maxDots: stepsMax })
+      for (const d of dots) {
+        const a = clockToCanvas(d.angle)
+        ctx.beginPath()
+        ctx.arc(cx + (radius + 4) * Math.cos(a), cy + (radius + 4) * Math.sin(a), 1, 0, Math.PI * 2)
+        ctx.fillStyle = d.lit ? coltab[3] : coltab[4]
+        ctx.fill()
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentValue, coltab, rose, sweep, origin, originValue, steps, stepsMax, step, min, max, log, exponent, knee, mappedRange?.[0], mappedRange?.[1], mappedRange?.[2], marks?.join(), limit?.[0], limit?.[1]])
 
-  // Redraw when value/props change
-  React.useEffect(() => {
-    setupMetrics()
-    draw()
-  }, [currentValue, colors, setupMetrics, draw])
+  // Size on mount/resize, repaint when what's drawn changes
+  useCanvasPaint(containerRef, setupMetrics, draw)
 
   // Pointer utils
   const updateFromPointerAbs = (clientX: number, clientY: number) => {
-    const rect = canvasRef.current!.getBoundingClientRect()
+    const rect = localBox(canvasRef.current!)
     const { cx, cy } = layoutRef.current
-    const x = clientX - rect.left - cx
-    const y = clientY - rect.top - cy
-    let a = Math.atan2(y, x) - ANGLE_OFFSET // measured from the zero (6 o'clock)
-    a %= Math.PI * 2
-    if (a < 0) a += Math.PI * 2
-    setValue(valueFromRatio(a / (Math.PI * 2)), true)
+    const x = (clientX - rect.left) / rect.scaleX - cx
+    const y = (clientY - rect.top) / rect.scaleY - cy
+    // Canvas angle → clock degrees (0 = 12 o'clock, clockwise)
+    const clock = (Math.atan2(y, x) * 180) / Math.PI + 90
+    setValue(valueFromRatio(ratioFromClockAngle(clock, sweep)), true)
   }
 
   const updateFromPointerRel = (clientX: number, clientY: number, shiftKey?: boolean, altOrMeta?: boolean) => {
@@ -436,16 +619,21 @@ export function Knob({
   // drag follows the cursor anywhere and ALWAYS ends on release — even when the
   // button is let go outside the knob. (Pointer capture could silently drop the
   // up and leave the knob stuck in a pressed/dragging state.)
+  // The listeners bind once per drag, so they reach this render's handlers through a ref: a new
+  // onChange, limit or range given mid-drag applies to the next move instead of the one the drag
+  // started with.
+  const dragRef = React.useRef({ updateFromPointerAbs, updateFromPointerRel, commit })
+  dragRef.current = { updateFromPointerAbs, updateFromPointerRel, commit }
   React.useEffect(() => {
     if (!dragging) return
     const onMove = (e: PointerEvent) => {
       e.preventDefault()
-      if (tracking === "abs") updateFromPointerAbs(e.clientX, e.clientY)
-      else updateFromPointerRel(e.clientX, e.clientY, e.shiftKey, e.altKey || e.metaKey)
+      if (tracking === "abs") dragRef.current.updateFromPointerAbs(e.clientX, e.clientY)
+      else dragRef.current.updateFromPointerRel(e.clientX, e.clientY, e.shiftKey, e.altKey || e.metaKey)
     }
     const onUp = () => {
       setDragging(false)
-      commit()
+      dragRef.current.commit()
     }
     window.addEventListener("pointermove", onMove, { passive: false })
     window.addEventListener("pointerup", onUp)
@@ -461,29 +649,30 @@ export function Knob({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dragging, tracking])
 
-  const onWheel = (e: React.WheelEvent) => {
+  useWheelHandler(containerRef, (e) => {
     if (!interactive) return
     e.preventDefault()
     const dir = e.deltaY < 0 ? 1 : -1
-    const inc = step || (max - min) / 100
-    setValue(currentValue + dir * inc, true)
+    if (turned) nudgeTurn(dir / 100)
+    else nudge(dir * (step || (max - min) / 100))
     commit()
-  }
+  })
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!interactive) return
     let handled = true
-    let inc = step || (max - min) / 100
+    let inc = turned ? 1 / 100 : step || (max - min) / 100
     if (e.shiftKey) inc *= 0.25
     if (e.altKey || e.metaKey) inc *= 0.1
+    const move = turned ? nudgeTurn : nudge
     switch (e.key) {
       case "ArrowUp":
       case "ArrowRight":
-        setValue(currentValue + inc, true)
+        move(inc)
         break
       case "ArrowDown":
       case "ArrowLeft":
-        setValue(currentValue - inc, true)
+        move(-inc)
         break
       case "Home":
         setValue(min, true)
@@ -505,9 +694,13 @@ export function Knob({
   const showTip = tooltip && (hover || dragging)
   const formatted = React.useMemo(() => {
     if (format) return format(currentValue)
+    if (stepLabels?.length && step > 0) {
+      const label = stepLabels[Math.round((currentValue - min) / step)]
+      if (label !== undefined) return label
+    }
     if (log && currentValue <= min) return "-∞"
     return Number.isFinite(currentValue) ? currentValue.toFixed(precision) : String(currentValue)
-  }, [currentValue, format, log, min, precision])
+  }, [currentValue, format, log, min, precision, stepLabels, step])
 
   return (
     <div
@@ -518,6 +711,7 @@ export function Knob({
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={Number.isFinite(currentValue) ? currentValue : undefined}
+      aria-valuetext={stepLabels?.length || format ? formatted : undefined}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
       aria-readonly={readOnly || undefined}
@@ -530,12 +724,11 @@ export function Knob({
         className
       )}
       style={{ cursor: interactive ? "pointer" : undefined }}
-      onPointerDown={onPointerDown}
-      onKeyDown={onKeyDown}
-      onWheel={onWheel}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       {...rest}
+      onPointerDown={composeHandlers(onPointerDownProp, onPointerDown)}
+      onKeyDown={composeHandlers(onKeyDownProp, onKeyDown)}
+      onMouseEnter={chainHandlers(onMouseEnterProp, () => setHover(true))}
+      onMouseLeave={chainHandlers(onMouseLeaveProp, () => setHover(false))}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
       <LockOverlay locked={locked} disabled={disabled} />

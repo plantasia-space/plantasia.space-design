@@ -11,6 +11,8 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuCheckboxItem,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuShortcut,
 } from "./dropdown-menu"
 
 /**
@@ -35,7 +37,7 @@ import {
  * exported `useCollapseBelow` ResizeObserver hook. There is intentionally NO media query baked in.
  *
  * Selection style mirrors orbiters (NOT a contrasting fill): an active/checked stack item is
- * transparent; its icon shifts to the highlight ink (success/`--abg-active`) and an underline bar
+ * transparent; its icon shifts to the highlight ink (`--abg-active`) and an underline bar
  * animates in. The menu keeps the Radix highlight (inverted row on hover / press-drag) and tints the
  * active/checked row with the same highlight ink. The library owns presentation + interaction only and
  * imports no app managers — the parent wires the emitted events.
@@ -46,7 +48,7 @@ import {
  * (`option.icon`, e.g. `<Icon name="…"/>`) — the component sizes and centers them via an internal slot.
  *
  * Sizing/highlight are theming hooks: `--abg-size` (button box, default 3rem) and `--abg-active`
- * (highlight ink, default `--success`). Override via `className`/`style` or per app.
+ * (highlight ink, default the theme's `--highlight`). Override via `className`/`style` or per app.
  */
 export type ActionOptionKind = "select" | "toggle" | "action"
 
@@ -59,6 +61,10 @@ export type ActionOption = {
    *  menu row, and (when selected) the collapsed trigger. For dynamic icons (transport play↔pause)
    *  the parent just passes a different node. */
   icon?: React.ReactNode
+  /** Labeled groups: the short word under the icon ("Draw", "Fold"). Default `label`. */
+  short?: string
+  /** A text face in place of the icon ("×2"), in the stack button and the menu row. */
+  glyph?: string
   disabled?: boolean
   /** Behavior. Default "select". See the component doc. */
   kind?: ActionOptionKind
@@ -69,6 +75,9 @@ export type ActionOption = {
    *  unaware of automation; consumers use it to stamp a stable `id` + `data-automatable` so an
    *  option can be a per-option MIDI-learn target. Do not pass `key`/`onClick`/`value` here. */
   domProps?: Record<string, string | number | boolean | undefined>
+  /** The keyboard shortcut that does the same, as people read it ("⌘Z", "A"): shown at the end of
+   *  the menu row. The stack button says it in its tooltip instead (the app's hint layer). */
+  shortcut?: string
 }
 
 export interface ActionButtonGroupProps {
@@ -100,6 +109,17 @@ export interface ActionButtonGroupProps {
   /** Action-stack layout direction (expanded variant only). */
   orientation?: "horizontal" | "vertical"
 
+  /**
+   * Toolbar look: every stack button is an icon over its `short` word, and the collapsed trigger is
+   * the icon over the group's `caption` with a chevron (the piano roll's bottom toolbar). Buttons grow
+   * to fit the word; the menu gets the caption as its heading. Default false: square icon buttons.
+   */
+  labeled?: boolean
+  /** Labeled: the group's name, under the collapsed trigger's icon and atop its menu ("Grid", "Edit"). */
+  caption?: string
+  /** A value shown beside the collapsed trigger's icon ("1/16", "Axis X"). */
+  triggerText?: string
+
   /** Override the collapsed trigger icon (e.g. the "more" corner always shows a fixed glyph rather
    *  than the selected option's icon). */
   triggerIcon?: React.ReactNode
@@ -121,26 +141,34 @@ export interface ActionButtonGroupProps {
   container?: HTMLElement | null
 }
 
+// Labeled toolbar button: icon over a short word, 50px tall, as wide as the word needs, sharp corners.
+const LABELED_BUTTON =
+  "relative inline-flex shrink-0 flex-col items-center justify-center gap-1 bg-transparent " +
+  "outline-none cursor-pointer transition-colors h-[50px] min-w-11 px-[5px] " +
+  "focus-visible:ring-[3px] focus-visible:ring-highlight/50 " +
+  "disabled:opacity-55 disabled:pointer-events-none"
+const GLYPH_LABELED = "flex h-[18px] items-center justify-center text-[15px] leading-none tabular-nums"
+
 const MENU_ITEM_SELECTOR = '[data-slot="action-button-group-menu-item"]'
 const TRIGGER_SELECTOR = '[data-slot="action-button-group-trigger"]'
 
 // Box + highlight defaults, overridable via className/style. The icon fills ~60% of the box and is
-// centered. `--abg-active` is the orbiters highlight ink (their #02ff02 → the library success green).
-const ROOT_VARS = "[--abg-size:3rem] [--abg-active:var(--success)]"
+// centered. `--abg-active` is the active ink: the theme's highlight unless a host sets its own.
+const ROOT_VARS = "[--abg-size:3rem] [--abg-active:var(--highlight)]"
 
 // Square, transparent icon button shared by the action-stack items and the collapsed trigger — the
 // orbiters look: no fill, no border; ink shifts to the highlight when active; centered icon slot.
 const ICON_BUTTON =
   "relative inline-flex shrink-0 items-center justify-center rounded-md bg-transparent " +
   "outline-none cursor-pointer transition-colors size-[var(--abg-size)] " +
-  "focus-visible:ring-[3px] focus-visible:ring-ring/50 " +
+  "focus-visible:ring-[3px] focus-visible:ring-highlight/50 " +
   "disabled:opacity-55 disabled:pointer-events-none"
 
 // Active/checked rows read from the highlight ink alone — the menu items carry no
 // left check/dot column (toggles trail a checkmark on the right; selected rows just
 // shift to the active ink), so every real icon stays flush-left and aligned.
 const MENU_ITEM_CLASS = cn(
-  "data-[state=checked]:text-[color:var(--abg-active,var(--success))]",
+  "data-[state=checked]:text-[color:var(--abg-active)]",
   "data-[pointer-active]:bg-[color:var(--color-popover-foreground)] data-[pointer-active]:text-[color:var(--color-popover)]",
 )
 
@@ -183,6 +211,9 @@ export function ActionButtonGroup({
   triggerIcon,
   showSelectedAsIcon = true,
   triggerProps,
+  labeled = false,
+  caption,
+  triggerText,
   className,
   style,
   container,
@@ -260,13 +291,18 @@ export function ActionButtonGroup({
               disabled={o.disabled}
               onClick={() => commit(o)}
               className={cn(
-                ICON_BUTTON,
+                labeled ? LABELED_BUTTON : ICON_BUTTON,
                 "text-muted-foreground hover:text-foreground",
                 "data-[active]:text-[color:var(--abg-active)]",
               )}
               {...o.domProps}
             >
-              <IconSlot className="size-[60%]">{o.icon}</IconSlot>
+              {o.glyph ? (
+                <span aria-hidden="true" className={labeled ? GLYPH_LABELED : "text-base leading-none tabular-nums"}>{o.glyph}</span>
+              ) : (
+                <IconSlot className={labeled ? "size-[18px]" : "size-[60%]"}>{o.icon}</IconSlot>
+              )}
+              {labeled && <span className="text-[10px] leading-none whitespace-nowrap">{o.short ?? o.label}</span>}
               {/* Active indicator: an underline bar that scales in (orbiters .action-stack__button::after). */}
               <span
                 aria-hidden="true"
@@ -294,6 +330,9 @@ export function ActionButtonGroup({
       triggerIcon={triggerIcon ?? (showSelectedAsIcon ? selected?.icon : undefined)}
       triggerLabel={ariaLabel ?? selected?.label}
       triggerProps={triggerProps}
+      labeled={labeled}
+      caption={caption}
+      triggerText={triggerText}
       className={className}
       style={style}
       container={container}
@@ -310,6 +349,9 @@ interface CollapsedMenuProps {
   triggerIcon?: React.ReactNode
   triggerLabel?: string
   triggerProps?: ActionButtonGroupProps["triggerProps"]
+  labeled?: boolean
+  caption?: string
+  triggerText?: string
   className?: string
   style?: React.CSSProperties
   container?: HTMLElement | null
@@ -324,6 +366,9 @@ function CollapsedMenu({
   triggerIcon,
   triggerLabel,
   triggerProps,
+  labeled = false,
+  caption,
+  triggerText,
   className,
   style,
   container,
@@ -447,14 +492,33 @@ function CollapsedMenu({
           aria-label={triggerLabel}
           title={triggerLabel}
           style={style}
-          className={cn(ROOT_VARS, ICON_BUTTON, "text-foreground", className)}
+          className={cn(
+            ROOT_VARS,
+            labeled ? cn(LABELED_BUTTON, "px-2 text-muted-foreground hover:text-foreground data-[state=open]:bg-[color-mix(in_oklab,var(--foreground)_8%,transparent)]") : ICON_BUTTON,
+            !labeled && "text-foreground",
+            className,
+          )}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerCancel}
           {...triggerProps}
         >
-          <IconSlot className="size-[60%]">{triggerIcon}</IconSlot>
+          {labeled ? (
+            <>
+              <span className="flex h-[18px] items-center gap-[5px]">
+                <IconSlot className="size-[18px]">{triggerIcon}</IconSlot>
+                {triggerText && <span className="text-xs tabular-nums whitespace-nowrap text-foreground">{triggerText}</span>}
+              </span>
+              {/* The chevron hangs off the caption's end: the caption itself stays centred under the icon. */}
+              <span className="relative flex items-center px-[10px] text-[10px] leading-none whitespace-nowrap">
+                {caption ?? triggerLabel}
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="absolute right-0 opacity-60" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </span>
+            </>
+          ) : (
+            <IconSlot className="size-[60%]">{triggerIcon}</IconSlot>
+          )}
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -462,7 +526,11 @@ function CollapsedMenu({
         side={placement}
         align={align}
         data-slot="action-button-group-content"
+        className={labeled ? "rounded-none min-w-[200px]" : undefined}
       >
+        {labeled && caption && (
+          <DropdownMenuLabel className="px-2.5 pt-1 pb-1.5 text-[10px] font-normal text-muted-foreground">{caption}</DropdownMenuLabel>
+        )}
         {/* The RadioGroup provides Radix context for the select items; toggle (checkbox) and action
             (plain) items render alongside and manage their own state. */}
         <DropdownMenuRadioGroup
@@ -474,7 +542,9 @@ function CollapsedMenu({
         >
           {options.map((o) => {
             const kind = kindOf(o)
-            const icon = o.icon ? (
+            const icon = o.glyph ? (
+              <span aria-hidden="true" className="w-5 shrink-0 text-center text-[13px] tabular-nums">{o.glyph}</span>
+            ) : o.icon ? (
               <IconSlot className="size-5 shrink-0">{o.icon}</IconSlot>
             ) : null
             // NB: `key` must be passed as a real JSX prop, not via the spread — React does not read
@@ -500,6 +570,7 @@ function CollapsedMenu({
                 >
                   {icon}
                   {o.label}
+                  {o.shortcut ? <DropdownMenuShortcut>{o.shortcut}</DropdownMenuShortcut> : null}
                 </DropdownMenuCheckboxItem>
               )
             }
@@ -508,6 +579,7 @@ function CollapsedMenu({
                 <DropdownMenuItem key={o.value} {...shared} onSelect={() => commit(o)}>
                   {icon}
                   {o.label}
+                  {o.shortcut ? <DropdownMenuShortcut>{o.shortcut}</DropdownMenuShortcut> : null}
                 </DropdownMenuItem>
               )
             }
@@ -515,6 +587,7 @@ function CollapsedMenu({
               <DropdownMenuRadioItem key={o.value} {...shared} indicator="none" value={o.value}>
                 {icon}
                 {o.label}
+                {o.shortcut ? <DropdownMenuShortcut>{o.shortcut}</DropdownMenuShortcut> : null}
               </DropdownMenuRadioItem>
             )
           })}

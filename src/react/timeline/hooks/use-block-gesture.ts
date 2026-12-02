@@ -11,6 +11,17 @@ export interface BlockGeometry {
   endSec: number
 }
 
+/**
+ * Drop target for an Alt/Option-drag DUPLICATE — the SAME final geometry a plain move would have
+ * committed, PLUS the row delta the cross-track path would have emitted (0 if the drag stayed in
+ * its lane, or if cross-track isn't wired). One atomic payload so the app can place the copy at the
+ * drop position AND resolve its target track in a single commit.
+ */
+export interface BlockDuplicateInfo extends BlockGeometry {
+  /** Track offset at the drop: negative = up, positive = down; 0 = same lane. */
+  rowDelta: number
+}
+
 export interface UseBlockGestureOptions {
   id: string
   startSec: number
@@ -33,6 +44,17 @@ export interface UseBlockGestureOptions {
    * Enables vertical tracking on the body drag alongside the horizontal {@link onMove}.
    */
   onCrossTrack?: (id: string, rowDelta: number) => void
+  /**
+   * Body drag END with Alt/Option held at RELEASE (macOS Option = `altKey`) → DUPLICATE intent:
+   * the app drops a COPY at the release point and the original stays put (DAW Alt-drag). Fires
+   * INSTEAD OF the {@link onMove}/{@link onCrossTrack} commit, carrying the same final
+   * `{startSec,endSec}` plus the resolved `rowDelta` in one atomic payload. Optional and additive:
+   * absent (or Alt not held at release) → the normal move/cross-track commit runs unchanged. The
+   * modifier is read from the native drop event, so pressing/releasing Alt mid-drag decides at
+   * release; the live drag preview (the "ghost") is unaffected — the user drags it to where the
+   * copy lands.
+   */
+  onDuplicate?: (id: string, info: BlockDuplicateInfo) => void
   /**
    * Grid snap for the proposed start/edge seconds — applied to BOTH the live preview AND the
    * committed value, so the clip visibly snaps to the grid as it's dragged (video-editor feel).
@@ -66,6 +88,14 @@ export interface BlockPreview {
 export interface BlockGesture {
   /** True while the body is being dragged (for cursor / data-dragging styling). */
   dragging: boolean
+  /**
+   * True while a body drag is DUPLICATING: `onDuplicate` is wired AND Alt/Option is held right
+   * now (read live from the drag's native event, so it flips as the user presses/releases the
+   * modifier mid-drag). The component uses it to switch to the copy cursor and render a static
+   * original + a translucent ghost at the drop, instead of moving the block itself. `false` on a
+   * plain move, and always `false` when not dragging.
+   */
+  isDuplicating: boolean
   /** Where to render the block RIGHT NOW: the live preview while dragging, else `null`. */
   preview: BlockPreview | null
   /** Spread on the block body element. */
@@ -94,7 +124,7 @@ export interface BlockGesture {
  * always precedes a genuine select-click — a post-drag click often never fires because the pointer
  * releases off the block).
  */
-export function useBlockGesture({ id, startSec, endSec, viewport, onMove, onTrim, onSelect, rowHeight, onCrossTrack, snapSec, minLenSec = 0.05, live = false }: UseBlockGestureOptions): BlockGesture {
+export function useBlockGesture({ id, startSec, endSec, viewport, onMove, onTrim, onSelect, rowHeight, onCrossTrack, onDuplicate, snapSec, minLenSec = 0.05, live = false }: UseBlockGestureOptions): BlockGesture {
   // Anchor geometry at pointer-down. Because we no longer commit per-move, the props don't change
   // mid-drag, but snapshotting keeps the gesture self-contained and correct across any re-render.
   const origin = React.useRef<BlockGeometry>({ startSec, endSec })
@@ -111,6 +141,12 @@ export function useBlockGesture({ id, startSec, endSec, viewport, onMove, onTrim
   // without any app round-trip; cleared on release once the commit lands.
   const [preview, setPreview] = React.useState<BlockPreview | null>(null)
 
+  // Live "this drag is a duplicate" flag: true while a body drag is in flight AND Alt/Option is
+  // held right now. Read from the native pointer-move event (which carries `altKey`), so no window
+  // key listeners to register/leak — the flag tracks the modifier as the pointer moves. Only the
+  // body drag touches it; trims never set it. Cleared on release.
+  const [isDuplicating, setIsDuplicating] = React.useState(false)
+
   // Cross-track is opt-in: only when BOTH a row height and handler are supplied does the body drag
   // also track the vertical axis (started on movement in either direction) and emit a quantised row
   // delta on release. Absent these, behaviour is X-only.
@@ -120,24 +156,38 @@ export function useBlockGesture({ id, startSec, endSec, viewport, onMove, onTrim
     viewport,
     enabled: !!onMove,
     axis: crossTrack ? 'both' : 'x',
-    onDragStart: snapshot,
-    onDrag: (s) => {
+    onDragStart: () => {
+      snapshot()
+      setIsDuplicating(false)
+    },
+    onDrag: (s, e) => {
       const len = origin.current.endSec - origin.current.startSec
       const start = snap(origin.current.startSec + s.deltaSec)
       setPreview({ startSec: start, endSec: start + len, offsetY: crossTrack ? s.deltaPxY : 0 })
+      // Live duplicate signal: only when a duplicate handler is wired and Alt is down THIS move.
+      setIsDuplicating(!!onDuplicate && e.altKey)
       if (live) onMove?.(id, { startSec: start, endSec: start + len })
     },
-    onDragEnd: (s) => {
+    onDragEnd: (s, e) => {
       markDragged()
       const len = origin.current.endSec - origin.current.startSec
       const start = snap(origin.current.startSec + s.deltaSec)
-      // ONE commit on release: the final time, plus (if it crossed half a row) the track change.
-      onMove?.(id, { startSec: start, endSec: start + len })
-      if (crossTrack && Math.abs(s.deltaPxY) >= rowHeight! / 2) {
-        const rowDelta = Math.round(s.deltaPxY / rowHeight!)
+      // The track change the cross-track path would emit: quantised only once the drag crosses half
+      // a row, else 0. Computed up front so the duplicate commit can carry it in one payload.
+      const rowDelta =
+        crossTrack && Math.abs(s.deltaPxY) >= rowHeight! / 2 ? Math.round(s.deltaPxY / rowHeight!) : 0
+      // Alt/Option held AT RELEASE (read from the native drop event, not pointer-down) + a duplicate
+      // handler → DAW Alt-drag: commit a COPY at the drop instead of moving the original. One atomic
+      // callback carries the final timing AND the row delta together.
+      if (onDuplicate && e.altKey) {
+        onDuplicate(id, { startSec: start, endSec: start + len, rowDelta })
+      } else {
+        // ONE commit on release: the final time, plus (if it crossed half a row) the track change.
+        onMove?.(id, { startSec: start, endSec: start + len })
         if (rowDelta !== 0) onCrossTrack!(id, rowDelta)
       }
       setPreview(null)
+      setIsDuplicating(false)
     },
   })
   const trimStart = useTimelineDrag({
@@ -180,6 +230,7 @@ export function useBlockGesture({ id, startSec, endSec, viewport, onMove, onTrim
 
   return {
     dragging: move.dragging || trimStart.dragging || trimEnd.dragging,
+    isDuplicating,
     preview,
     bodyProps: {
       onPointerDown: (e) => {

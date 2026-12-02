@@ -38,7 +38,7 @@ const SelectTrigger = React.forwardRef<
       // Matches the outline combobox trigger (Button variant="outline" role="combobox"):
       // border + bg-background, no hover inversion. Hover/press feedback comes from
       // the brand corner brackets below (geometry in styles/effects.css, keyed off [data-corner]).
-      'group relative overflow-visible flex h-9 w-full items-center justify-between rounded-md border border-[var(--border)] bg-background px-3 py-2 text-sm shadow-sm ring-offset-background text-foreground [&>span]:text-current data-[placeholder]:text-foreground/75 data-[placeholder]:[&>span:first-child]:text-foreground/75 focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+      'group relative overflow-visible flex h-9 w-full items-center justify-between rounded-md border border-[var(--border)] bg-background px-3 py-2 text-sm shadow-sm ring-offset-background text-foreground [&>span]:text-current data-[placeholder]:text-foreground/75 data-[placeholder]:[&>span:first-child]:text-foreground/75 focus:outline-none focus:ring-1 focus:ring-highlight disabled:cursor-not-allowed disabled:opacity-50',
       className,
     )}
     {...props}
@@ -96,10 +96,22 @@ const SelectContent = React.forwardRef<
 ))
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
-const SelectItem = React.forwardRef<
-  React.ElementRef<typeof SelectPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
->(({ className, children, ...props }, ref) => (
+type SelectItemProps = React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item> & {
+  /**
+   * A control at the row's end (a voice's sample play button). It is never copied into the closed
+   * picker (only the row's text is), and pressing it neither picks the row nor closes the list.
+   */
+  action?: React.ReactNode
+}
+
+// Keeps a press on the row's action from reaching the row (which would pick it and close the list).
+const keepToAction = (event: React.SyntheticEvent) => event.stopPropagation()
+// Only the keys that press the action stay with it: arrows and typing still move through the list.
+const keepPressKeys = (event: React.KeyboardEvent) => {
+  if (event.key === 'Enter' || event.key === ' ') event.stopPropagation()
+}
+
+const SelectItem = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Item>, SelectItemProps>(({ className, children, action, ...props }, ref) => (
   <SelectPrimitive.Item
     ref={ref}
     data-slot="select-item"
@@ -115,6 +127,18 @@ const SelectItem = React.forwardRef<
       </SelectPrimitive.ItemIndicator>
     </span>
     <SelectPrimitive.ItemText className="w-full text-left">{children}</SelectPrimitive.ItemText>
+    {action ? (
+      <span
+        data-slot="select-item-action"
+        className="ml-auto flex shrink-0 items-center pl-2"
+        onPointerDown={keepToAction}
+        onPointerUp={keepToAction}
+        onClick={keepToAction}
+        onKeyDown={keepPressKeys}
+      >
+        {action}
+      </span>
+    ) : null}
   </SelectPrimitive.Item>
 ))
 SelectItem.displayName = SelectPrimitive.Item.displayName

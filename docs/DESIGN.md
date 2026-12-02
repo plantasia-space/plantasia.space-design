@@ -208,6 +208,31 @@ Every page that renders a feed of full-width cards (home feed, public profile, e
 
 ---
 
+### Never wider than the screen
+
+The page must never scroll sideways. A child that changes size (a badge appears, a name is long, a
+label is translated) must not push its parents wider. This is what keeps going wrong, and why:
+
+- **Flex and grid children default to `min-width: auto`.** A one-line child then forces every
+  ancestor up the chain wider. Give each row, and each flex or grid item that holds text,
+  `min-w-0`; use `minmax(0,1fr)` rather than `1fr` for grid columns.
+- **`whitespace-nowrap` + `shrink-0` with no fallback.** Labels of unknown length (names, titles,
+  anything a person typed) pass `fit="truncate"` or `fit="wrap"` to `Button`, `Badge`, `Toggle` and
+  `ToggleGroupItem` / `FilterItem`. `nowrap` stays the default for short, known labels. Other
+  controls can use `contentFitClass(fit)`.
+- **A container that sets a width but doesn't clamp its children.** The library containers do this
+  for you: `DialogContent`'s column can shrink below its content, `SheetContent` and `Card` cap at
+  their parent (a `Card` also shrinks inside a row), and `Badge` caps at its parent (it clips; pass
+  `fit="truncate"` for an ellipsis). Groups (`ButtonGroup`, `ToggleGroup`, `FilterGroup`) keep one
+  row by default; when their items might not fit, pass `fit="shrink"` (items truncate),
+  `fit="wrap"` or `fit="scroll"` (a tab rail on a phone).
+- **`100vw` / `100vh`.** They include the scrollbar and the mobile browser bars. Use `100%`, `dvh`
+  or `inset-0`.
+
+Each app also clips sideways overflow at its root as a safety net, and warns in development when
+the page grows wider than the window, naming the widest element. Fix the element; the net only hides
+the symptom.
+
 ### Entity list pages — title grammar
 
 Entity list pages (`/[username]/stars`, `/[username]/orbiters`, `/[username]/collections`, `/[username]/entangled-worlds`, `/[username]/audios`) follow the standard heading pattern above, with these title rules:
@@ -270,7 +295,7 @@ At rest the brackets sit at the offset; on `:hover > [data-corner]` they fade to
 ### Segmented groups (single-select)
 
 Two implementations of the same look:
-- **`ButtonGroup`** (`button.tsx`) — a bordered inline-flex rail of `Button[default]` (active) + `Button[ghost]` (inactive). The homepage feed-selector pattern, formalized. Inside the group the brackets flip to **inset** (`[data-slot="button-group"]` in globals.css) so they stay within the rail.
+- **`ButtonGroup`** (`button.tsx`) — a bordered inline-flex rail of `Button[default]` (active) + `Button[ghost]` (inactive). The homepage feed-selector pattern, formalized. Inside the group the brackets flip to **inset** (`[data-slot="button-group"]` in globals.css) so they stay within the rail. `tone="nav"` is for places to go rather than a filter (a settings menu): the inactive buttons keep full colour and a soft fill answers the hover.
 - **`ToggleGroup` / `ToggleGroupItem`** (`src/components/ui/toggle-group.tsx`, Radix-backed, `type="single"`) — the canonical primitive. Inactive item text is muted; on hover it un-mutes and the inset brackets fade in (offset `1px`, size `9px`), with **no background change**. Three variants:
   - `default` — active item is **filled** (`--primary` bg); container draws a border rail.
   - `segmentedOutline` — active item is **outlined** (`--primary` border + text); **no** container border (the active item's own outline carries the framing).
@@ -290,7 +315,7 @@ Two implementations of the same look:
 
 ### Inputs & search field
 
-- **`Input`** (`src/components/ui/input.tsx`) — base text field: `h-9`, `rounded-md`, 1px `--border`, `--background` bg, `placeholder:text-gray-500`, focus `ring-ring/50 ring-[3px]`. No shadow beyond `shadow-xs`. `aria-invalid` paints the destructive ring.
+- **`Input`** (`src/components/ui/input.tsx`) — base text field: `h-9`, `rounded-md`, 1px `--border`, `--background` bg, `placeholder:text-gray-500`, focus `ring-highlight/50 ring-[3px]`. No shadow beyond `shadow-xs`. `aria-invalid` paints the destructive ring.
 - **Search field** (the xplorer searchbar, `src/components/xplorer/search-main.tsx`) is a composition, **not** a separate component: an `Input` in a `relative` wrapper with
   - a leading **`Telescope`** (lucide) icon at `left-4` — the search glyph matches the sidebar nav (not a magnifier),
   - a trailing clear button (`X`) shown only while there is text,
@@ -344,10 +369,33 @@ Orbiter frames have a `brightness`/`saturate` glow animation (`orbiter-glow`, 3s
 
 ### Current operating model
 
-The production CDN bucket is the source of truth for shared design-system icons.
-App-local files in `src/icons-remote/` are mirrored copies used for SVGR imports
-such as `@/icons-remote/track.svg`; they are not authored assets and should not
-be edited manually.
+**Icons are added and changed through the dashboard. That is the only route.**
+The dashboard owns the upload and the manifest that describes it, so a change
+made there lands as a complete, recorded change.
+
+Do not write to a CDN bucket directly — not with `aws`, `s3cmd`, `doctl` or any
+other client, and not "just this one file". A hand-written object skips the
+manifest, so the record and the bucket stop agreeing, and nothing downstream can
+tell that happened. This applies to agents in particular: holding working
+credentials is not the same as being the right way to make the change.
+
+**Change dev first, then production.** They are two different buckets behind two
+different hostnames, and an icon fixed in one is untouched in the other:
+
+| Environment | Hostname                             |
+|-------------|--------------------------------------|
+| dev         | `https://dev-herbarium.plantasia.space`  |
+| production  | `https://herbarium.plantasia.space`      |
+
+Dev apps read the dev host (`VITE_HERBARIUM_BASE`, `SPACES_BASE`,
+`NEXT_PUBLIC_SPACES_BASE_URL`). So a fix verified against the production host
+says nothing about what the dev app is serving, and the two silently diverge if
+only one is updated.
+
+The CDN bucket behind each host holds the published result. App-local files in
+`src/icons-remote/` are mirrored copies used for SVGR imports such as
+`@/icons-remote/track.svg`; they are not authored assets and should not be
+edited manually.
 
 Current sync command:
 
@@ -355,20 +403,16 @@ Current sync command:
 npm run icons:sync
 ```
 
-By default, the sync reads from:
+The sync READS from the CDN — it never writes to it. By default it reads from
+the production host above. The raw DigitalOcean Spaces origin URL is an
+implementation detail and should not be used in design-system specs or frontend
+icon references. For local testing, `PLANTASIA_ICON_CDN_BASE`,
+`NEXT_PUBLIC_SPACES_BASE_URL`, or `SPACES_BASE` may override the base.
 
-```
-https://herbarium.plantasia.space
-```
-
-The raw DigitalOcean Spaces origin URL is an implementation detail and should
-not be used in design-system specs or frontend icon references. For local
-testing, `PLANTASIA_ICON_CDN_BASE`, `NEXT_PUBLIC_SPACES_BASE_URL`, or
-`SPACES_BASE` may override the base.
-
-Current limitation: icon updates are currently made in the production bucket
-only. A future dashboard workflow should upload shared icons to the required
-buckets and update a manifest, but that is not part of the current workflow.
+An icon's colour comes from `colorMode` in the manifest, which for
+`currentColor` icons requires the SVG itself to use `fill="currentColor"` or
+`stroke="currentColor"`. An asset exported with a hard-coded colour ignores the
+theme and renders the same shade everywhere, whatever the manifest claims.
 
 ### Entity icons (CDN)
 
@@ -569,7 +613,7 @@ All four surfaces are demoed in the **Navigation** section of `/[locale]/dev/ui-
 ## Configurable Presets — Design Guidance
 
 When a user applies a theme preset, these CSS vars are overridden:
-`--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--border`, `--border-2`, `--destructive`, `--success`, `--input`, `--ring`, all `--chart-*`, all `--sidebar-*`, `--shadow-*`, `--radius`, `--blur-bg`, `--bottom-bar-bg`.
+`--background`, `--foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--border`, `--border-2`, `--destructive`, `--success`, `--input`, `--highlight`, all `--chart-*`, all `--sidebar-*`, `--shadow-*`, `--radius`, `--blur-bg`, `--bottom-bar-bg`.
 
 Fonts (`--font-title`, `--font-sans`) can also be overridden per preset.
 

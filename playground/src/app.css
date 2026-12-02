@@ -8,7 +8,18 @@
 
 @import '../../src/index.css';
 
-@custom-variant dark (&:is(.dark *));
+/* Component CSS that ships in the package's dist/styles.css (via styles/_build.css) but is NOT in
+ * index.css — without these the playground renders those components unstyled and misleads. */
+@import '../../src/react/chat-rail/chat-rail.css';
+@import '../../src/react/orchidea-chat/orchidea-chat.css';
+@import '../../src/react/orchidea/orchidea.css';
+@import '../../src/react/floating-dock.css';
+@import '../../src/react/module-components/module-corners.css';
+
+/* Must match src/styles/theme.css — the playground is where the token law gets eyeballed, so a
+   stale variant here would QA the wrong thing (dark tokens, light-mode utilities) in the bare-root
+   state that is now the default. */
+@custom-variant dark (&:is(:root:not(.light) *, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -32,7 +43,7 @@
   --color-border: var(--border);
   --color-border-2: var(--border-2);
   --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -45,7 +56,7 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-highlight: var(--sidebar-highlight);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -305,4 +316,75 @@
   margin: 10px 0 0;
   max-width: 760px;
   line-height: 1.5;
+}
+
+/* ── Playground chrome: search + grouped tabs ─────────────────────────────── */
+.playground-search {
+  position: relative;
+  padding: 0 0.25rem;
+}
+.playground-search > svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.playground-search input {
+  padding-left: 34px;
+}
+.playground-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.playground-crumb {
+  display: flex;
+  gap: 0.5rem;
+  font: 0.75rem var(--font-mono);
+}
+.playground-crumb-group {
+  color: var(--highlight);
+}
+/* Group headings in the sidebar take the brand accent, so the five groups read at a glance. */
+[data-slot='sidebar'] [data-sidebar='group-label'] {
+  color: var(--highlight);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Search results: every tab renders, Sections that don't match render nothing. Hide whatever a tab
+   draws outside its Sections (intros, jump links, family headings) and every tab with no match. */
+.search-group *:not(section):not(:has(section)):not(section *):not(.search-group-head):not(.search-group-head *) {
+  display: none;
+}
+.search-group:not(:has(section)) {
+  display: none;
+}
+.search-group {
+  margin-bottom: 1rem;
+}
+.search-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 0.7rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  margin-bottom: 1.25rem;
 }

@@ -83,7 +83,7 @@ export function Panel({
           <CollapsiblePrimitive.CollapsibleTrigger
             data-slot="panel-collapse"
             aria-label="Toggle panel"
-            className="group/panel inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+            className="group/panel inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-highlight/50 focus-visible:ring-[3px]"
           >
             <ChevronDown
               aria-hidden

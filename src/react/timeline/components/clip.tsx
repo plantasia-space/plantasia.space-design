@@ -4,7 +4,7 @@ import * as React from 'react'
 
 import { cn } from '../../utils'
 import { useResolvedViewport } from './timeline-viewport'
-import { useBlockGesture, type BlockGeometry } from '../hooks/use-block-gesture'
+import { useBlockGesture, type BlockGeometry, type BlockDuplicateInfo } from '../hooks/use-block-gesture'
 import type { ClipSpec, TimelineViewportValue } from '../types'
 
 /** Proposed new geometry for a moved/trimmed clip — seconds, before the app snaps/clamps. */
@@ -38,6 +38,13 @@ export interface ClipProps extends Omit<React.ComponentProps<'div'>, 'id' | 'onS
    */
   onCrossTrack?: (id: string, rowDelta: number) => void
   /**
+   * Alt/Option-drag the body to DUPLICATE: on release with Alt held, fires the proposed drop
+   * `{startSec,endSec}` plus the resolved `rowDelta` (target-track offset) in one payload INSTEAD OF
+   * {@link onMove}/{@link onCrossTrack} — the app drops a copy there and leaves the original in
+   * place. Optional/additive: without this prop (or Alt not held at release) the drag just moves.
+   */
+  onDuplicate?: (id: string, info: BlockDuplicateInfo) => void
+  /**
    * Grid snap for the dragged start/edge — applied to the live preview AND the commit so the clip
    * snaps to the grid as it moves. Identity/omitted = no snap. The app owns the grid (ADR-003).
    */
@@ -60,7 +67,7 @@ export interface ClipProps extends Omit<React.ComponentProps<'div'>, 'id' | 'onS
  * with PROPOSED seconds; the snap/clamp/persist DECISIONS live app-side (ADR-003). Place
  * inside a `position:relative` lane (e.g. a {@link TrackRow} lane).
  */
-export function Clip({ clip, viewport, onSelect, onMove, onTrim, rowHeight, onCrossTrack, snapSec, minLenSec, brackets = true, badge, className, style, children, ...props }: ClipProps) {
+export function Clip({ clip, viewport, onSelect, onMove, onTrim, rowHeight, onCrossTrack, onDuplicate, snapSec, minLenSec, brackets = true, badge, className, style, children, ...props }: ClipProps) {
   const vp = useResolvedViewport(viewport)
 
   const gesture = useBlockGesture({
@@ -73,6 +80,7 @@ export function Clip({ clip, viewport, onSelect, onMove, onTrim, rowHeight, onCr
     onSelect,
     rowHeight,
     onCrossTrack,
+    onDuplicate,
     snapSec,
     minLenSec,
   })
@@ -80,14 +88,25 @@ export function Clip({ clip, viewport, onSelect, onMove, onTrim, rowHeight, onCr
   // While dragging, render at the gesture's live preview (cursor-1:1, grid-snapped, no app
   // round-trip); otherwise at the committed props. The vertical offset (cross-track drag) is added
   // to the lane-centering translate so a diagonal drag both retimes and floats toward the new lane.
+  //
+  // Alt/Option-drag (duplicate) is the one exception: the block itself STAYS at its committed spot
+  // and a translucent ghost (below) tracks the cursor at the drop instead — signalling "a copy will
+  // land here, the original stays". A plain move renders exactly as before (the block follows the
+  // preview), so with Alt not held this whole path is unchanged.
   const previewing = gesture.preview
+  const bodyPreview = gesture.isDuplicating ? null : previewing
   const { left, width } = vp.rectFor(
-    previewing ? previewing.startSec : clip.startSec,
-    previewing ? previewing.endSec : clip.endSec,
+    bodyPreview ? bodyPreview.startSec : clip.startSec,
+    bodyPreview ? bodyPreview.endSec : clip.endSec,
   )
-  const offsetY = previewing ? previewing.offsetY : 0
+  const offsetY = bodyPreview ? bodyPreview.offsetY : 0
+
+  // The ghost's drop geometry — only computed while duplicating (needs the live preview).
+  const ghostPreview = gesture.isDuplicating ? previewing : null
+  const ghostRect = ghostPreview ? vp.rectFor(ghostPreview.startSec, ghostPreview.endSec) : null
 
   return (
+    <>
     <div
       data-slot="timeline-clip"
       data-clip-id={clip.id}
@@ -107,7 +126,7 @@ export function Clip({ clip, viewport, onSelect, onMove, onTrim, rowHeight, onCr
           ? 'border-primary bg-primary/15 text-foreground'
           : 'border-border bg-muted/40 text-muted-foreground',
         clip.hidden && 'border-dashed opacity-45',
-        'focus-visible:ring-2 focus-visible:ring-ring',
+        'focus-visible:ring-2 focus-visible:ring-highlight',
         className,
       )}
       // Geometry is OWNED by the component (viewport-derived): the consumer's `style` is spread FIRST
@@ -153,5 +172,35 @@ export function Clip({ clip, viewport, onSelect, onMove, onTrim, rowHeight, onCr
         </>
       )}
     </div>
+    {/*
+      Duplicate ghost: a translucent, dashed copy of the clip body that follows the cursor to the
+      drop while Alt/Option is held, so it's visibly a COPY (not the moving original). It carries the
+      copy cursor — and because it tracks the pointer 1:1, the pointer sits over it, so the OS shows
+      `copy` for the whole drag. Rendered only while duplicating; a plain move never mounts it, so
+      the non-duplicate render is byte-identical to before.
+    */}
+    {ghostPreview && ghostRect && (
+      <div
+        aria-hidden
+        data-slot="timeline-clip-ghost"
+        className={cn(
+          'absolute top-1/2 flex items-center gap-1.5 overflow-hidden rounded-md border border-dashed px-2 text-[11px]',
+          'h-[calc(100%-14px)] cursor-copy opacity-50',
+          clip.selected
+            ? 'border-primary bg-primary/15 text-foreground'
+            : 'border-border bg-muted/40 text-muted-foreground',
+        )}
+        style={{
+          left: ghostRect.left,
+          width: ghostRect.width,
+          transform: `translateY(calc(-50% + ${ghostPreview.offsetY}px))`,
+          zIndex: 31,
+        }}
+      >
+        {badge}
+        {clip.label && <span className="truncate">{clip.label}</span>}
+      </div>
+    )}
+    </>
   )
 }

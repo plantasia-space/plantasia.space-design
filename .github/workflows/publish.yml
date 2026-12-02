@@ -1,0 +1,191 @@
+# Publishes this package to npm when trunk carries a package.json version that
+# is not on the registry yet. A release is: bump the version, merge to trunk.
+#
+# Auth is npm Trusted Publishing (OIDC): no token is stored anywhere. npm only
+# accepts the publish from this exact repository and this exact file name, so
+# renaming this file means updating the trusted publisher on npmjs.com.
+#
+# After a publish it tags the commit vX.Y.Z and writes the GitHub Release, so every
+# version on npm maps to a commit. Nobody tags by hand.
+#
+# Run it by hand (Actions > Publish to npm > Run workflow) for a dry run: it
+# runs the same gate and packs the tarball without publishing.
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Run the gate and pack only; publish nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Is this version new?
+    # Only the private source repository publishes. The public mirror carries
+    # this file too and must stay silent.
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.v.outputs.name }}
+      version: ${{ steps.v.outputs.version }}
+      publish: ${{ steps.v.outputs.publish }}
+      tag: ${{ steps.v.outputs.tag }}
+      backfill: ${{ steps.v.outputs.backfill }}
+      git_head: ${{ steps.v.outputs.git_head }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$name/$version")
+          case "$code" in
+            200) publish=false ;;
+            404) publish=true ;;
+            *) echo "::error::registry answered $code for $name@$version"; exit 1 ;;
+          esac
+          tag=latest
+          case "$version" in *-*) tag=next ;; esac
+          if [ "$publish" = true ] && [ "$tag" = latest ]; then
+            latest=$(curl -fsS "https://registry.npmjs.org/-/package/$name/dist-tags" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).latest || '0.0.0'")
+            newer=$(node -p "const a='$version'.split('.').map(Number),b='$latest'.split('-')[0].split('.').map(Number);(a[0]-b[0]||a[1]-b[1]||a[2]-b[2])>0")
+            if [ "$newer" != true ]; then
+              echo "::error::$name@$version is not newer than the published latest ($latest); publishing it would move 'latest' backwards"
+              exit 1
+            fi
+          fi
+          # Already on npm but never tagged here (a release step that failed, or a version from
+          # before tags were automatic): tag it at the commit npm recorded for that version.
+          backfill=false
+          git_head=
+          if [ "$publish" = false ]; then
+            git_head=$(curl -fsS "https://registry.npmjs.org/$name/$version" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).gitHead || ''")
+            if [[ "$git_head" =~ ^[0-9a-f]{40}$ ]] && ! gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" >/dev/null 2>&1; then
+              backfill=true
+            fi
+          fi
+          {
+            echo "name=$name"
+            echo "version=$version"
+            echo "publish=$publish"
+            echo "tag=$tag"
+            echo "backfill=$backfill"
+            echo "git_head=$git_head"
+          } >> "$GITHUB_OUTPUT"
+          echo "$name@$version: registry $code, publish=$publish, tag=$tag, backfill=$backfill" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Gate and publish
+    needs: check
+    if: needs.check.outputs.publish == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm Trusted Publishing
+    env:
+      # The type-declaration build runs out of memory on the runner's default heap.
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: npm must support Trusted Publishing (11.5.1+)
+        run: node -e "const [a,b,c]=process.argv[1].split('.').map(Number);if(a<11||(a===11&&(b<5||(b===5&&c<1)))){console.error('npm '+process.argv[1]+' is too old');process.exit(1)}" "$(npm -v)"
+      - run: npm ci --ignore-scripts
+
+      # The gate: nothing reaches npm unless trunk is healthy.
+      - run: npm run components:check
+      - run: npm run theme:check
+      - run: npm run type-check
+      - run: npm test
+      - run: npm run guard
+
+      - name: Dry run
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        run: npm pack --dry-run
+      - name: Publish
+        if: needs.check.outputs.publish == 'true' && (github.event_name == 'push' || !inputs.dry_run)
+        run: npm publish --access public --tag "$TAG"
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+      - name: Summary
+        if: needs.check.outputs.publish == 'true' && (github.event_name == 'push' || !inputs.dry_run)
+        run: echo "Published $NAME@$VERSION" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          NAME: ${{ needs.check.outputs.name }}
+          VERSION: ${{ needs.check.outputs.version }}
+
+  release:
+    name: Tag and release
+    needs: [check, publish]
+    # After a publish in this run, or for a version that is on npm with no release here yet.
+    # always(): the second case runs although `publish` was skipped.
+    if: >-
+      always() && needs.check.result == 'success' && (
+        (needs.check.outputs.publish == 'true' && needs.publish.result == 'success'
+          && (github.event_name == 'push' || !inputs.dry_run))
+        || (needs.check.outputs.backfill == 'true' && github.event_name == 'push')
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the tag and the GitHub Release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the commit npm recorded can be older than this one
+      - name: Tag the published version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ needs.check.outputs.name }}
+          VERSION: ${{ needs.check.outputs.version }}
+          NPM_TAG: ${{ needs.check.outputs.tag }}
+          PUBLISHED_NOW: ${{ needs.check.outputs.publish }}
+          GIT_HEAD: ${{ needs.check.outputs.git_head }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag is already released; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Published by this run: this commit. Published earlier: the commit npm recorded.
+          target="$GITHUB_SHA"
+          if [ "$PUBLISHED_NOW" != true ]; then target="$GIT_HEAD"; fi
+          prerelease=()
+          if [ "$NPM_TAG" != latest ]; then prerelease=(--prerelease --latest=false); fi
+          # Push the tag with git, then make the release for that existing tag. GitHub refuses
+          # the Actions token a tag on a commit whose workflow files differ from the default
+          # branch's. That cannot happen for a version published by this run (it is the default
+          # branch head), only for an older commit being caught up after a workflow change:
+          # then a person runs the command in the warning once.
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            git tag "$tag" "$target"
+            if ! git push origin "$tag"; then
+              if [ "$PUBLISHED_NOW" = true ]; then exit 1; fi
+              echo "::warning::$tag was not tagged: ${target:0:7} has other workflow files than the default branch. Run once from a checkout: git tag $tag $target && git push origin $tag (the next run here writes the release)"
+              exit 0
+            fi
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$NAME $VERSION" --generate-notes "${prerelease[@]}"
+          echo "Released $tag at ${target:0:7}" >> "$GITHUB_STEP_SUMMARY"

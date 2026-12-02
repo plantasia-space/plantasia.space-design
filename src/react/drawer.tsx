@@ -6,9 +6,52 @@ import { Drawer as DrawerPrimitive } from "vaul"
 import { cn } from "./utils"
 
 function Drawer({
+  modal,
+  open,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
-  return <DrawerPrimitive.Root data-slot="drawer" {...props} />
+  // `modal={false}` promises the page BEHIND the drawer stays interactive. Underneath, the drawer is
+  // a modal Radix dialog layer, which disables outside pointer events by setting
+  // `pointer-events: none` on <body> — and it does that again on EVERY open. Vaul undoes it only
+  // once, when the drawer first mounts, so a non-modal drawer honours the promise on its first open
+  // and silently freezes the page on every open after that.
+  //
+  // So own that one style for as long as a non-modal drawer is open. It has to be OWNED, not just
+  // cleared once: a genuinely modal layer opened FROM the drawer (a Select, an on-screen numeric
+  // keypad, a confirm dialog) does still want the page blocked, and Radix only writes
+  // `pointer-events: none` for the FIRST such layer — which the drawer already is — so that layer
+  // would arrive to find the page open and have no way to close it. Track both and write whichever
+  // the top layer asks for.
+  React.useEffect(() => {
+    if (modal !== false) return
+    const { body } = document
+    // `open` when controlled; otherwise fall back to the DOM, so trigger-driven drawers are covered
+    // too — the promise is about `modal={false}`, not about how the drawer is opened.
+    const drawerIsOpen = () =>
+      open ?? Boolean(document.querySelector('[data-slot="drawer-content"][data-state="open"]'))
+    // Any open dialog layer that is NOT a drawer, i.e. one stacked on top of this one. A popover's
+    // content also carries role="dialog", but it is not modal: counting it would block the page under
+    // it, and the popover itself (which inherits pointer-events from <body>) could not be tapped.
+    const modalAbove = () =>
+      Boolean(
+        document.querySelector(
+          '[role="dialog"][data-state="open"]:not([data-vaul-drawer]):not([data-slot="popover-content"]),[role="alertdialog"][data-state="open"]:not([data-vaul-drawer])'
+        )
+      )
+    const sync = () => {
+      if (!drawerIsOpen()) return
+      const wanted = modalAbove() ? "none" : "auto"
+      if (body.style.pointerEvents !== wanted) body.style.pointerEvents = wanted
+    }
+    sync()
+    // `style` catches the layer writing `pointer-events`; `childList` catches a portal mounting or
+    // unmounting directly under <body>, which is how those stacked layers come and go.
+    const observer = new MutationObserver(sync)
+    observer.observe(body, { childList: true, attributes: true, attributeFilter: ["style"] })
+    return () => observer.disconnect()
+  }, [modal, open])
+
+  return <DrawerPrimitive.Root data-slot="drawer" modal={modal} open={open} {...props} />
 }
 
 function DrawerTrigger({
@@ -130,7 +173,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="drawer-header"
       className={cn(
-        "flex flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:text-left",
+        "flex flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5",
         className
       )}
       {...props}

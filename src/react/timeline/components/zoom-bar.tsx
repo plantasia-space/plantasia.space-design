@@ -84,7 +84,7 @@ export function ZoomBar({
   }
 
   const ghost =
-    'flex size-6 flex-none items-center justify-center rounded text-muted-foreground outline-none transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
+    'flex size-6 flex-none items-center justify-center rounded text-muted-foreground outline-none transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-highlight'
 
   return (
     <div data-slot="zoom-bar" className={cn('flex h-full min-w-0 items-center gap-1', className)} {...props}>
@@ -106,7 +106,7 @@ export function ZoomBar({
           if (e.key === 'ArrowUp') { onZoom(1 / stepFactor, 0.5); e.preventDefault() }
           else if (e.key === 'ArrowDown') { onZoom(stepFactor, 0.5); e.preventDefault() }
         }}
-        className="relative h-3.5 min-w-0 flex-1 cursor-ns-resize touch-none select-none overflow-hidden rounded-full bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="relative h-3.5 min-w-0 flex-1 cursor-ns-resize touch-none select-none overflow-hidden rounded-full bg-muted outline-none focus-visible:ring-2 focus-visible:ring-highlight"
         title="Drag up / down to zoom · double-click to fit"
       >
         <div className="pointer-events-none absolute inset-y-0 left-0 bg-primary/20" style={{ width: `${zoomedInFrac * 100}%` }} />

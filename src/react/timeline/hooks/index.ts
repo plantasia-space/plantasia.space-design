@@ -20,7 +20,7 @@ export type { TimelineDragState, UseTimelineDragOptions, TimelineDragHandle } fr
 // Block move/trim/select controller — the shared gesture wiring behind Clip/AudioClip
 // (and any custom block); also usable directly for a bespoke block component.
 export { useBlockGesture } from './use-block-gesture'
-export type { BlockGeometry, UseBlockGestureOptions, BlockGesture } from './use-block-gesture'
+export type { BlockGeometry, BlockDuplicateInfo, UseBlockGestureOptions, BlockGesture } from './use-block-gesture'
 
 // Vertical drag-to-reorder for a stack of lanes — the y-axis sibling of useBlockGesture.
 export { useTrackReorder } from './use-track-reorder'

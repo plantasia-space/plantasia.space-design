@@ -77,8 +77,9 @@ export type DesignThemeCatalog = {
   fontsByVersion: Record<string, DesignFontItem[]>;
   /**
    * GLOBAL brand record — a flat map of CSS-var-name (no leading `--`) → value, e.g.
-   * { 'xplorer-col-1': '#fff', 'ps-entity-track': 'oklch(…)' }. NOT per-preset. Apply with
-   * `buildBrandVars()` at :root. Optional so older catalogs (no brand) still validate.
+   * { 'xplorer-col-1': '#fff' }. NOT per-preset. Apply with `buildBrandVars()` at :root. Optional so
+   * older catalogs (no brand) still validate. The entity colours (`ps-entity-*`) are not brand: each
+   * preset carries its own in `styles.light` / `styles.dark`, emitted by `buildThemeVars`.
    */
   brand?: Record<string, string>;
 };

@@ -6,7 +6,7 @@ import * as React from "react"
 import { cn } from "./utils"
 
 /**
- * Header content slot — lets any page render arbitrary content (a title, a
+ * Header content slots — let any page render arbitrary content (a title, a
  * ButtonGroup, anything) INSIDE the app header, present from first paint.
  *
  * Unlike a scroll-driven sticky element, the slot content genuinely lives in
@@ -16,64 +16,129 @@ import { cn } from "./utils"
  * Anatomy:
  * - `<HeaderSlotProvider>` wraps the header + page tree (mounted once by the
  *   app so both `HeaderShell` and the page can reach it).
- * - `HeaderShell` renders `<HeaderSlotTarget />` internally; it registers the
- *   header's centered content node (a no-op when no provider is present).
+ * - `HeaderShell` renders a `<HeaderSlotTarget />` per region internally; each
+ *   registers a header node (a no-op when no provider is present).
  * - A page renders `<HeaderSlot>{node}</HeaderSlot>`; `node` is portalled into
- *   that target so it paints in the header band.
+ *   that region's target so it paints in the header.
  *
- * The slot doesn't know or care whether it holds text or buttons — "title" is
- * only the common case. Single center slot for now; named regions
- * (start / center / end) are an easy extension if a title and a right-aligned
- * action ever need to coexist.
+ * Three regions:
+ * - `center` (the default) — the flexible band between the corner clusters.
+ *   Content centres in it; the common case is a page title.
+ * - `end` — inside the header's TRAILING cluster, alongside the app's own
+ *   header actions. A page action belongs here when it should read as one of
+ *   those actions (sitting next to the overflow menu) rather than as page
+ *   content. Putting it at the right edge of `center` instead leaves it in a
+ *   different column, visibly adrift from the buttons it belongs with.
+ * - `below` — a full-width row UNDER the header's control row, inside the same
+ *   sticky element. For a page bar that must stay pinned right under the
+ *   header (tabs, a search row). A separate sticky bar next to the header is
+ *   two scroll layers, and on a busy page (iOS above all) they land on
+ *   different sub-pixel positions frame to frame, so the bar visibly jitters
+ *   against the header. Inside the header they move as one.
  */
 
-const HeaderSlotTargetContext = React.createContext<HTMLElement | null>(null)
+type HeaderSlotRegion = "center" | "end" | "below"
+
+type HeaderSlotTargets = Record<HeaderSlotRegion, HTMLElement | null>
+
+const HeaderSlotTargetsContext = React.createContext<HeaderSlotTargets>({
+  center: null,
+  end: null,
+  below: null,
+})
 const HeaderSlotRegisterContext = React.createContext<
-  ((el: HTMLElement | null) => void) | null
+  ((region: HeaderSlotRegion, el: HTMLElement | null) => void) | null
 >(null)
 
 /**
- * Owns the single slot target node. Must wrap both the header and the page
- * content so the header can expose the target and pages can fill it.
+ * Owns the slot target nodes. Must wrap both the header and the page content
+ * so the header can expose the targets and pages can fill them.
  */
 function HeaderSlotProvider({ children }: { children: React.ReactNode }) {
-  const [target, setTarget] = React.useState<HTMLElement | null>(null)
+  const [targets, setTargets] = React.useState<HeaderSlotTargets>({
+    center: null,
+    end: null,
+    below: null,
+  })
+  const register = React.useCallback(
+    (region: HeaderSlotRegion, el: HTMLElement | null) => {
+      setTargets((prev) => (prev[region] === el ? prev : { ...prev, [region]: el }))
+    },
+    []
+  )
   return (
-    <HeaderSlotRegisterContext.Provider value={setTarget}>
-      <HeaderSlotTargetContext.Provider value={target}>
+    <HeaderSlotRegisterContext.Provider value={register}>
+      <HeaderSlotTargetsContext.Provider value={targets}>
         {children}
-      </HeaderSlotTargetContext.Provider>
+      </HeaderSlotTargetsContext.Provider>
     </HeaderSlotRegisterContext.Provider>
   )
 }
 
 /**
- * Rendered internally by `HeaderShell`. Paints a centered, full-width band over
- * the header's flexible CENTER column, between the left and right control
- * clusters. Because it's a real grid column (not an overlay), its content can
- * never overlap the corner controls, and no pointer-events juggling is needed.
- * `w-full min-w-0` lets content either center (a title) or fill the space (a
- * search bar / a row of tabs). Renders nothing unless a `HeaderSlotProvider` is
- * present, so a bare `HeaderShell` behaves exactly as before.
+ * Rendered internally by `HeaderShell`, once per region.
+ *
+ * `center` paints a centered, full-width band over the header's flexible
+ * CENTER column, between the left and right control clusters. Because it's a
+ * real grid column (not an overlay), its content can never overlap the corner
+ * controls, and no pointer-events juggling is needed. `w-full min-w-0` lets
+ * content either center (a title) or fill the space (a search bar, tabs).
+ *
+ * `end` is a `display: contents` anchor inside the trailing cluster: it
+ * generates no box of its own, so page content becomes a direct flex child of
+ * that cluster and is spaced by the cluster's own rule, exactly like the app's
+ * buttons. That is also why an unfilled `end` costs nothing — an empty box
+ * would still take a slot in `space-x-*` and open a gap next to the last
+ * button on every page that never fills it.
+ *
+ * Renders nothing unless a `HeaderSlotProvider` is present, so a bare
+ * `HeaderShell` behaves exactly as before.
  */
-function HeaderSlotTarget({ className }: { className?: string }) {
+function HeaderSlotTarget({
+  region = "center",
+  className,
+}: {
+  region?: HeaderSlotRegion
+  className?: string
+}) {
   const register = React.useContext(HeaderSlotRegisterContext)
+  const ref = React.useCallback(
+    (el: HTMLElement | null) => register?.(region, el),
+    [register, region]
+  )
   if (!register) return null
   return (
     <div
-      ref={register}
-      className={cn("flex w-full min-w-0 items-center justify-center", className)}
+      ref={ref}
+      data-slot={`header-slot-target-${region}`}
+      className={cn(
+        region === "center"
+          ? "flex w-full min-w-0 items-center justify-center"
+          : region === "below"
+            ? // A block row that collapses to nothing while empty, so pages that never
+              // fill it keep the header exactly as tall as before.
+              "w-full min-w-0 empty:hidden"
+            : "contents",
+        className
+      )}
     />
   )
 }
 
 /**
- * Rendered by a page to fill the header slot with arbitrary content. Renders
- * nothing until the target is mounted (e.g. before the header hydrates, or if
- * no provider is present), then portals `children` into the header band.
+ * Rendered by a page to fill a header slot. Renders nothing until that
+ * region's target is mounted (e.g. before the header hydrates, or if no
+ * provider is present), then portals `children` into it.
  */
-function HeaderSlot({ children }: { children: React.ReactNode }) {
-  const target = React.useContext(HeaderSlotTargetContext)
+function HeaderSlot({
+  children,
+  region = "center",
+}: {
+  children: React.ReactNode
+  region?: HeaderSlotRegion
+}) {
+  const targets = React.useContext(HeaderSlotTargetsContext)
+  const target = targets[region]
   if (!target) return null
   // `display: contents` keeps Radix's portal wrapper out of the layout so the
   // slot content participates directly in the target's flexbox (truncation,
@@ -86,3 +151,4 @@ function HeaderSlot({ children }: { children: React.ReactNode }) {
 }
 
 export { HeaderSlot, HeaderSlotProvider, HeaderSlotTarget }
+export type { HeaderSlotRegion }

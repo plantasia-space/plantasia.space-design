@@ -7,12 +7,14 @@
  * can't express — button corner-brackets ([data-corner]), tab corner-legs ([data-tab-leg]),
  * segmented-group brackets, and the entity-frame corner cards. They MUST ship in the bundle or
  * consumers (which only load dist/styles.css) lose those decorations even though the components
- * render the marker spans. (base.css = an invasive global reset and fonts.css = @font-face are
- * intentionally NOT bundled — consumers own their reset + fonts.) */
+ * render the marker spans. (base.css = an invasive global reset is intentionally NOT bundled —
+ * consumers own their reset.)
+ *
+ * fonts.css is also left out of this bundle, but for a mechanical reason rather than a policy one:
+ * its `url('./fonts/…woff2')` paths are relative to that stylesheet, and the Tailwind CLI does not
+ * copy the files alongside `dist/styles.css`. Consumers import
+ * `plantasia.space-design/styles/fonts.css` directly and let their own bundler resolve and emit the
+ * woff2 — which is the whole point: this package ships the font bytes, so no app has to fetch a
+ * family from a third-party host (and hand it every visitor's IP) to render the token contract. */
 @import "tailwindcss";
-@source "../react";
-@import "../tokens.css";
-@import "./theme.css";
-@import "./effects.css";
-@import "./entity-frames.css";
-@import "../react/numeric-keyboard/numeric-keyboard.css";
+@import "./_parts.css";

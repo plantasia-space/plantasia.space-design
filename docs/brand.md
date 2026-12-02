@@ -6,7 +6,7 @@
 
 | Resource | Path / URL |
 |---|---|
-| Main app codebase | `plantasia-space-org/plantasia.space-root` (private GitHub) |
+| Main app codebase | the plantasia.space web app (not open source) |
 | Global CSS & tokens | `src/app/globals.css` |
 | UI components | `src/components/ui/` |
 | Copy/strings (EN) | `messages/en/*.json` |

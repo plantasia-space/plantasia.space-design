@@ -1,0 +1,478 @@
+/**
+ * ChatRail styles. Plain CSS (bundled into the package's dist/styles.css via styles/_build.css)
+ * rather than Tailwind utilities, because the rail's geometry is positional rather than a
+ * composition of spacing scales.
+ *
+ * Every colour comes from a token. The rail lays over an unknown surface — a live 3D scene, a
+ * video, a page — so it carries its own surface/foreground pair (`--chat-rail-row` /
+ * `--chat-rail-foreground`) instead of borrowing `--foreground`, which some consumers re-theme to
+ * a brand accent. `--chat-rail-row` is deliberately OPAQUE: everything that carries text — the
+ * message lines, the composer, the dock icon — sits on it, because a translucent surface over a
+ * moving scene is only readable by luck.
+ * Role colours are `--chat-role-*`. The composer's send chip and the row menu
+ * reuse the design system's own pairs (`--primary`/`--primary-foreground`, `--popover`/
+ * `--popover-foreground`), which already invert correctly between light and dark.
+ *
+ * Sizes are literal, not scaled: a 34px dock icon, 11px lines. The rail is meant to be small
+ * enough to forget about until someone speaks.
+ */
+
+.ps-chat-rail {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 90;
+  /* Percentages resolve against the containing block, which is the viewport OR a transformed
+     ancestor when a host frames the rail. `100vw` would overflow that frame. */
+  width: min(23.75rem, calc(100% - 2 * var(--ps-chat-rail-inset)));
+  font-size: 11px;
+  line-height: 1.45;
+  /* Pinned, not inherited: display names are arbitrary user text, and a host whose surrounding
+     surface uses a display or script face would render half the roster in it. */
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--chat-rail-foreground);
+  pointer-events: none;
+
+  --ps-chat-rail-inset: 12px;
+  --ps-chat-rail-bottom-clearance: 0px;
+}
+
+.ps-chat-rail > * {
+  pointer-events: auto;
+}
+
+/* The safe-area inset is applied per EDGE, so a top dock clears the notch and a side dock clears
+   a rounded corner in landscape — not just the bottom. The host adds its own bottom furniture
+   (a transport bar, a nav bar) through --ps-chat-rail-bottom-clearance; the rail cannot know. */
+.ps-chat-rail[data-edge='top'] {
+  top: calc(
+    var(--ps-chat-rail-inset) + env(safe-area-inset-top, 0px) +
+      var(--ps-chat-rail-top-clearance, 0px)
+  );
+  flex-direction: column-reverse;
+}
+
+.ps-chat-rail[data-edge='bottom'] {
+  bottom: calc(
+    var(--ps-chat-rail-inset) + env(safe-area-inset-bottom, 0px) +
+      var(--ps-chat-rail-bottom-clearance)
+  );
+}
+
+.ps-chat-rail[data-side='left'] {
+  left: calc(var(--ps-chat-rail-inset) + env(safe-area-inset-left, 0px));
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ps-chat-rail[data-side='right'] {
+  right: calc(var(--ps-chat-rail-inset) + env(safe-area-inset-right, 0px));
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* The bar is the rail's anchor: collapsed it is just the icon, expanded the composer joins it in
+   the same row. Keeping the icon on screen means there is always ONE visible control, in the
+   place the user tapped to open — no dismiss that only a keyboard can reach. */
+.ps-chat-rail__bar {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Never shorter than the icon: if a consumer's reset shrinks the button, the bar must not
+     collapse and let the icon spill out of the rail it is supposed to sit in. */
+  min-height: 34px;
+}
+
+/* Collapsed, the bar is ONLY the icon. Stretched full width it would be an invisible 380px strip
+   with pointer-events, swallowing clicks meant for whatever the rail is laying over. */
+.ps-chat-rail:not([data-open]) .ps-chat-rail__bar {
+  align-self: auto;
+}
+
+.ps-chat-rail[data-side='left'] .ps-chat-rail__bar {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.ps-chat-rail[data-side='right'] .ps-chat-rail__bar {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+/* Collapsed: one square, no radius, no border — a hole cut in the surface. It takes the message
+   slab rather than the scrim so the open rail is one material top to bottom; hover/drag lift it
+   TOWARDS the foreground, since a solid square cannot get its feedback from more opacity. */
+.ps-chat-rail__icon {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--chat-rail-row);
+  color: var(--chat-rail-foreground);
+  cursor: grab;
+  touch-action: none;
+  transition: background 120ms ease;
+}
+
+.ps-chat-rail__icon > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ps-chat-rail__icon:hover {
+  background: color-mix(in oklab, var(--chat-rail-row) 88%, var(--chat-rail-foreground));
+}
+
+.ps-chat-rail__icon:focus-visible {
+  outline: 1px solid var(--chat-rail-foreground);
+  outline-offset: 2px;
+}
+
+.ps-chat-rail__icon[data-dragging] {
+  cursor: grabbing;
+  background: color-mix(in oklab, var(--chat-rail-row) 88%, var(--chat-rail-foreground));
+}
+
+.ps-chat-rail__badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: color-mix(in oklab, var(--destructive) 78%, transparent);
+  color: var(--destructive-foreground);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* One line on its own opaque slab. It was a scrim fading to transparent by the far end, which is
+   pretty over a still image and unreadable over a live scene: the tail of every message — the half
+   that carries the meaning — competed with whatever moved behind it. The slab hugs its text
+   (`width: fit-content`, so the flex row does not stretch it) rather than banding the whole rail:
+   short messages stay small, and the rail keeps laying OVER the scene instead of walling it off. */
+.ps-chat-rail__line {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--chat-rail-row);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.ps-chat-rail[data-side='left'] .ps-chat-rail__line {
+  padding: 3px 24px 3px 10px;
+}
+
+.ps-chat-rail[data-side='right'] .ps-chat-rail__line {
+  padding: 3px 10px 3px 24px;
+}
+
+/* In flight: dim the WORDS, never the row. `opacity` on the line would take the slab down with
+   them — and a pending message can sit there for as long as the network is bad, which is exactly
+   when a half-transparent row over a moving scene is least readable. */
+.ps-chat-rail__line[data-status='pending'] .ps-chat-rail__name,
+.ps-chat-rail__line[data-status='pending'] .ps-chat-rail__text {
+  opacity: 0.55;
+}
+
+/* The sender's face, when the consumer supplies one. Inline with the words rather than a column
+   beside them: the slab hugs its text, and a floated portrait would give every one-word message a
+   two-line box. Sized in `em` so it tracks the line's own font instead of restating a pixel size
+   the rail would then have to keep in step at every breakpoint. */
+.ps-chat-rail__avatar {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.35em;
+  /* Optically centred on the text, not on the baseline — a circle sitting ON the baseline reads as
+     hanging above the line it belongs to. (`vertical-align` is set explicitly, so the baseline
+     change `overflow` brings to an inline-block does not reach this.) */
+  vertical-align: -0.4em;
+  /* CONTAINS whatever came in. The package's own `Avatar` writes its size as an inline style and
+     defaults to 32px, which no class can override — composed the obvious way it would otherwise
+     spill out of a ~15px slot and across the line above. A consumer that sizes its node to 100%
+     lands in the same place; one that does not is merely cropped rather than breaking the rail. */
+  overflow: hidden;
+}
+
+/* A node that does not size itself fills the slot. This is a default, not a guarantee: a node
+   carrying its own INLINE size — the package's own `Avatar` does, from its `size` prop — wins
+   against a class, so such a consumer sizes it to `100%` itself and lands in the same place. */
+.ps-chat-rail__avatar > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dimmed with the words while a message is in flight — a full-strength face over half-strength
+   text reads as though the picture were the message. */
+.ps-chat-rail__line[data-status='pending'] .ps-chat-rail__avatar {
+  opacity: 0.55;
+}
+
+.ps-chat-rail__name {
+  font-weight: 600;
+}
+
+.ps-chat-rail__line[data-role='creator'] .ps-chat-rail__name {
+  color: var(--chat-role-creator);
+}
+
+.ps-chat-rail__line[data-role='player'] .ps-chat-rail__name {
+  color: var(--chat-role-player);
+}
+
+.ps-chat-rail__line[data-role='spectator'] .ps-chat-rail__name {
+  color: var(--chat-role-spectator);
+}
+
+.ps-chat-rail__line[data-role='self'] .ps-chat-rail__name {
+  color: var(--chat-role-self);
+}
+
+.ps-chat-rail__text {
+  color: var(--chat-rail-foreground);
+}
+
+.ps-chat-rail__retry {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--destructive);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ps-chat-rail__linemenu {
+  position: absolute;
+  top: 1px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.ps-chat-rail[data-side='left'] .ps-chat-rail__linemenu {
+  right: 4px;
+}
+
+.ps-chat-rail[data-side='right'] .ps-chat-rail__linemenu {
+  left: 4px;
+}
+
+.ps-chat-rail__line:hover .ps-chat-rail__linemenu,
+.ps-chat-rail__line:focus-within .ps-chat-rail__linemenu {
+  opacity: 1;
+}
+
+/* While its menu is open the trigger must stay put: the menu portals out of the line, so focus
+   leaves it and neither :hover nor :focus-within holds — the menu would float with no anchor. */
+.ps-chat-rail__line:has([data-state='open']) .ps-chat-rail__linemenu {
+  opacity: 1;
+}
+
+/* Touch has no hover to reveal it — keep the trigger faintly present instead of unreachable. */
+@media (hover: none) {
+  .ps-chat-rail__linemenu {
+    opacity: 0.5;
+  }
+}
+
+.ps-chat-rail__linemenu-trigger {
+  height: 1rem;
+  width: 1rem;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--chat-rail-foreground);
+}
+
+.ps-chat-rail__linemenu-trigger > svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* Peek: each LINE carries its own fade, not the container. On the container a second message
+   arriving into an already-mounted peek would inherit the first one's in-flight animation and
+   could spend its whole life at the faded-out keyframe, never being seen.
+
+   This fade DOES take the slab with it, and that is on purpose: it is an entrance and an exit,
+   not a resting state. The line reaches full opacity by 12% and holds it until 82% — the whole
+   time anyone is actually reading it. Making the slab arrive at full strength instead would just
+   pop a black rectangle onto the scene. (Not to be confused with a pending row, which rests in
+   its dimmed state and therefore dims only its text.) */
+@keyframes psChatRailPeek {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.ps-chat-rail__peek {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.ps-chat-rail__peek > .ps-chat-rail__line {
+  /* Duration comes from the component, so the fade and the removal timer cannot drift apart. */
+  animation: psChatRailPeek var(--ps-chat-rail-peek-duration, 5s) ease-out both;
+}
+
+.ps-chat-rail[data-side='right'] .ps-chat-rail__peek {
+  align-items: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-chat-rail__peek {
+    animation-name: none;
+  }
+}
+
+.ps-chat-rail__feed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 100%;
+  max-height: min(20rem, 40dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.ps-chat-rail[data-side='right'] .ps-chat-rail__feed {
+  align-items: flex-end;
+}
+
+.ps-chat-rail__feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* The two meta lines sit on the same slab as the messages — they are text over a live scene too.
+   Their quietness is in the TEXT colour, not `opacity`, which would have thinned the slab under
+   them right back to the transparency the slab exists to remove. */
+.ps-chat-rail__empty {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--chat-rail-row);
+  font-size: 11px;
+  color: color-mix(in oklab, var(--chat-rail-foreground) 45%, transparent);
+  padding: 3px 8px;
+}
+
+.ps-chat-rail__footer {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--chat-rail-row);
+  font-size: 10px;
+  color: color-mix(in oklab, var(--chat-rail-foreground) 60%, transparent);
+  padding: 2px 8px;
+}
+
+/* The composer frame is the ONE boundary. It brightens on focus so the field needs no ring of its
+   own — the library Input would otherwise draw a second border inside this one and, on focus, a
+   heavy accent ring that bursts past the frame over the scene. */
+.ps-chat-rail__composer {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Same slab as the messages: what you are typing is text on the rail like any other, and a
+     translucent field under an opaque feed read as a different, lighter material. */
+  background: var(--chat-rail-row);
+  border: 1px solid var(--chat-rail-hairline);
+  padding: 6px 8px;
+  transition: border-color 120ms ease;
+}
+
+.ps-chat-rail__composer:focus-within {
+  border-color: color-mix(in oklab, var(--chat-rail-foreground) 42%, transparent);
+}
+
+.ps-chat-rail[data-side='right'] .ps-chat-rail__composer {
+  flex-direction: row-reverse;
+}
+
+/* The field is the library Input for behaviour + a11y, stripped to bare text inside the frame:
+   the composer border is the boundary, and focus-within on the composer is the focus signal.
+
+   Its COLOUR has to be pinned like every other colour on this rail. The library Input paints
+   itself with the host's `--foreground`, which a themed consumer is free to set to anything — a
+   brand accent, a near-black. Sitting on the rail's own slab, that is how you end up typing text
+   you cannot see. Text you are composing is the last thing allowed to depend on someone else's
+   palette. */
+.ps-chat-rail__input,
+.ps-chat-rail__input:focus,
+.ps-chat-rail__input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  height: 1.375rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--chat-rail-foreground);
+  caret-color: var(--chat-rail-foreground);
+  box-shadow: none;
+  outline: none;
+  font-size: 11px;
+}
+
+.ps-chat-rail__input::placeholder {
+  color: color-mix(in oklab, var(--chat-rail-foreground) 45%, transparent);
+}
+
+.ps-chat-rail__send {
+  flex-shrink: 0;
+  height: 1.5rem;
+  font-size: 10px;
+}
+
+@media (max-width: 767px) {
+  .ps-chat-rail {
+    --ps-chat-rail-inset: 14px;
+    width: calc(100% - 2 * var(--ps-chat-rail-inset));
+  }
+
+  .ps-chat-rail__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ps-chat-rail__icon > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ps-chat-rail__feed {
+    max-height: 42dvh;
+  }
+}

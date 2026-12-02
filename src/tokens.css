@@ -6,7 +6,10 @@
  * Theming contract: hosts may override the brand primitives (--xplorer-col-1/2) and
  * any semantic token at runtime by writing the custom property on :root or a subtree
  * (this is what plantasia.space-root's theme-config and EW Studio's studioTheme.js do).
- * Dark variant ships as a `.dark` class on <html> or any ancestor. */
+ * Dark is the DEFAULT — a document with no theme class renders dark. Light is an explicit
+ * opt-in: put `light` on <html> (next-themes does this for you), or on a subtree to make just that
+ * part light inside a dark document (see `.light:not(:root)`). The `.dark` class still works on <html> or any ancestor, for
+ * hosts that pin the mode themselves. */
 
 :root {
   /* ── Brand primitives ─────────────────────────────────────────────────── */
@@ -14,9 +17,9 @@
   --xplorer-col-2: #000000;
 
   /* ── Entity accents (Track square / Entangled World / Orbiter hexagon /
-        Collection / Clip) — one accent hue per entity type. The collection +
-        clip hues are PLACEHOLDERS chosen distinct from track(350)/world(230)/
-        orbiter(165); tune to brand. ───────────────────────────────────────── */
+        Collection / Clip) — one hue per entity type. These are the FALLBACK:
+        every theme preset carries its own set per mode (same hue, lightness and
+        chroma tuned to the preset), applied with the other theme vars. ────── */
   --ps-entity-track: oklch(0.78 0.12 350);
   --ps-entity-world: oklch(0.78 0.1 230);
   --ps-entity-orbiter: oklch(0.78 0.12 165);
@@ -60,7 +63,12 @@
   --divider: color-mix(in oklab, var(--border) 35%, transparent);
   --border-2: var(--xplorer-col-2);
   --input: oklch(0.9006 0 0);
-  --ring: oklch(0.8724 0.2723 143.4514);
+  --highlight: oklch(0.8724 0.2723 143.4514);
+  /* Module screens (plots inside audio modules) draw their accent as
+   * color-mix(in oklab, var(--highlight) <this>, var(--foreground)), mixed on their own element so a
+   * preset applied to any subtree still reaches it. Light surfaces pull a pale highlight 30% toward the
+   * foreground to keep contrast. */
+  --highlight-weight: 70%;
   --chart-1: var(--xplorer-col-1);
   --chart-2: oklch(0.9006 0 0);
   --chart-3: oklch(0 0 0);
@@ -73,17 +81,14 @@
   --sidebar-accent: oklch(0 0 0);
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0 0 0);
-  --sidebar-ring: oklch(0.8738 0.2755 142.1106);
+  --sidebar-highlight: oklch(0.8738 0.2755 142.1106);
 
   /* ── Typography ───────────────────────────────────────────────────────── */
-  /* Body face is Inter (per DESIGN.md and what every app actually loads).
-   * plantasia.space-root's local tokens said 'Lato' for both sans and serif but never
-   * loaded it — both reconciled here to the font that really renders; serif stays an
-   * alias of sans exactly as in the source. */
-  --font-sans: 'Inter', sans-serif;
-  --font-serif: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-title: 'Orbit', sans-serif;
+  /* No font families here. --font-sans / --font-serif / --font-mono / --font-title come ONLY from
+   * the theme catalog the dashboard publishes (`buildFontVars` in plantasia.space-design/theme).
+   * A default written here would paint first and win whenever the catalog is late, so the site
+   * showed two different fonts depending on the machine. Unset means the app failed to apply the
+   * catalog — that has to be visible, not papered over. */
   --tracking-normal: normal;
 
   /* ── Radius scale (sharp-corner brand: base radius is 0) ─────────────── */
@@ -106,6 +111,24 @@
         none keeps the borderless brand flat; a theme can opt in. */
   --frame-shadow: none;
 
+  /* ── Corner card — the brand card's brackets. The card is transparent and unlifted; it sits on
+        whatever background it lands on, and the four corner brackets are its only mark: thin,
+        sitting just outside the edge, revealed on hover rather than drawn as a hard line. */
+  --corner-card-radius: 0px;
+  /* The brackets trace the card's own edge and stay INSIDE its box. Anything else escapes the
+     element, and a card is routinely placed inside something that clips — a collapsible, an
+     accordion, a scroll area — which slices off whichever corners sit nearest that edge. */
+  --corner-card-corner-offset: 0px;
+  --corner-card-corner-size: 14px;
+  --corner-card-corner-weight: 1px;
+  /* How loud a bracket is allowed to be. Every corner color — entity accent, destructive, plain
+     border — is diluted to this much before it is drawn, which is what keeps an accent present
+     without it becoming a hard outline. Shared by both corner cards.
+     Light needs more of it than dark: a dark line on a bright surface reads as thinner and quieter
+     than a light line on black, so matching the two numerically would make the light card fainter
+     than the dark one. The dark override below drops it back. */
+  --corner-card-corner-strength: 32%;
+
   /* ── Shadows — all zero by design; depth comes from borders ───────────── */
   --shadow-2xs: 0 0 0 0 hsl(0 0% 0% / 0);
   --shadow-xs: 0 0 0 0 hsl(0 0% 0% / 0);
@@ -127,8 +150,46 @@
   --surface-glass: hsl(0 0% 100% / 0.55);
   --surface-clear: hsl(0 0% 100% / 0.4);
   --surface-border: hsl(0 0% 0% / 0.08);
+
+  /* ── Chat rail — a chat that lays over an unknown surface (a live scene, a video, a page).
+        It carries its OWN surface/foreground pair rather than borrowing --foreground, which some
+        consumers re-theme to a brand accent, and its own hairline for the composer + menu edge.
+        Light values here; the dark overrides below are what the design was drawn against.
+
+        The surface is OPAQUE — it replaced a translucent scrim that fell apart in practice: the
+        rail's job is to be readable over something it knows nothing about, and any transparency
+        eventually puts a bright patch of scene behind a letter. The rail earns its quietness by
+        being SMALL (each slab is only as wide as its words), not by being see-through. */
+  --chat-rail-foreground: oklch(0 0 0);
+  --chat-rail-hairline: oklch(0 0 0 / 0.16);
+  --chat-rail-row: oklch(1 0 0);
+
+  /* Sender identity is name COLOUR alone. These deliberately do NOT alias the entity accents
+     (--ps-entity-orbiter/world), even though the dark values match them: those are brand
+     primitives a host may re-theme freely and they carry no contrast guarantee, which is exactly
+     what text colour cannot afford. Light values are darkened to stay legible on a light scrim. */
+  --chat-role-creator: oklch(0.52 0.12 165);
+  --chat-role-player: oklch(0.48 0.1 230);
+  --chat-role-spectator: oklch(0 0 0 / 0.55);
+  /* Your own name takes the fourth accent rather than the text colour — sharing it with the
+     message body made "you" read as part of the sentence. */
+  --chat-role-self: oklch(0.52 0.11 70);
 }
 
+/* Dark is the DEFAULT, light is the explicit opt-in.
+ *
+ * `:root:not(.light)` (0,2,0) outranks the `:root` light block above (0,1,0), so a document that
+ * has decided NOTHING renders dark. That is the whole point: light used to live on bare `:root`,
+ * which made white the state of the DOM — every race, every hydration gap, every moment before a
+ * theme class was written painted the page white, and no amount of fixing WHO sets `.dark` could
+ * change what happens when nobody has set it yet.
+ *
+ * `.dark` stays in the selector so hosts that pin the class themselves (orbiters' shell, EW Studio)
+ * keep working unchanged, and so a `.dark` subtree inside a `.light` page still goes dark.
+ *
+ * To get light you must now ASK, by putting `light` on <html> — which is exactly what next-themes
+ * does when the user picks it. */
+:root:not(.light),
 .dark {
   --background: oklch(0 0 0);
   --foreground: oklch(1 0 0);
@@ -156,7 +217,9 @@
   --divider: color-mix(in oklab, var(--border) 35%, transparent);
   --border-2: var(--xplorer-col-1);
   --input: oklch(0.5897 0 0);
-  --ring: oklch(0.8724 0.2723 143.4514);
+  --highlight: oklch(0.8724 0.2723 143.4514);
+  /* Module screens: the preset's --highlight as is on dark surfaces (see the light block). */
+  --highlight-weight: 100%;
   --chart-1: var(--xplorer-col-2);
   --chart-2: oklch(1 0 0);
   --chart-3: oklch(0.9006 0 0);
@@ -169,7 +232,7 @@
   --sidebar-accent: oklch(1 0 0);
   --sidebar-accent-foreground: oklch(0 0 0);
   --sidebar-border: oklch(1 0 0);
-  --sidebar-ring: oklch(0.8738 0.2755 142.1106);
+  --sidebar-highlight: oklch(0.8738 0.2755 142.1106);
 
   --blur-bg: #000000cf;
 
@@ -180,4 +243,79 @@
   --surface-glass: hsl(0 0% 0% / 0.34);
   --surface-clear: hsl(0 0% 0% / 0.08);
   --surface-border: hsl(0 0% 100% / 0.12);
+
+  /* A light bracket on black carries further than a dark one on white, so dark stays subtler. */
+  --corner-card-corner-strength: 12%;
+
+  /* Chat rail, dark — the values the rail was designed against. Black slabs under white text; the
+     role hues match the entity accents by design (orbiter green for the room's creator, world blue
+     for a joined player) without aliasing them. */
+  --chat-rail-foreground: oklch(1 0 0);
+  --chat-rail-hairline: oklch(1 0 0 / 0.16);
+  --chat-rail-row: oklch(0 0 0);
+
+  --chat-role-creator: oklch(0.78 0.12 165);
+  --chat-role-player: oklch(0.78 0.1 230);
+  --chat-role-spectator: oklch(1 0 0 / 0.5);
+  --chat-role-self: oklch(0.82 0.1 70);
+}
+
+/* A `light` subtree inside a dark document: the light values of exactly the tokens `.dark`
+ * sets, so the brand primitives, fonts and shapes a host wrote above it still reach it. */
+.light:not(:root) {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: var(--xplorer-col-2);
+  --primary-foreground: oklch(100% 0.00011 271.152);
+  --secondary: var(--xplorer-col-1);
+  --secondary-foreground: var(--xplorer-col-2);
+  --muted: oklch(1 0 0);
+  --muted-foreground: oklch(0 0 0);
+  --accent: oklch(0% 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(62.793% 0.25768 29.223);
+  --destructive-foreground: oklch(100% 0.00011 271.152);
+  --success: oklch(0.7 0.15 145);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.72 0.16 75);
+  --warning-foreground: oklch(0.28 0.06 75);
+  --success-on-soft: color-mix(in oklab, var(--success) 55%, black 45%);
+  --warning-on-soft: color-mix(in oklab, var(--warning) 55%, black 45%);
+  --border: oklch(0 0 0);
+  --divider: color-mix(in oklab, var(--border) 35%, transparent);
+  --border-2: var(--xplorer-col-2);
+  --input: oklch(0.9006 0 0);
+  --highlight: oklch(0.8724 0.2723 143.4514);
+  /* Module screens: light surfaces pull the highlight 30% toward the foreground (see :root). */
+  --highlight-weight: 70%;
+  --chart-1: var(--xplorer-col-1);
+  --chart-2: oklch(0.9006 0 0);
+  --chart-3: oklch(0 0 0);
+  --chart-4: oklch(0.8738 0.2755 142.1106);
+  --chart-5: var(--xplorer-col-2);
+  --sidebar: var(--background);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: var(--xplorer-col-1);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0 0 0);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0 0 0);
+  --sidebar-highlight: oklch(0.8738 0.2755 142.1106);
+  --blur-bg: #ffffffeb;
+  --surface-frosted: var(--blur-bg);
+  --surface-glass: hsl(0 0% 100% / 0.55);
+  --surface-clear: hsl(0 0% 100% / 0.4);
+  --surface-border: hsl(0 0% 0% / 0.08);
+  --corner-card-corner-strength: 32%;
+  --chat-rail-foreground: oklch(0 0 0);
+  --chat-rail-hairline: oklch(0 0 0 / 0.16);
+  --chat-rail-row: oklch(1 0 0);
+  --chat-role-creator: oklch(0.52 0.12 165);
+  --chat-role-player: oklch(0.48 0.1 230);
+  --chat-role-spectator: oklch(0 0 0 / 0.55);
+  --chat-role-self: oklch(0.52 0.11 70);
 }

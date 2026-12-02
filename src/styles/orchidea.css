@@ -1,0 +1,5 @@
+/* Orchidea's pieces (the chat, the orchid, the floating dock) for an app with its own Tailwind that
+ * scans this package: its own build supplies the utilities, so this adds only their own CSS. */
+@import "../react/orchidea-chat/orchidea-chat.css";
+@import "../react/orchidea/orchidea.css";
+@import "../react/floating-dock.css";

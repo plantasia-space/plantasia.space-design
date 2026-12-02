@@ -8,7 +8,9 @@
    they're invisible and nudged inward; on hover they fade in and slide out to
    frame the button. Markup: four <span data-corner="tl|tr|bl|br"> children on a
    relative, overflow-visible host. --corner-color may be set per-variant and
-   falls back to the text color. */
+   falls back to the text color. The radius is computed here from --radius, not
+   read from --radius-md: that one is resolved once at :root, so a theme scoped
+   to a surface (a studio header) would never reach the brackets. */
 [data-corner] {
   position: absolute;
   width: var(--btn-corner-size);
@@ -23,7 +25,7 @@
   left: var(--btn-corner-offset);
   border-top-width: var(--btn-corner-weight);
   border-left-width: var(--btn-corner-weight);
-  border-top-left-radius: var(--radius-md);
+  border-top-left-radius: calc(var(--radius) - 2px);
   transform: translate(4px, 4px);
 }
 [data-corner='tr'] {
@@ -31,7 +33,7 @@
   right: var(--btn-corner-offset);
   border-top-width: var(--btn-corner-weight);
   border-right-width: var(--btn-corner-weight);
-  border-top-right-radius: var(--radius-md);
+  border-top-right-radius: calc(var(--radius) - 2px);
   transform: translate(-4px, 4px);
 }
 [data-corner='bl'] {
@@ -39,7 +41,7 @@
   left: var(--btn-corner-offset);
   border-bottom-width: var(--btn-corner-weight);
   border-left-width: var(--btn-corner-weight);
-  border-bottom-left-radius: var(--radius-md);
+  border-bottom-left-radius: calc(var(--radius) - 2px);
   transform: translate(4px, -4px);
 }
 [data-corner='br'] {
@@ -47,7 +49,7 @@
   right: var(--btn-corner-offset);
   border-bottom-width: var(--btn-corner-weight);
   border-right-width: var(--btn-corner-weight);
-  border-bottom-right-radius: var(--radius-md);
+  border-bottom-right-radius: calc(var(--radius) - 2px);
   transform: translate(-4px, -4px);
 }
 :hover > [data-corner] {
@@ -100,6 +102,29 @@
   transform: translate(0, 0);
 }
 
+/* StepNav: the current step is framed by its brackets in full ink (no fill); a blocked step
+   doesn't frame itself on hover, since it can't be entered. */
+[data-slot='step-nav-item'][aria-current='step'] > [data-corner] {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+[data-slot='step-nav-item'][data-blocked]:hover > [data-corner] {
+  opacity: 0;
+}
+
+/* Guided tutorial: the element a step points at (the runner marks it `data-tutorial-target`) takes
+   the attention breathe below (ps-attention-breathe), tinted by --tutorial-accent. It is keyed on an
+   attribute, not a class, so a React re-render that rewrites the element's className keeps it. For
+   the step it borrows the element's border colour, shadow and animation, like the attention cue does.
+   The card's "Your turn" dot breathes too. */
+@keyframes ps-tutorial-breath {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.tutorial-turn-dot {
+  animation: ps-tutorial-breath 2.4s ease-in-out infinite;
+}
+
 /* ── Hairline tab corner legs ───────────────────────────────────────────────
    Two 1px vertical legs at the bottom corners of a tab trigger that fade in
    (after the underline) to anchor the active underline to the track. Markup:
@@ -125,6 +150,25 @@
 [data-state='active'] > [data-tab-leg] {
   opacity: 1;
 }
+/* Vertical tabs: the hairline stands on the list's left edge, so the legs lie
+   flat at its two ends and point into the row (bl = the top end, br = the
+   bottom end). */
+[data-orientation='vertical'] > [data-tab-leg] {
+  left: -1px;
+  right: auto;
+  bottom: auto;
+  width: 7px;
+  height: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 1px solid var(--primary);
+}
+[data-orientation='vertical'] > [data-tab-leg='bl'] {
+  top: -4px;
+}
+[data-orientation='vertical'] > [data-tab-leg='br'] {
+  bottom: -4px;
+}
 
 /* ── Segmented button group ─────────────────────────────────────────────────
    Inside a segmented group the brackets must stay within the rail: offset flips
@@ -149,6 +193,15 @@
 [data-slot='button-group'] > [data-slot='button'][data-variant='ghost']:hover {
   color: var(--foreground);
   background-color: transparent;
+}
+/* tone="nav": the buttons not chosen are places to go, not muted options — full colour, and a
+   soft fill answers the pointer and the keyboard. */
+[data-slot='button-group'][data-tone='nav'] > [data-slot='button'][data-variant='ghost'] {
+  color: var(--foreground);
+}
+[data-slot='button-group'][data-tone='nav'] > [data-slot='button'][data-variant='ghost']:hover,
+[data-slot='button-group'][data-tone='nav'] > [data-slot='button'][data-variant='ghost']:focus-visible {
+  background-color: color-mix(in oklch, var(--foreground) 8%, transparent);
 }
 
 /* Sidebar rows re-parameterize the corners: slightly negative offset so the
@@ -338,7 +391,7 @@ svg.lucide {
    "This input needs you now": a breathing border + glow that draws the eye to the one control that
    wants attention (ported from the EW studio combo's call-to-attention pulse). Opt-in via the
    `.ps-attention` class — input-like components add it when their `attention` prop is set and the
-   field is still empty. Colour comes from `--attention` (falls back to the focus `--ring`) so a
+   field is still empty. Colour comes from `--attention` (falls back to the focus `--highlight`) so a
    consumer can theme it (e.g. the studio's green) by setting `--attention`. Stops while focused /
    open (the user is already there) and honours reduced-motion. */
 @keyframes ps-attention-breathe {
@@ -347,10 +400,10 @@ svg.lucide {
     box-shadow: 0 0 0 0 transparent;
   }
   50% {
-    border-color: var(--attention, var(--ring));
+    border-color: var(--attention, var(--highlight));
     box-shadow:
-      0 0 0 1px var(--attention, var(--ring)),
-      0 0 16px color-mix(in srgb, var(--attention, var(--ring)) 50%, transparent);
+      0 0 0 1px var(--attention, var(--highlight)),
+      0 0 16px color-mix(in srgb, var(--attention, var(--highlight)) 50%, transparent);
   }
 }
 .ps-attention {
@@ -361,6 +414,29 @@ svg.lucide {
 .ps-attention[aria-expanded="true"] {
   animation: none;
 }
+[data-tutorial-target] {
+  --attention: var(--tutorial-accent, var(--highlight));
+  animation: ps-attention-breathe 2.4s ease-in-out infinite;
+}
+/* Something is getting ready: a short stretch of colour sweeps along a thin line, again and again.
+   The inner span carries the colour (set by the component); only its transform moves, so the
+   sweep keeps going while the page is busy. */
+@keyframes ps-loading-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.ps-loading-line > span {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40%;
+  animation: ps-loading-sweep 1.2s ease-in-out infinite;
+}
+
 /* Honour the OS "reduce motion" setting for THIS file's motion vocabulary:
    the attention cue stops and the one-shot fade-in entrance resolves
    instantly to its end state rather than sliding/fading. Functional transitions
@@ -371,8 +447,21 @@ svg.lucide {
    class list to drift). */
 @media (prefers-reduced-motion: reduce) {
   .ps-attention,
-  .animate-fade-in {
+  .animate-fade-in,
+  .tutorial-turn-dot,
+  [data-tutorial-target] {
     animation: none;
+  }
+  /* Still, the tutorial target keeps a mark: the cue's lit frame, held. */
+  [data-tutorial-target] {
+    border-color: var(--attention);
+    box-shadow: 0 0 0 1px var(--attention), 0 0 16px color-mix(in srgb, var(--attention) 50%, transparent);
+  }
+  /* The loading line stays, still and across the whole width. */
+  .ps-loading-line > span {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
   }
 }
 

@@ -19,6 +19,7 @@ export * from './format'
 export * from './quantize'
 export * from './reorder'
 export * from './peaks'
+export * from './note-model'
 export type {
   TimelineScale,
   TimelineViewportValue,

@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
-import { Bell, Brackets, Home, Library, Lock, MoreHorizontal, Play, Plus, Search, Settings, SkipForward, Square, Volume2 } from 'lucide-react';
+import { RoutingStatesDemo } from './audio-controls-demo/RoutingStatesDemo.tsx';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Bell, Brackets, Orbit, Radius, Home, Library, Lock, MoreHorizontal, Play, Plus, Search, Settings, SkipForward, Square, Volume2 } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -29,6 +30,9 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   Kbd,
   Popover,
@@ -49,12 +53,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  EntityPreviewRow,
   EntitySearchCombobox,
   FilterGroup,
   FilterItem,
   FourCornerCard,
   HeaderShell,
   Input,
+  Textarea,
   Label,
   Sidebar,
   SidebarContent,
@@ -63,6 +69,8 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInput,
+  SidebarInset,
   SidebarMenu,
   SidebarMenuAction,
   SidebarMenuBadge,
@@ -72,6 +80,8 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
+  SidebarTrigger,
+  useSidebar,
   Select,
   SelectContent,
   SelectItem,
@@ -86,6 +96,12 @@ import {
   TabsTrigger,
   ToggleGroup,
   ToggleGroupItem,
+  ChoiceTiles,
+  LicenceRights,
+  LicenceGuidance,
+  LicenceCredits,
+  LicenseBadge,
+  ChoiceTile,
   TwoCornerCard,
   // Studio editing primitives (promoted from EW). `Section` is aliased because
   // the playground already has a local layout helper of the same name.
@@ -93,6 +109,8 @@ import {
   Field,
   PropRow,
   ColorControl,
+  cctColor,
+  hsiColor,
   SwatchRow,
   Panel,
   InspectorPanel,
@@ -101,9 +119,13 @@ import {
   CenterPlayButton,
   ActionButtonGroup,
   useCollapseBelow,
+  BottomDock,
+  BottomDockTrigger,
 } from '../../src/react/index.ts';
 import {
+  AudioSlider,
   Knob,
+  LevelMeter,
   Param,
   Slider as ArrowSlider,
   Switch as ArrowSwitch,
@@ -114,6 +136,17 @@ import { NumericKeyboardProvider } from '../../src/react/numeric-keyboard/index.
 import { Icon, ICON_NAMES, ICONS } from '../../src/react/icons/index.ts';
 import { ThemePanel } from './ThemePanel.jsx';
 import { StudioTimelineDemo } from './timeline-demo/StudioTimelineDemo.tsx';
+import { EnvelopeDemo, KeysDemo, KnobLooksDemo, ModuleChainAssignDemo, ModuleChainOverviewDemo, ModuleCornersDemo, ModulePanelDemo, ModuleScreenDemo, RoutingShapesDemo, RoutingSystemDemo, MultisliderDemo, RangeDemo } from './audio-controls-demo/AudioControlsDemo.jsx';
+import { ChatRailDemo } from './chat-rail-demo/ChatRailDemo.tsx';
+import { OrchideaChatDemo } from './orchidea-chat-demo/OrchideaChatDemo.tsx';
+import { CreditsDemo } from './credits-demo/CreditsDemo.tsx';
+import { PlantLoadersDemo } from './plant-loaders-demo/PlantLoadersDemo.tsx';
+import { StepNavDemo } from './step-nav-demo/StepNavDemo.tsx';
+import { TutorialDemo } from './tutorial-demo/TutorialDemo.tsx';
+import { PianoRollDemo } from './piano-roll-demo/PianoRollDemo.tsx';
+import { DataListDemo } from './data-list-demo/DataListDemo.jsx';
+import { ImageCropperDemo } from './image-cropper-demo/ImageCropperDemo.jsx';
+import { ImageUploaderDemo } from './image-cropper-demo/ImageUploaderDemo.jsx';
 import { Ref, CopyButton, RefChip, buildSectionRef, slugify } from './refs.jsx';
 
 // Developer UI kit — one page, tabbed by area, mirroring the section taxonomy of
@@ -142,7 +175,7 @@ const COLOR_TOKENS = [
   '--border',
   '--border-2',
   '--input',
-  '--ring',
+  '--highlight',
 ];
 
 // One accent per entity type — also part of the GLOBAL brand (Brand Editor), not per-theme.
@@ -176,10 +209,73 @@ const BUTTON_VARIANTS = [
   'link',
 ];
 
-function Section({ title, id, desc, children }) {
-  const sid = id ?? slugify(title);
+// A stand-in for a real analyser: a loop with a hard downbeat and a tail, hot enough now and then
+// to light the meter's saturation cap. Level meters look inert against a steady tone, so the demo
+// gives them something with transients to actually show.
+function demoSignal() {
+  const t = performance.now() / 1000;
+  const phase = ((t * 104) / 60) % 1;
+  return Math.max(0.004, 0.16 + 0.7 * Math.exp(-phase * 5.2) + 0.09 * Math.sin(t * 0.7));
+}
+
+function BottomDockDemo() {
+  const [size, setSize] = useState(220);
+  const [open, setOpen] = useState(true);
+  const [tab, setTab] = useState('modules');
   return (
-    <section style={{ marginBottom: '3rem' }}>
+    <div
+      data-testid="bottom-dock-demo"
+      style={{ height: 520, display: 'flex', flexDirection: 'column', border: '1px solid var(--border)', borderRadius: 12, overflow: 'hidden' }}
+    >
+      <div style={{ flex: 1, minHeight: 0, display: 'grid', placeItems: 'center', background: 'var(--muted)', color: 'var(--muted-foreground)', fontSize: '0.85rem' }}>
+        Stage · dock {open ? `${size}px` : 'collapsed'}
+      </div>
+      <BottomDock
+        size={size}
+        onSizeChange={setSize}
+        open={open}
+        onOpenChange={setOpen}
+        minSize={140}
+        maxFraction={0.7}
+        bar={
+          <>
+            <Tabs value={tab} onValueChange={setTab}>
+              <TabsList>
+                <TabsTrigger value="modules">Modules</TabsTrigger>
+                <TabsTrigger value="dimensions">Dimensions</TabsTrigger>
+              </TabsList>
+            </Tabs>
+            <span style={{ flex: 1 }} />
+            <BottomDockTrigger asChild>
+              <Button variant="ghost" size="sm">Studio</Button>
+            </BottomDockTrigger>
+          </>
+        }
+      >
+        <div style={{ padding: '0.75rem', fontSize: '0.85rem' }}>
+          {tab === 'modules' ? 'Module chain goes here.' : 'Dimension routing goes here.'}
+        </div>
+      </BottomDock>
+    </div>
+  );
+}
+
+// Search: while there is a query, every tab renders at once and each Section shows itself only when
+// it matches (all words of the query, in its title, id, description or keywords) — or when its whole
+// tab matched by name. Everything outside a matching Section is hidden by CSS (app.css, .search-group).
+const SearchContext = createContext({ query: '', tabMatch: true });
+
+function matchesQuery(query, ...texts) {
+  const hay = texts.filter((t) => typeof t === 'string').join(' ').toLowerCase();
+  return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
+}
+
+function Section({ title, id, desc, keywords, children }) {
+  const sid = id ?? slugify(title);
+  const { query, tabMatch } = useContext(SearchContext);
+  if (query && !tabMatch && !matchesQuery(query, title, sid, desc, keywords)) return null;
+  return (
+    <section id={sid} style={{ marginBottom: '3rem', scrollMarginTop: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         <h2 style={{ fontSize: '1.25rem', margin: 0 }}>{title}</h2>
         <RefChip>{sid}</RefChip>
@@ -282,6 +378,13 @@ function ButtonsTab() {
             <Button variant="ghost">inactive</Button>
           </ButtonGroup>
         </Ref>
+        <Ref component="ButtonGroup" note='tone="nav": places to go, full colour, a soft fill on hover'>
+          <ButtonGroup tone="nav" className="flex-col items-stretch">
+            <Button className="justify-start">open</Button>
+            <Button variant="ghost" className="justify-start">another place</Button>
+            <Button variant="ghost" className="justify-start">another place</Button>
+          </ButtonGroup>
+        </Ref>
       </Section>
       <Section
         id="corner-button"
@@ -326,10 +429,82 @@ function ButtonsTab() {
   );
 }
 
+// The three sample entities from the design file, each with its signature shape.
+const CORNER_CARD_SAMPLES = [
+  { shape: 'square', entity: 'track', label: 'track', title: 'Signal / Departure', sub: '3:42 · 2 days ago', accent: 'var(--ps-entity-track)' },
+  { shape: 'hex', entity: 'orbiter', label: 'orbiter', title: 'Mycelium Array', sub: 'MIDI · 4 sensors', accent: 'var(--ps-entity-orbiter)' },
+  { shape: 'diamond', entity: 'collection', label: 'collection', title: 'Around the Fire', sub: '12 tracks · 3 worlds', accent: 'var(--ps-entity-collection)' },
+];
+
+function SampleShape({ shape, accent }) {
+  const base = { width: 40, height: 40 };
+  const style =
+    shape === 'square'
+      ? { ...base, border: `2px solid ${accent}`, background: 'transparent' }
+      : shape === 'diamond'
+        ? { ...base, background: accent, opacity: 0.9, clipPath: 'polygon(50% 0,100% 50%,50% 100%,0 50%)' }
+        : { width: 42, height: 42, background: accent, opacity: 0.9, clipPath: 'polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)' };
+  return <div style={style} />;
+}
+
+function CornerCardGrid() {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 20 }}>
+      {CORNER_CARD_SAMPLES.map((s) => (
+        <FourCornerCard key={s.label} entity={s.entity} contentClassName="p-5">
+          <SampleShape shape={s.shape} accent={s.accent} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 16 }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: s.accent, display: 'inline-block' }} />
+            <span style={{ font: '10.5px var(--font-mono)', textTransform: 'uppercase', letterSpacing: '.08em', color: 'var(--muted-foreground)' }}>
+              {s.label}
+            </span>
+          </div>
+          <div style={{ fontSize: 15.5, fontWeight: 600, marginTop: 8 }}>{s.title}</div>
+          <div style={{ fontSize: 12.5, marginTop: 3, color: 'var(--muted-foreground)' }}>{s.sub}</div>
+        </FourCornerCard>
+      ))}
+    </div>
+  );
+}
+
+/* One grid, on the page's own background. The card follows the theme through its tokens, so use
+ * the light/dark toggle at the top of the kit to judge both — there is nothing here to switch. */
+function CornerCardsDemo() {
+  return (
+    <div style={{ padding: '8px 0 4px' }}>
+      <div style={{ font: '11px var(--font-mono)', letterSpacing: '.08em', color: 'var(--muted-foreground)', marginBottom: 22 }}>
+        hover a card to reveal its corners · flip the kit's light/dark toggle to see both themes
+      </div>
+      <CornerCardGrid />
+
+      {/* The escape hatch: corners that carry state stay on. The wrapper below is
+          pointer-events:none, mirroring the orbiters focus frame — the case the default
+          hover reveal can never satisfy, because such a card is never hovered at all. */}
+      <div style={{ marginTop: 34, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 20, maxWidth: 560 }}>
+        <div style={{ pointerEvents: 'none' }}>
+          <FourCornerCard contentClassName="p-5" cornerColors="var(--ps-entity-orbiter)" alwaysShowCorners>
+            <div style={{ fontSize: 13 }}>alwaysShowCorners, inside pointer-events:none</div>
+            <div style={{ fontSize: 11.5, marginTop: 4, color: 'var(--muted-foreground)' }}>corners must be visible without hover</div>
+          </FourCornerCard>
+        </div>
+        <div style={{ pointerEvents: 'none' }}>
+          <FourCornerCard contentClassName="p-5" cornerColors="var(--ps-entity-orbiter)">
+            <div style={{ fontSize: 13 }}>default, inside pointer-events:none</div>
+            <div style={{ fontSize: 11.5, marginTop: 4, color: 'var(--muted-foreground)' }}>corners stay hidden — unreachable by hover</div>
+          </FourCornerCard>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ControlsTab() {
   const [filters, setFilters] = useState(['tracks']);
   return (
     <>
+      <Section title="Light colour — ColorControl cct / hsi, painted slider tracks">
+        <LightColourDemo />
+      </Section>
       <Section title="Input & search field">
         <Ref component="Input" desc="type: text · search · email (aria-invalid) · disabled">
           <div style={{ display: 'grid', gap: '1rem', maxWidth: 420 }}>
@@ -340,7 +515,16 @@ function ControlsTab() {
           </div>
         </Ref>
       </Section>
-      <Section title="Tabs — line (default) & segmented">
+      <Section title="Textarea">
+        <Ref component="Textarea" desc="rows · aria-invalid · disabled">
+          <div style={{ display: 'grid', gap: '1rem', maxWidth: 420 }}>
+            <Textarea rows={4} placeholder="What is this Orbiter about?" />
+            <Textarea rows={3} placeholder="Too short" aria-invalid />
+            <Textarea rows={3} placeholder="disabled" disabled />
+          </div>
+        </Ref>
+      </Section>
+      <Section title="Tabs — line (default), vertical & segmented">
         <div style={{ display: 'grid', gap: '2rem' }}>
           <Tabs defaultValue="tracks">
             <TabsList>
@@ -358,6 +542,28 @@ function ControlsTab() {
               worlds content
             </TabsContent>
           </Tabs>
+          <Tabs defaultValue="preferences" orientation="vertical">
+            <TabsList>
+              <TabsTrigger value="preferences">preferences</TabsTrigger>
+              <TabsTrigger value="privacy">privacy</TabsTrigger>
+              <TabsTrigger value="subscription">subscription</TabsTrigger>
+            </TabsList>
+            <TabsContent value="preferences" style={{ fontSize: '0.875rem' }}>
+              vertical: the hairline runs down the list's left edge; narrower than list + 24rem, the content wraps under the list.
+            </TabsContent>
+            <TabsContent value="privacy" style={{ fontSize: '0.875rem' }}>
+              privacy content
+            </TabsContent>
+            <TabsContent value="subscription" style={{ fontSize: '0.875rem' }}>
+              subscription content
+            </TabsContent>
+          </Tabs>
+          <Tabs defaultValue="grid" variant="segmented" orientation="vertical" style={{ maxWidth: '12rem' }}>
+            <TabsList>
+              <TabsTrigger value="grid">grid</TabsTrigger>
+              <TabsTrigger value="list">list</TabsTrigger>
+            </TabsList>
+          </Tabs>
           <Tabs defaultValue="player" variant="segmented">
             <TabsList>
               <TabsTrigger value="player">player</TabsTrigger>
@@ -366,6 +572,25 @@ function ControlsTab() {
             </TabsList>
           </Tabs>
         </div>
+      </Section>
+      <Section title="ChoiceTiles — two ways in">
+        <div style={{ display: 'grid', gap: '1.5rem' }}>
+          {[340, 640].map((w) => (
+            <FourCornerCard key={w} className="px-2 py-3" style={{ maxWidth: w }}>
+              <ChoiceTiles aria-label="Playground">
+                <ChoiceTile asChild icon={<Radius />} title="Find a public jam" hint="Join people now">
+                  <a href="#find" />
+                </ChoiceTile>
+                <ChoiceTile asChild icon={<Orbit />} title="Create a jam" hint="Invite by link">
+                  <a href="#create" />
+                </ChoiceTile>
+              </ChoiceTiles>
+            </FourCornerCard>
+          ))}
+        </div>
+      </Section>
+      <Section title="Licence — rights box, badge, credits">
+        <LicenceDemo />
       </Section>
       <Section title="ToggleGroup — segmented & segmentedOutline">
         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
@@ -419,23 +644,6 @@ function ControlsTab() {
           </div>
         </div>
       </Section>
-      <Section title="Dialog">
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="outline">open dialog</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>release this track?</DialogTitle>
-              <DialogDescription>it joins the living landscape — listeners can entangle it.</DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="ghost">not yet</Button>
-              <Button>release</Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </Section>
       <Section title="Badge & Separator">
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <Badge>default</Badge>
@@ -453,36 +661,6 @@ function ControlsTab() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', height: 20, fontSize: '0.8rem' }}>
           tracks <Separator orientation="vertical" /> orbiters <Separator orientation="vertical" /> worlds
         </div>
-      </Section>
-      <Section title="Cards — FourCornerCard & TwoCornerCard (the brand cards)">
-        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <FourCornerCard
-            style={{ maxWidth: 320 }}
-            contentClassName="p-5"
-            header={<span style={{ fontFamily: 'var(--font-title)' }}>Entangled World</span>}
-            footer={<Button size="sm">visit</Button>}
-          >
-            <p style={{ fontSize: '0.875rem', color: 'var(--muted-foreground)' }}>
-              linked to a real exoplanet — a worldbuilding container.
-            </p>
-          </FourCornerCard>
-          <FourCornerCard
-            style={{ maxWidth: 320 }}
-            contentClassName="p-5"
-            cornerColors={['var(--ps-entity-track)', 'var(--ps-entity-orbiter)', 'var(--ps-entity-world)']}
-            connectHorizontal
-          >
-            <p style={{ fontSize: '0.875rem' }}>per-corner entity colors + horizontal connectors.</p>
-          </FourCornerCard>
-          <TwoCornerCard className="pl-5" style={{ maxWidth: 320 }}>
-            <p style={{ fontSize: '0.875rem' }}>
-              TwoCornerCard — a side bracket for list rows, quotes, and grouped detail.
-            </p>
-          </TwoCornerCard>
-        </div>
-        <p style={{ font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', marginTop: 12 }}>
-          plain shadcn Card is in the package too, but the brand leans on the corner cards.
-        </p>
       </Section>
     </>
   );
@@ -538,12 +716,12 @@ function EntitySearchTab() {
   const [artists, setArtists] = useState([]);
   return (
     <>
-      <Section title="Single select — square frame, preview card, official mark, meta line">
+      <Section title="Single select — orbiter frame, preview card, official mark, meta line">
         <div style={{ maxWidth: 420 }}>
           <EntitySearchCombobox
             search={mockSearch(MOCK_ORBITERS)}
             icon={OrbiterGlyph}
-            imageShape="square"
+            entity="orbiter"
             value={orbiter}
             onValueChange={setOrbiter}
             labels={{
@@ -556,6 +734,21 @@ function EntitySearchTab() {
           <p style={{ font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', marginTop: 8 }}>
             selected: {orbiter ? orbiter.title : 'none'}
           </p>
+        </div>
+      </Section>
+      <Section title="EntityPreviewRow — the preview card on its own, with a trailing switch">
+        <div style={{ maxWidth: 420 }}>
+          {['track', 'orbiter', 'world', 'collection'].map((kind) => (
+            <EntityPreviewRow
+              key={kind}
+              entity={kind}
+              imageFallback={<OrbiterGlyph className="h-1/2 w-1/2 text-muted-foreground" />}
+              title={`A ${kind}`}
+              subtitle="Voice-over · 0:23"
+              className="items-center"
+              trailing={<Switch defaultChecked />}
+            />
+          ))}
         </div>
       </Section>
       <Section title="Multi select — circle frame, badges, footer action slot">
@@ -592,19 +785,74 @@ function EntitySearchTab() {
 
 function FramesTab() {
   return (
-    <Section title="Entity frames">
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
-        {FRAMES.map(([cls, label]) => (
-          <figure key={cls} style={{ margin: 0, textAlign: 'center' }}>
-            <div
-              className={cls}
-              style={{ width: 96, height: 96, background: 'linear-gradient(135deg, var(--muted-foreground), var(--background))' }}
-            />
-            <figcaption style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', marginTop: 6 }}>{label}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </Section>
+    <>
+      <Section title="Entity frames">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
+          {FRAMES.map(([cls, label]) => (
+            <figure key={cls} style={{ margin: 0, textAlign: 'center' }}>
+              <div
+                className={cls}
+                style={{ width: 96, height: 96, background: 'linear-gradient(135deg, var(--muted-foreground), var(--background))' }}
+              />
+              <figcaption style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', marginTop: 6 }}>{label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
+      <Section title="Cards — FourCornerCard & TwoCornerCard (the brand cards)">
+        <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+          <FourCornerCard
+            style={{ maxWidth: 320 }}
+            contentClassName="p-5"
+            header={<span style={{ fontFamily: 'var(--font-title)' }}>Entangled World</span>}
+            footer={<Button size="sm">visit</Button>}
+          >
+            <p style={{ fontSize: '0.875rem', color: 'var(--muted-foreground)' }}>
+              linked to a real exoplanet — a worldbuilding container.
+            </p>
+          </FourCornerCard>
+          <FourCornerCard
+            style={{ maxWidth: 320 }}
+            contentClassName="p-5"
+            cornerColors={['var(--ps-entity-track)', 'var(--ps-entity-orbiter)', 'var(--ps-entity-world)']}
+            connectHorizontal
+          >
+            <p style={{ fontSize: '0.875rem' }}>per-corner entity colors + horizontal connectors.</p>
+          </FourCornerCard>
+          <TwoCornerCard className="pl-5 py-2" style={{ maxWidth: 360 }}>
+            <div style={{ font: '10.5px var(--font-mono)', letterSpacing: '.08em', color: 'var(--muted-foreground)' }}>
+              session notes
+            </div>
+            <p style={{ fontSize: '0.95rem', fontWeight: 600, margin: '6px 0 0' }}>
+              Recording the mycelium array
+            </p>
+            <p style={{ fontSize: '0.825rem', lineHeight: 1.65, margin: '8px 0 0', color: 'var(--muted-foreground)' }}>
+              four sensors on the same substrate, sampled at a walking pace. the third one drifts
+              about a semitone over an hour — we kept the drift rather than quantising it away, and
+              the whole piece leans on it.
+            </p>
+            <ul style={{ fontSize: '0.8rem', lineHeight: 1.8, margin: '10px 0 0', paddingLeft: 16 }}>
+              <li>take 3 · 12:04 · the one with the long tail</li>
+              <li>take 5 · 8:31 · sensor two unplugged halfway</li>
+              <li>take 6 · 15:47 · kept</li>
+            </ul>
+            <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+              <Badge tone="neutral">draft</Badge>
+              <Badge tone="info">4 sensors</Badge>
+            </div>
+          </TwoCornerCard>
+        </div>
+        <p style={{ font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', marginTop: 12 }}>
+          plain shadcn Card is in the package too, but the brand leans on the corner cards.
+        </p>
+      </Section>
+      <Section
+        title="Cards — entity samples on the corner card"
+        desc="the card is transparent — it sits on whatever background it lands on, and the four corners are its only mark. they stay hidden until you hover: muted, never a hard line, and nothing else moves, because it's a card and not a button. the entity accent still colours the brackets, just diluted to the theme's corner strength."
+      >
+        <CornerCardsDemo />
+      </Section>
+    </>
   );
 }
 
@@ -818,6 +1066,23 @@ function DataOverlaysTab() {
   const [progress] = useState(64);
   return (
     <>
+      <Section title="Dialog">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline">open dialog</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>release this track?</DialogTitle>
+              <DialogDescription>it joins the living landscape — listeners can entangle it.</DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="ghost">not yet</Button>
+              <Button>release</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      </Section>
       <Section title="Accordion">
         <Accordion type="single" collapsible style={{ maxWidth: 420 }}>
           <AccordionItem value="what">
@@ -873,25 +1138,10 @@ function DataOverlaysTab() {
           <Slider defaultValue={[33]} max={100} step={1} />
         </div>
       </Section>
-      <Section title="Arrow instrument controls — Knob, Slider, Param (the brand controls for forms & studio)">
-        <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <figure style={{ margin: 0, textAlign: 'center' }}>
-            <Knob defaultValue={42} min={0} max={100} />
-            <figcaption style={{ font: '0.7rem var(--font-mono)', marginTop: 6 }}>Knob</figcaption>
-          </figure>
-          <figure style={{ margin: 0, flex: '1 1 220px' }}>
-            <ArrowSlider defaultValue={64} min={0} max={100} />
-            <figcaption style={{ font: '0.7rem var(--font-mono)', marginTop: 6 }}>arrow Slider</figcaption>
-          </figure>
-          <figure style={{ margin: 0 }}>
-            <Param defaultValue={128} min={20} max={300} step={1} />
-            <figcaption style={{ font: '0.7rem var(--font-mono)', marginTop: 6 }}>Param</figcaption>
-          </figure>
-        </div>
-        <p style={{ font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', marginTop: 8 }}>
-          import from <code>plantasia.space-design/react/arrow</code> — forms use these, not the radix slider.
-        </p>
-      </Section>
+      <p style={{ font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', marginBottom: '3rem' }}>
+        instrument controls (Knob, arrow Slider, Param, AudioSlider, LevelMeter…) live in the{' '}
+        <a href="?tab=arrow">arrow (instruments)</a> tab — forms use those, not the radix slider.
+      </p>
       <Section title="DropdownMenu & Popover">
         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
           <DropdownMenu>
@@ -902,6 +1152,14 @@ function DataOverlaysTab() {
               <DropdownMenuItem>edit</DropdownMenuItem>
               <DropdownMenuItem>duplicate</DropdownMenuItem>
               <DropdownMenuItem variant="destructive">archive</DropdownMenuItem>
+              {/* inline: the rows open under the trigger, inside the menu, never beside it */}
+              <DropdownMenuSub inline>
+                <DropdownMenuSubTrigger>legal</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem>privacy</DropdownMenuItem>
+                  <DropdownMenuItem>terms and conditions</DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
             </DropdownMenuContent>
           </DropdownMenu>
           <Popover>
@@ -1373,18 +1631,85 @@ function StudioTab() {
           </div>
         </div>
       </section>
+      <section>
+        <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', marginBottom: '0.75rem' }}>
+          BottomDock — resizable, collapsible bottom panel
+        </h2>
+        <p style={{ font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', marginBottom: '0.75rem' }}>
+          Drag the handle, or focus it and use ↑/↓ (Shift = ×4), Home/End. Tap the handle or press Enter to open or close; drag it well below the minimum to close.
+          The trigger in the bar toggles it.
+        </p>
+        <BottomDockDemo />
+      </section>
     </div>
+  );
+}
+
+// One heading per component family, so every example of a control sits together.
+const ARROW_FAMILIES = [
+  ['arrow-knob', 'Knob'],
+  ['arrow-slider', 'Slider & meters'],
+  ['arrow-number', 'Number boxes'],
+  ['arrow-switch', 'Switch'],
+  ['arrow-keys', 'Keys'],
+  ['arrow-range-family', 'Range'],
+  ['arrow-multislider', 'Multislider'],
+  ['arrow-together', 'Working together'],
+];
+
+function Family({ id, title, desc, children }) {
+  return (
+    <div id={id} style={{ borderTop: '1px solid var(--border)', paddingTop: '1.75rem', marginTop: '1rem', scrollMarginTop: 16 }}>
+      <h2 style={{ fontSize: '1.6rem', margin: '0 0 0.35rem' }}>{title}</h2>
+      {desc ? <p style={{ color: 'var(--muted-foreground)', margin: '0 0 1.75rem', maxWidth: 680, fontSize: '0.85rem' }}>{desc}</p> : null}
+      {children}
+    </div>
+  );
+}
+
+function ModuleComponentsTab() {
+  return (
+    <>
+      <Family id="module-components-module-screen" title="Module screen" desc="The small display strip inside an audio module: what the module does to the sound, drawn from the module's own curves. Markers are a second view of a parameter that also has a knob.">
+        <Section id="module-screen" title="Module screen — signal and response plots" desc="Drag the clip line or the cutoff; double-click resets. Knobs and the screen share one value.">
+          <ModuleScreenDemo />
+        </Section>
+      </Family>
+
+      <Family id="module-components-module-panel" title="Module panel" desc="One module in a chain: header, screen, and its parameter groups as mode buttons over knobs.">
+        <Section id="module-panel" title="Module panel — in the drawer" desc="One layout on desktop and phone. The drawer sets one height for every module (240–400 px): header and controls keep their size, the screen takes what is left and hides under 40 px of plot, then the controls stretch to the bottom. Each module is as wide as its controls, at least 240 px. Each parameter gets the control that fits it — knob, stepped knob, number box, small knob, sliders. Power dims the controls; bypassing the sound is the host's job.">
+          <ModulePanelDemo />
+        </Section>
+        <Section id="module-chain-assign" title="Module chain — header drag, meter between modules, assign overlay" desc="The whole header is the drag surface (headerDrag): no handle, its own buttons keep their presses; reordering is the host's job. While dragged, a module lifts and follows the pointer (dragging) and the place it would land is marked (dropMark). A ModuleMeter sits between two modules as a stage of its own: two bars (left, right) and the held peak. While the host assigns controls, ModuleControlBadge covers each control: free (dashed accent), held by the letter being assigned (letter on the accent, press to release), held by another (padlocked letter, takes no press). Integer parameters use the stepped knob.">
+          <ModuleChainAssignDemo />
+        </Section>
+        <Section id="module-corners" title="Module corners — theme corner and cap" desc="The module rounds with the theme's --radius up to --module-radius-max; everything inside takes half. All in px.">
+          <ModuleCornersDemo />
+        </Section>
+        <Section id="module-chain-overview" title="Module chain — overview strip" desc="overview swaps the native sideways scrollbar for a strip under the chain: a block per stage at its share of the width, and a window for the part in view. Drag the window (or anywhere on the strip) to scroll, click a block to bring that stage into view, roll the wheel over the strip to scroll sideways, or focus it and use ← / → / Home / End. Shown only while the stages overflow; onScrollbarHeight reports its height so the host can take it off the modules'.">
+          <ModuleChainOverviewDemo />
+        </Section>
+      </Family>
+
+      <Family id="module-components-envelope" title="Envelope" desc="Attack, decay, sustain, release. Each stage has its own time scale, so dragging one point never moves the others.">
+        <Section id="envelope" title="Envelope — ADSR with per-segment curves" desc="Square points: peak = attack, corner = decay (↔) + sustain (↕), end = release. Round handles bend attack, decay or release on their own. Double-click resets.">
+          <EnvelopeDemo />
+        </Section>
+      </Family>
+    </>
   );
 }
 
 function ArrowTab() {
   const [log, setLog] = useState([]);
   const push = (msg) => setLog((l) => [msg, ...l].slice(0, 8));
+  const [logOpen, setLogOpen] = useState(true);
 
   const [vslider, setVslider] = useState(40);
   const [radio, setRadio] = useState('mix');
   const [seq, setSeq] = useState(1);
   const [toggleOn, setToggleOn] = useState(0);
+  const [outputDb, setOutputDb] = useState(-6);
 
   // Bidirectional linking: one shared value, many controls. This is exactly the
   // controlled-component contract the orbiters ParameterManager will drive.
@@ -1394,78 +1719,79 @@ function ArrowTab() {
   const cell = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, width: 90 };
   const cap = { font: '0.7rem var(--font-mono)', color: 'var(--muted-foreground)', textAlign: 'center' };
   const row = { display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' };
+  const dB = (v) => (v <= -72 ? '-∞' : `${v > 0 ? '+' : ''}${v.toFixed(1)}`);
 
   return (
     <div>
-      <p style={{ color: 'var(--muted-foreground)', marginBottom: '1.5rem', maxWidth: 620 }}>
+      <p style={{ color: 'var(--muted-foreground)', marginBottom: '1rem', maxWidth: 620 }}>
         The brand instrument controls — the WAC look, ported to pure controlled React
         (<code>plantasia.space-design/react/arrow</code>). Library = presentation + interaction
-        (live <code>onValueChange</code> / release <code>onValueCommit</code>); the orbiters seam owns
-        ParameterManager + MIDI.
+        (live <code>onValueChange</code> / release <code>onValueCommit</code>, gates <code>readOnly</code> ·{' '}
+        <code>disabled</code> · <code>locked</code>); the orbiters seam owns ParameterManager + MIDI.
       </p>
+      <nav style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: '1.5rem' }}>
+        {ARROW_FAMILIES.map(([id, label]) => (
+          <Button key={id} asChild variant="outline" size="sm"><a href={`#${id}`}>{label}</a></Button>
+        ))}
+      </nav>
 
-      <Section id="switch-kinds" title="Switch — kind: toggle / kick / radio / sequential">
-        <div style={row}>
-          <div style={cell}>
-            <ArrowSwitch
-              kind="toggle"
-              value={toggleOn}
-              onValueChange={(v) => { setToggleOn(v); push(`toggle → ${v}`); }}
-            />
-            <span style={cap}>toggle (hexagon)</span>
-          </div>
-          <div style={cell}>
-            <ArrowSwitch kind="toggle" shape="square" defaultValue={1} onValueChange={(v) => push(`square toggle → ${v}`)} />
-            <span style={cap}>toggle · square</span>
-          </div>
-          <div style={cell}>
-            <ArrowSwitch kind="kick" direction="up" onTrigger={() => push('kick! (momentary)')} />
-            <span style={cap}>kick ▲ (trigger)</span>
-          </div>
-          <div style={cell}>
-            <ArrowSwitch kind="kick" direction="right" onTrigger={() => push('kick ▶ (momentary)')} />
-            <span style={cap}>kick ▶</span>
-          </div>
-          <div style={cell}>
-            <ArrowSwitch
-              kind="sequential"
-              min={1}
-              max={5}
-              value={seq}
-              onValueChange={(v) => { setSeq(v); push(`sequential → ${v}`); }}
-            />
-            <span style={cap}>sequential 1–5 (wheel/keys)</span>
-          </div>
-        </div>
-      </Section>
-
-      <Section id="switch-radio-group" title="Switch — radio group (exclusivity + wheel-nav across the group)">
-        <SwitchGroup value={radio} onValueChange={(v) => { setRadio(v); push(`radio group → ${v}`); }}>
+      <Family id="arrow-knob" title="Knob" desc="Rotary control. The navigation knob keeps the compass rose (X / Y / Z axes); module knobs drop it. Drag ↕, wheel, arrow keys; Shift = fine, Alt/⌘ = finer, double-click = reset.">
+        <Section id="knob-live" title="Knob — live vs commit" desc="onValueChange fires on every step; onValueCommit once on release. Watch the event log.">
           <div style={row}>
-            {['mix', 'send', 'mute'].map((id) => (
-              <div style={cell} key={id}>
-                <ArrowSwitch kind="radio" radioValue={id} />
-                <span style={cap}>{id}{radio === id ? ' ●' : ''}</span>
-              </div>
-            ))}
+            <div style={cell}>
+              <Knob
+                defaultValue={42}
+                min={0}
+                max={100}
+                onValueChange={(v) => push(`knob live ${v.toFixed(0)}`)}
+                onValueCommit={(v) => push(`knob COMMIT ${v.toFixed(0)}`)}
+              />
+              <span style={cap}>Knob</span>
+            </div>
           </div>
-        </SwitchGroup>
-        <p style={cap}>active: <strong>{radio}</strong> — scroll the wheel over any one to step the group.</p>
-      </Section>
+        </Section>
+        <Section id="knob-module" title="Knob — navigation and module looks" desc="rose={false} gives the module knob. sweep, origin, steps (dots), stepLabels and exponent are opt-in.">
+          <KnobLooksDemo />
+        </Section>
+        <Section id="knob-precision" title="Knob — precision, curves, sensitivity">
+          <div style={row}>
+            <div style={cell}>
+              <Knob defaultValue={0.5} min={0} max={1} step={0.0001} precision={4}
+                onValueChange={(v) => push(`hi-res ${v.toFixed(4)}`)} />
+              <span style={cap}>precision=4 · step=0.0001</span>
+            </div>
+            <div style={cell}>
+              <Knob defaultValue={20} min={20} max={20000} step={1} log precision={0}
+                onValueChange={(v) => push(`freq ${v.toFixed(0)}Hz`)} />
+              <span style={cap}>log 20–20k · precision=0</span>
+            </div>
+            <div style={cell}>
+              <Knob defaultValue={50} min={0} max={100} sensitivity={0.25} />
+              <span style={cap}>low sensitivity 0.25</span>
+            </div>
+            <div style={cell}>
+              <Knob defaultValue={50} min={0} max={100} sensitivity={2} />
+              <span style={cap}>high sensitivity 2.0</span>
+            </div>
+            <div style={cell}>
+              <Knob min={-72} max={6} step={0.1} defaultValue={0} precision={1} tooltip format={dB}
+                onValueChange={(v) => push(`vol knob ${dB(v)} dB`)} />
+              <span style={cap}>dB −∞…+6 · tooltip</span>
+            </div>
+          </div>
+        </Section>
+        <Section id="knob-gated" title="Knob — gated">
+          <div style={row}>
+            <div style={cell}><Knob value={70} min={0} max={100} readOnly /><span style={cap}>readOnly</span></div>
+            <div style={cell}><Knob value={30} min={0} max={100} locked /><span style={cap}>locked 🔒</span></div>
+            <div style={cell}><Knob value={50} min={0} max={100} disabled /><span style={cap}>disabled</span></div>
+          </div>
+        </Section>
+      </Family>
 
-      <Section title="Knob / Slider / Param — live vs commit (onValueChange / onValueCommit)">
-        <div style={row}>
-          <div style={cell}>
-            <Knob
-              defaultValue={42}
-              min={0}
-              max={100}
-              onValueChange={(v) => push(`knob live ${v.toFixed(0)}`)}
-              onValueCommit={(v) => push(`knob COMMIT ${v.toFixed(0)}`)}
-            />
-            <span style={cap}>Knob</span>
-          </div>
-          <div style={{ ...cell, width: 200 }}>
+      <Family id="arrow-slider" title="Slider & meters" desc="The triangle-thumb slider, horizontal or vertical, and its audio-channel versions with live metering on the track.">
+        <Section id="slider-live" title="Slider — live vs commit">
+          <div style={{ ...cell, width: 260 }}>
             <ArrowSlider
               defaultValue={64}
               min={0}
@@ -1475,7 +1801,74 @@ function ArrowTab() {
             />
             <span style={cap}>Slider</span>
           </div>
-          <div style={cell}>
+        </Section>
+        <Section id="slider-curves" title="Slider — ranges and curves">
+          <div style={row}>
+            <div style={{ ...cell, width: 220 }}>
+              <ArrowSlider defaultValue={0.5} min={-1} max={1} step={0.001} precision={3} tooltip
+                onValueChange={(v) => push(`bipolar ${v.toFixed(3)}`)} />
+              <span style={cap}>range −1…1 · precision=3</span>
+            </div>
+            <div style={{ ...cell, width: 220 }}>
+              <ArrowSlider defaultValue={440} min={20} max={20000} step={1} log precision={0} tooltip
+                onValueChange={(v) => push(`log slider ${v.toFixed(0)}Hz`)} />
+              <span style={cap}>log 20–20k (constant feel)</span>
+            </div>
+          </div>
+        </Section>
+        <Section id="slider-fader" title="Slider — volume fader (dBFS) −∞…+6 dB, nominal 0 dB">
+          <div style={row}>
+            <div style={{ ...cell, height: 200 }}>
+              <ArrowSlider
+                direction="vert" min={-72} max={6} step={0.1} defaultValue={0}
+                precision={1} tooltip format={dB}
+                onValueChange={(v) => push(`vol ${dB(v)} dB`)}
+                onValueCommit={(v) => push(`vol COMMIT ${dB(v)} dB`)}
+              />
+              <span style={cap}>vertical · double-click → 0 dB</span>
+            </div>
+            <div style={{ alignSelf: 'center', maxWidth: 280, ...cap, textAlign: 'left' }}>
+              Value <em>is</em> dB (linear across the fader → amplitude changes logarithmically).
+              −72 dB shows <strong>−∞</strong>; 0 dB = unity (nominal). Matches the orbiters master volume.
+            </div>
+          </div>
+        </Section>
+        <Section
+          id="audio-slider"
+          title="AudioSlider & LevelMeter"
+          desc="AudioSlider is the arrow Slider with the channel's live level metered on its track — one scale for what you set and what you get. LevelMeter is the metering on its own. Driven by a fake signal here; in an app, source reads an analyser."
+        >
+          <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
+            <div style={{ ...cell, height: 200, width: 110 }}>
+              <AudioSlider direction="vert" min={-48} max={6} step={0.1} value={outputDb} onValueChange={setOutputDb} source={demoSignal} aria-label="Output gain" />
+              <span style={cap}>vertical · {outputDb.toFixed(1)} dB</span>
+            </div>
+            <div style={{ ...cell, width: 260 }}>
+              <AudioSlider min={-48} max={6} step={0.1} defaultValue={-6} source={demoSignal} aria-label="Bus gain" />
+              <span style={cap}>horizontal</span>
+            </div>
+            <div style={{ ...cell, height: 200 }}>
+              <LevelMeter source={demoSignal} length="180px" />
+              <span style={cap}>LevelMeter</span>
+            </div>
+            <div style={{ ...cell, width: 220 }}>
+              <LevelMeter source={demoSignal} orientation="horizontal" width="6px" />
+              <span style={cap}>LevelMeter horizontal</span>
+            </div>
+          </div>
+        </Section>
+        <Section id="slider-gated" title="Slider — gated">
+          <div style={row}>
+            <div style={{ ...cell, width: 160 }}><ArrowSlider value={40} min={0} max={100} readOnly /><span style={cap}>readOnly</span></div>
+            <div style={{ ...cell, width: 160 }}><ArrowSlider value={80} min={0} max={100} locked /><span style={cap}>locked 🔒</span></div>
+            <div style={{ ...cell, width: 160 }}><ArrowSlider value={60} min={0} max={100} disabled /><span style={cap}>disabled</span></div>
+          </div>
+        </Section>
+      </Family>
+
+      <Family id="arrow-number" title="Number boxes" desc="Param is the number box: drag ↕ (left half = integers, right half = decimals), Shift = fine, click to type. ValueSlider pairs it with a Slider.">
+        <Section id="param-live" title="Param — live vs commit">
+          <div style={{ ...cell, width: 260 }}>
             <Param
               defaultValue={128}
               min={0}
@@ -1485,164 +1878,168 @@ function ArrowTab() {
               onValueChange={(v) => push(`param live ${v}`)}
               onValueCommit={(v) => push(`param COMMIT ${v}`)}
             />
-            <span style={cap}>Param — drag ↕ (left=ints / right=decimals) · Shift=fine · click=type</span>
+            <span style={cap}>drag ↕ · Shift = fine · click = type</span>
           </div>
-        </div>
-      </Section>
-
-      <Section title="ValueSlider — the pre-wired Slider + Param pair (+ shared numeric keypad)">
-        <p style={{ ...cap, textAlign: 'left', maxWidth: 620, marginBottom: 16 }}>
-          One control cluster bound to one value: drag either half (live → commit on release),
-          wheel/arrow-keys commit debounced, and a tap/click on the value box opens the shared
-          on-screen keypad (<code>NumericKeyboardProvider</code> — desktop and mobile alike).
-        </p>
-        <NumericKeyboardProvider>
-          <div style={{ width: 340, maxWidth: '100%' }}>
-            <ValueSlider
-              label="Opacity"
-              value={vslider}
-              min={0}
-              max={100}
-              step={1}
-              onValueChange={(v) => { setVslider(v); push(`value-slider live ${v.toFixed(0)}`); }}
-              onValueCommit={(v) => { setVslider(v); push(`value-slider COMMIT ${v.toFixed(0)}`); }}
-            />
-          </div>
-        </NumericKeyboardProvider>
-      </Section>
-
-      <Section title="Linked controls — bidirectional (one value, many controls)">
-        <p style={{ ...cap, textAlign: 'left', maxWidth: 620, marginBottom: 16 }}>
-          Every arrow control is pure + controlled, so wiring them together is just a shared value
-          (here React state; in orbiters it's the ParameterManager). Move any one — the others follow.
-        </p>
-        <div style={{ ...row, alignItems: 'center' }}>
-          <div style={{ ...cell, width: 110 }}>
-            <Knob value={linkA} min={0} max={100} onValueChange={setLinkA} />
-            <span style={cap}>Knob</span>
-          </div>
-          <div style={{ ...cell, width: 220 }}>
-            <ArrowSlider value={linkA} min={0} max={100} onValueChange={setLinkA} />
-            <span style={cap}>Slider</span>
-          </div>
-          <div style={cell}>
-            <Param value={linkA} min={0} max={100} step={0.01} precision={2} onValueChange={setLinkA} />
-            <span style={cap}>Param</span>
-          </div>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', maxWidth: 200 }}>
-            {[0, 25, 50, 75, 100].map((v) => (
-              <Button key={v} variant={linkA === v ? 'default' : 'outline'} size="sm" onClick={() => setLinkA(v)}>
-                {v}
-              </Button>
-            ))}
-            <div style={cap}>buttons set the same value</div>
-          </div>
-        </div>
-        <p style={{ ...cap, textAlign: 'left', marginTop: 20, marginBottom: 8 }}>
-          Discrete — a sequential switch ⇄ param ⇄ knob (all share an integer 1–5):
-        </p>
-        <div style={{ ...row, alignItems: 'center' }}>
-          <div style={cell}>
-            <ArrowSwitch kind="sequential" min={1} max={5} value={linkB} onValueChange={setLinkB} />
-            <span style={cap}>sequential switch</span>
-          </div>
-          <div style={cell}>
-            <Param value={linkB} min={1} max={5} step={1} precision={0} onValueChange={setLinkB} />
-            <span style={cap}>Param</span>
-          </div>
-          <div style={{ ...cell, width: 110 }}>
-            <Knob value={linkB} min={1} max={5} step={1} onValueChange={setLinkB} />
-            <span style={cap}>Knob</span>
-          </div>
-        </div>
-      </Section>
-
-      <Section title="Precision · ranges · sensitivity (all per-element props)">
-        <div style={row}>
-          <div style={cell}>
-            <Knob defaultValue={0.5} min={0} max={1} step={0.0001} precision={4}
-              onValueChange={(v) => push(`hi-res ${v.toFixed(4)}`)} />
-            <span style={cap}>precision=4 · step=0.0001</span>
-          </div>
-          <div style={cell}>
-            <Knob defaultValue={20} min={20} max={20000} step={1} log precision={0}
-              onValueChange={(v) => push(`freq ${v.toFixed(0)}Hz`)} />
-            <span style={cap}>log 20–20k · precision=0</span>
-          </div>
-          <div style={cell}>
-            <Knob defaultValue={50} min={0} max={100} sensitivity={0.25} />
-            <span style={cap}>low sensitivity 0.25</span>
-          </div>
-          <div style={cell}>
-            <Knob defaultValue={50} min={0} max={100} sensitivity={2} />
-            <span style={cap}>high sensitivity 2.0</span>
-          </div>
-          <div style={{ ...cell, width: 200 }}>
-            <ArrowSlider defaultValue={0.5} min={-1} max={1} step={0.001} precision={3} tooltip
-              onValueChange={(v) => push(`bipolar ${v.toFixed(3)}`)} />
-            <span style={cap}>range −1…1 · precision=3</span>
-          </div>
-          <div style={{ ...cell, width: 200 }}>
-            <ArrowSlider defaultValue={440} min={20} max={20000} step={1} log precision={0} tooltip
-              onValueChange={(v) => push(`log slider ${v.toFixed(0)}Hz`)} />
-            <span style={cap}>log slider 20–20k (const. feel)</span>
-          </div>
-        </div>
-        <p style={cap}>
-          drag with <strong>Shift</strong> = fine · <strong>Alt/⌘</strong> = finer · double-click = reset to nominal.
-          Log controls move at a constant feel; the numbers scale logarithmically.
-        </p>
-      </Section>
-
-      <Section title="Volume fader (dBFS reference) — −∞…+6 dB, nominal 0 dB">
-        {(() => {
-          const dB = (v) => (v <= -72 ? '-∞' : `${v > 0 ? '+' : ''}${v.toFixed(1)}`);
-          return (
-            <div style={row}>
-              <div style={{ ...cell, height: 200 }}>
-                <ArrowSlider
-                  direction="vert" min={-72} max={6} step={0.1} defaultValue={0}
-                  precision={1} tooltip format={dB}
-                  onValueChange={(v) => push(`vol ${dB(v)} dB`)}
-                  onValueCommit={(v) => push(`vol COMMIT ${dB(v)} dB`)}
-                />
-                <span style={cap}>vertical · double-click → 0 dB</span>
-              </div>
-              <div style={cell}>
-                <Knob min={-72} max={6} step={0.1} defaultValue={0} precision={1} tooltip format={dB}
-                  onValueChange={(v) => push(`vol knob ${dB(v)} dB`)} />
-                <span style={cap}>same as a knob</span>
-              </div>
-              <div style={{ alignSelf: 'center', maxWidth: 280, ...cap, textAlign: 'left' }}>
-                Value <em>is</em> dB (linear across the fader → amplitude changes logarithmically).
-                −72 dB shows <strong>−∞</strong>; 0 dB = unity (nominal). Matches the orbiters master volume.
-              </div>
+        </Section>
+        <Section id="value-slider" title="ValueSlider — Slider + Param pair (+ shared numeric keypad)" desc="Drag either half; wheel / arrow keys commit debounced; tapping the box opens the shared on-screen keypad (NumericKeyboardProvider).">
+          <NumericKeyboardProvider>
+            <div style={{ width: 340, maxWidth: '100%' }}>
+              <ValueSlider
+                label="Opacity"
+                value={vslider}
+                min={0}
+                max={100}
+                step={1}
+                onValueChange={(v) => { setVslider(v); push(`value-slider live ${v.toFixed(0)}`); }}
+                onValueCommit={(v) => { setVslider(v); push(`value-slider COMMIT ${v.toFixed(0)}`); }}
+              />
             </div>
-          );
-        })()}
-      </Section>
+          </NumericKeyboardProvider>
+        </Section>
+        <Section id="param-gated" title="Param — gated">
+          <div style={row}>
+            <div style={cell}><Param value={261} min={20} max={300} readOnly /><span style={cap}>monitor</span></div>
+            <div style={cell}><Param value={147} min={20} max={300} locked /><span style={cap}>locked 🔒</span></div>
+            <div style={cell}><Param value={90} min={20} max={300} disabled /><span style={cap}>disabled</span></div>
+          </div>
+        </Section>
+      </Family>
 
-      <Section title="Gated states — readOnly (monitor) · disabled · locked (padlock)">
-        <div style={row}>
-          <div style={cell}><Knob value={70} min={0} max={100} readOnly /><span style={cap}>Knob readOnly</span></div>
-          <div style={cell}><Knob value={30} min={0} max={100} locked /><span style={cap}>Knob locked 🔒</span></div>
-          <div style={cell}><Knob value={50} min={0} max={100} disabled /><span style={cap}>Knob disabled</span></div>
-          <div style={{ ...cell, width: 160 }}><ArrowSlider value={40} min={0} max={100} readOnly /><span style={cap}>Slider readOnly</span></div>
-          <div style={{ ...cell, width: 160 }}><ArrowSlider value={80} min={0} max={100} locked /><span style={cap}>Slider locked 🔒</span></div>
-          <div style={cell}><Param value={261} min={20} max={300} readOnly /><span style={cap}>Param monitor</span></div>
-          <div style={cell}><Param value={147} min={20} max={300} locked /><span style={cap}>Param locked 🔒</span></div>
-          <div style={cell}><ArrowSwitch kind="toggle" value={1} locked /><span style={cap}>Switch locked 🔒</span></div>
-        </div>
-      </Section>
+      <Family id="arrow-switch" title="Switch" desc="Toggle, kick (momentary trigger), radio and sequential kinds, in hexagon / square / triangle / circle shapes.">
+        <Section id="switch-kinds" title="Switch — kinds">
+          <div style={row}>
+            <div style={cell}>
+              <ArrowSwitch kind="toggle" value={toggleOn} onValueChange={(v) => { setToggleOn(v); push(`toggle → ${v}`); }} />
+              <span style={cap}>toggle (hexagon)</span>
+            </div>
+            <div style={cell}>
+              <ArrowSwitch kind="toggle" shape="square" defaultValue={1} onValueChange={(v) => push(`square toggle → ${v}`)} />
+              <span style={cap}>toggle · square</span>
+            </div>
+            <div style={cell}>
+              <ArrowSwitch kind="kick" direction="up" onTrigger={() => push('kick! (momentary)')} />
+              <span style={cap}>kick ▲ (trigger)</span>
+            </div>
+            <div style={cell}>
+              <ArrowSwitch kind="kick" direction="right" onTrigger={() => push('kick ▶ (momentary)')} />
+              <span style={cap}>kick ▶</span>
+            </div>
+            <div style={cell}>
+              <ArrowSwitch kind="sequential" min={1} max={5} value={seq} onValueChange={(v) => { setSeq(v); push(`sequential → ${v}`); }} />
+              <span style={cap}>sequential 1–5 (wheel/keys)</span>
+            </div>
+          </div>
+        </Section>
+        <Section id="switch-radio-group" title="Switch — radio group" desc="Exclusive within the group; the wheel over any one steps the whole group.">
+          <SwitchGroup value={radio} onValueChange={(v) => { setRadio(v); push(`radio group → ${v}`); }}>
+            <div style={row}>
+              {['mix', 'send', 'mute'].map((id) => (
+                <div style={cell} key={id}>
+                  <ArrowSwitch kind="radio" radioValue={id} />
+                  <span style={cap}>{id}{radio === id ? ' ●' : ''}</span>
+                </div>
+              ))}
+            </div>
+          </SwitchGroup>
+        </Section>
+        <Section id="switch-gated" title="Switch — gated">
+          <div style={row}>
+            <div style={cell}><ArrowSwitch kind="toggle" value={1} readOnly /><span style={cap}>readOnly</span></div>
+            <div style={cell}><ArrowSwitch kind="toggle" value={1} locked /><span style={cap}>locked 🔒</span></div>
+            <div style={cell}><ArrowSwitch kind="toggle" value={0} disabled /><span style={cap}>disabled</span></div>
+          </div>
+        </Section>
+      </Family>
 
-      <Section title="event log">
-        <pre style={{
-          font: '0.72rem var(--font-mono)', background: 'var(--muted)', color: 'var(--foreground)',
-          padding: '0.75rem 1rem', borderRadius: 6, minHeight: 120, margin: 0, whiteSpace: 'pre-wrap',
-        }}>
-          {log.length ? log.join('\n') : 'interact with the controls above…'}
-        </pre>
-      </Section>
+      <Family id="arrow-keys" title="Keys" desc="On-screen MIDI keyboard. Every input is opt-in; an off feature mounts nothing (no key listener, no MIDI request). Velocity follows where you press. Computer keys: A W S E D F T G Y H U J K O L P ; ' · Z / X octave · C / V velocity.">
+        <Section id="keys" title="Keys — inputs, sizes and gates">
+          <KeysDemo />
+        </Section>
+      </Family>
+
+      <Family id="arrow-piano-roll" title="Piano roll" desc="A note editor in the Timeline's time language: notes in beats, the clip loop, a velocity / release / chance lane, and an Envelopes tab whose automation lanes stand alone. Draw (B) adds, Select drags a marquee; drag moves, drag the right edge for length, Alt-drag duplicates, double-click deletes; Cmd / Ctrl places freely.">
+        <Section id="piano-roll" title="PianoRoll — notes, loop, envelopes" desc="The bar above is a stand-in host: transport, a live input for Rec, the gate states and a phone width.">
+          <PianoRollDemo />
+        </Section>
+      </Family>
+
+      <Family id="arrow-range-family" title="Range" desc="Axis mapping min · equilibrium · max. Values may sit in any order (inverse, fold).">
+        <Section id="arrow-range" title="ArrowRange — draw, move, expand" desc="Press the empty track and drag to draw; drag the bar to move it all, Alt-drag to expand / shrink; double-click a handle resets it; Shift = 0.25×.">
+          <RangeDemo />
+        </Section>
+      </Family>
+
+      <Family id="arrow-multislider" title="Multislider" desc="A row of values you draw: velocities, pitch offsets, probabilities per step.">
+        <Section id="multislider" title="Multislider — bar, bipolar, vertical" desc="Sweep across the bars. Shift-click draws a line from the last bar; Alt-click resets a bar.">
+          <MultisliderDemo />
+        </Section>
+      </Family>
+
+
+
+      <Family id="arrow-together" title="Working together" desc="Every arrow control is pure + controlled, so wiring them together is just a shared value (here React state; in orbiters the ParameterManager). Move any one — the others follow.">
+        <Section id="linked-continuous" title="Linked controls — continuous">
+          <div style={{ ...row, alignItems: 'center' }}>
+            <div style={{ ...cell, width: 110 }}>
+              <Knob value={linkA} min={0} max={100} onValueChange={setLinkA} />
+              <span style={cap}>Knob</span>
+            </div>
+            <div style={{ ...cell, width: 220 }}>
+              <ArrowSlider value={linkA} min={0} max={100} onValueChange={setLinkA} />
+              <span style={cap}>Slider</span>
+            </div>
+            <div style={cell}>
+              <Param value={linkA} min={0} max={100} step={0.01} precision={2} onValueChange={setLinkA} />
+              <span style={cap}>Param</span>
+            </div>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', maxWidth: 200 }}>
+              {[0, 25, 50, 75, 100].map((v) => (
+                <Button key={v} variant={linkA === v ? 'default' : 'outline'} size="sm" onClick={() => setLinkA(v)}>
+                  {v}
+                </Button>
+              ))}
+              <div style={cap}>buttons set the same value</div>
+            </div>
+          </div>
+        </Section>
+        <Section id="linked-discrete" title="Linked controls — discrete" desc="A sequential switch ⇄ param ⇄ knob, all sharing an integer 1–5.">
+          <div style={{ ...row, alignItems: 'center' }}>
+            <div style={cell}>
+              <ArrowSwitch kind="sequential" min={1} max={5} value={linkB} onValueChange={setLinkB} />
+              <span style={cap}>sequential switch</span>
+            </div>
+            <div style={cell}>
+              <Param value={linkB} min={1} max={5} step={1} precision={0} onValueChange={setLinkB} />
+              <span style={cap}>Param</span>
+            </div>
+            <div style={{ ...cell, width: 110 }}>
+              <Knob value={linkB} min={1} max={5} step={1} onValueChange={setLinkB} />
+              <span style={cap}>Knob</span>
+            </div>
+          </div>
+        </Section>
+      </Family>
+
+      {/* Pinned so the log stays next to whichever control you are trying. */}
+      <aside
+        style={{
+          position: 'fixed', right: 16, bottom: 16, zIndex: 30, width: 260,
+          background: 'var(--background)', border: '1px solid var(--border)', boxShadow: '0 6px 24px rgba(0,0,0,0.25)',
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setLogOpen((o) => !o)}
+          style={{ ...cap, display: 'flex', width: '100%', justifyContent: 'space-between', padding: '6px 10px', background: 'none', border: 0, cursor: 'pointer' }}
+        >
+          <span>event log</span><span>{logOpen ? '−' : '+'}</span>
+        </button>
+        {logOpen && (
+          <pre style={{ font: '0.7rem var(--font-mono)', color: 'var(--foreground)', padding: '0 10px 8px', margin: 0, minHeight: 64, whiteSpace: 'pre-wrap' }}>
+            {log.length ? log.join('\n') : 'interact with a control…'}
+          </pre>
+        )}
+      </aside>
     </div>
   );
 }
@@ -1863,80 +2260,381 @@ function ActionGroupTab() {
   );
 }
 
+function StepsTab() {
+  return (
+    <>
+      <Section title="StepNav — studio step header (full, compact, blocked, disabled)">
+        <StepNavDemo />
+      </Section>
+      <Section title="TutorialRunner — guided tutorial over the real UI (attention breathe, Your turn steps, phone sheet)">
+        <TutorialDemo />
+      </Section>
+    </>
+  );
+}
+
 function TimelineTab() {
   return <StudioTimelineDemo />;
 }
 
-const TABS = [
-  ['timeline', 'studio timeline', TimelineTab],
-  ['tokens', 'tokens & type', TokensTab],
-  ['arrow', 'arrow (instruments)', ArrowTab],
-  ['action-group', 'action group', ActionGroupTab],
-  ['buttons', 'buttons', ButtonsTab],
-  ['icons', 'icons', IconsTab],
-  ['controls', 'inputs & controls', ControlsTab],
-  ['data', 'data & overlays', DataOverlaysTab],
-  ['entity-search', 'entity search', EntitySearchTab],
-  ['states', 'states', StatesTab],
-  ['navigation', 'navigation', NavigationTab],
-  ['frames', 'entity frames', FramesTab],
-  ['surfaces', 'surfaces & motion', SurfacesTab],
-  ['studio', 'studio (EW)', StudioTab],
-];
+function ChatRailTab() {
+  return <ChatRailDemo />;
+}
 
-// Deep-link the active tab via `?tab=<id>` (e.g. ?tab=surfaces) so a tab is shareable / linkable.
+function OrchideaChatTab() {
+  return <OrchideaChatDemo />;
+}
+
+function CreditsTab() {
+  return <CreditsDemo />;
+}
+
+function PlantLoadersTab() {
+  return <PlantLoadersDemo />;
+}
+
+function DataListTab() {
+  return <DataListDemo />;
+}
+
+function ImageCropperTab() {
+  return (
+    <>
+    <Section
+      title="Image cropper"
+      desc="Crop any image to a fixed output format, with zoom, rotation, flips and kaleidoscope mirroring. The source picker (KingdomSelector) appears inside the cropper next to Regenerate and outside it here — one selection drives both."
+    >
+      <ImageCropperDemo />
+    </Section>
+    <Section
+      id="image-uploader"
+      title="Image uploader + name generator"
+      desc="The image field entity forms use: pick, drop or regenerate — every image is cropped first — then the app uploads it. Beside it, the name generator row drawing from the same kingdoms."
+    >
+      <ImageUploaderDemo />
+    </Section>
+    </>
+  );
+}
+
+function RoutingDiagramTab() {
+  return (
+    <>
+      <Family id="routing-diagram-family" title="Routing diagram" desc="How a body's parts are wired: stages play one after another; the parts in a stage play side by side on the same input and are summed. Layout only — the host decides which shapes are legal.">
+        <Section id="routing-diagram" title="One body in the drawer — parts, diagram, shapes" desc="As the Studio drawer lays it out at each of its heights: the parts’ cards (press to select, switch on the next one / off the last), the diagram fitted to the room left (width and height; rings grow with the height, 14–26 px radius, the tag only from 24), and the common shapes the body may take (RoutingPreset). The host decides what is legal; here the World keeps its instrument part first.">
+          <RoutingShapesDemo />
+        </Section>
+        <Section id="routing-system" title="All bodies and Overview — fitted to the drawer" desc="SystemDiagram: the source and main bodies full height at the sides, the aux body centred and 36 px shorter; the dry path runs under it. OrbitOverview: the same system as an orbit, placed by the box’s width and height. Press a body to open it.">
+          <RoutingSystemDemo />
+        </Section>
+        <Section id="routing-states" title="States — sends, entries, Solo, a silent or absent Moon" desc="What the host feeds in: per-part sends (a World ring's box, a Moon ring's entry), channel captions, Solo marks and the direct line, silenced and off rings, the main mixer's levels, a Moon that is absent (its sends kept, silent) and the Overview's send count.">
+          <RoutingStatesDemo />
+        </Section>
+      </Family>
+    </>
+  );
+}
+
+// Tabs in five groups. `sectioned: false` = the tab is one demo with no Sections inside, so search
+// matches it by its name and keywords. Sectioned tabs are found through their Sections' own words.
+const TAB_GROUPS = [
+  {
+    label: 'Foundations',
+    tabs: [
+      { id: 'tokens', label: 'tokens & type', Comp: TokensTab },
+      { id: 'icons', label: 'icons', Comp: IconsTab },
+      { id: 'surfaces', label: 'surfaces & motion', Comp: SurfacesTab },
+      { id: 'loaders', label: 'loaders & orbs', Comp: PlantLoadersTab, sectioned: false, keywords: 'plant loader PlantLoader loading orbs Orchidea orbs spinner' },
+    ],
+  },
+  {
+    label: 'Components',
+    tabs: [
+      { id: 'buttons', label: 'buttons', Comp: ButtonsTab },
+      { id: 'controls', label: 'inputs & controls', Comp: ControlsTab },
+      { id: 'data', label: 'data & overlays', Comp: DataOverlaysTab },
+      { id: 'states', label: 'states', Comp: StatesTab },
+      { id: 'navigation', label: 'navigation', Comp: NavigationTab },
+      { id: 'steps', label: 'steps & tutorials', Comp: StepsTab },
+      { id: 'action-group', label: 'action group', Comp: ActionGroupTab },
+    ],
+  },
+  {
+    label: 'Entities & media',
+    tabs: [
+      { id: 'frames', label: 'frames & cards', Comp: FramesTab },
+      { id: 'entity-search', label: 'entity search', Comp: EntitySearchTab },
+      { id: 'data-list', label: 'data list', Comp: DataListTab, sectioned: false, keywords: 'DataList list rows table' },
+      { id: 'cropper', label: 'image cropper', Comp: ImageCropperTab },
+      { id: 'credits', label: 'credits', Comp: CreditsTab, sectioned: false, keywords: 'CreditUsageCard CreditUsageMenu credits model picker ModelPicker' },
+    ],
+  },
+  {
+    label: 'Studio',
+    tabs: [
+      { id: 'module-components', label: 'module components', Comp: ModuleComponentsTab },
+      { id: 'arrow', label: 'arrow (instruments)', Comp: ArrowTab },
+      { id: 'routing', label: 'routing diagram', Comp: RoutingDiagramTab },
+      { id: 'timeline', label: 'studio timeline', Comp: TimelineTab, sectioned: false, keywords: 'timeline clips tracks playhead transport piano roll' },
+      { id: 'studio', label: 'studio (EW)', Comp: StudioTab, sectioned: false, keywords: 'Entangled Worlds studio inspector' },
+    ],
+  },
+  {
+    label: 'Orchidea',
+    tabs: [
+      { id: 'chat-rail', label: 'chat rail', Comp: ChatRailTab, sectioned: false, keywords: 'ChatRail chat assistant Orchidea' },
+      { id: 'orchidea-chat', label: 'orchidea chat', Comp: OrchideaChatTab, sectioned: false, keywords: 'OrchideaChat chat assistant messages' },
+    ],
+  },
+];
+const TABS = TAB_GROUPS.flatMap((g) => g.tabs.map((t) => ({ ...t, group: g.label })));
+
+// Deep links: `?tab=<id>` opens a tab, `?q=<words>` opens a search.
 function initialTab() {
   const id = new URLSearchParams(window.location.search).get('tab');
-  return TABS.some(([t]) => t === id) ? id : 'tokens';
+  return TABS.some((t) => t.id === id) ? id : 'tokens';
+}
+function initialQuery() {
+  return new URLSearchParams(window.location.search).get('q') ?? '';
+}
+function syncUrl(tab, query) {
+  const params = new URLSearchParams(window.location.search);
+  params.set('tab', tab);
+  if (query) params.set('q', query);
+  else params.delete('q');
+  window.history.replaceState(null, '', `?${params}`);
+}
+
+function SearchResults({ query, onOpen }) {
+  const ref = useRef(null);
+  const [count, setCount] = useState(0);
+  useLayoutEffect(() => {
+    setCount(ref.current ? ref.current.querySelectorAll('.search-group section').length : 0);
+  });
+  return (
+    <div ref={ref} className="search-results">
+      <p style={{ font: '0.75rem var(--font-mono)', color: 'var(--muted-foreground)', margin: '0 0 1.5rem' }}>
+        {count ? `${count === 1 ? '1 section matches' : `${count} sections match`} “${query}”` : `nothing matches “${query}”`}
+      </p>
+      {TABS.map((tab) => {
+        // A tab's name shows all of it; keywords stand in for Sections only in single-demo tabs.
+        const tabMatch = tab.sectioned === false
+          ? matchesQuery(query, tab.label, tab.id, tab.keywords, tab.group)
+          : matchesQuery(query, tab.label, tab.id, tab.group);
+        if (tab.sectioned === false && !tabMatch) return null;
+        const Comp = tab.Comp;
+        return (
+          <div key={tab.id} className="search-group">
+            <div className="search-group-head">
+              <span>{tab.group} · {tab.label}</span>
+              <Button size="sm" variant="ghost" onClick={() => onOpen(tab.id)}>open tab</Button>
+            </div>
+            <SearchContext.Provider value={{ query, tabMatch }}>
+              {tab.sectioned === false ? <section><Comp /></section> : <Comp />}
+            </SearchContext.Provider>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** The left rail: search, then every tab under its group. On a phone it is the library's sheet. */
+function PlaygroundNav({ tab, query, setQuery, searching, openTab, searchRef }) {
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  // "/" jumps to the search box from anywhere that isn't a text field (opening the sheet on a phone).
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey) return;
+      const t = e.target;
+      if (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      if (isMobile) {
+        setOpenMobile(true);
+        setTimeout(() => searchRef.current?.focus(), 150);
+      } else {
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isMobile, setOpenMobile, searchRef]);
+
+  const go = (id) => {
+    openTab(id);
+    if (isMobile) setOpenMobile(false);
+  };
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <div style={{ padding: '0.25rem 0.5rem 0.5rem' }}>
+          <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>plantasia.space-design</div>
+          <div style={{ font: '0.68rem var(--font-mono)', color: 'var(--muted-foreground)' }}>developer UI kit</div>
+        </div>
+        <div className="playground-search">
+          <Search aria-hidden="true" />
+          <SidebarInput
+            ref={searchRef}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setQuery('');
+              if (e.key === 'Enter' && isMobile) setOpenMobile(false);
+            }}
+            placeholder="Search  ( / )"
+            aria-label="Search the playground"
+          />
+        </div>
+      </SidebarHeader>
+      <SidebarContent>
+        {TAB_GROUPS.map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.tabs.map((t) => (
+                  <SidebarMenuItem key={t.id}>
+                    <SidebarMenuButton
+                      isActive={!searching && tab === t.id}
+                      aria-current={!searching && tab === t.id ? 'page' : undefined}
+                      onClick={() => go(t.id)}
+                    >
+                      <span>{t.label}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
+      </SidebarContent>
+    </Sidebar>
+  );
 }
 
 export function App() {
   const [dark, setDark] = useState(true);
   const [tab, setTab] = useState(initialTab);
+  const [query, setQuery] = useState(initialQuery);
+  const searchRef = useRef(null);
+  // A search renders every tab's matching Sections at once, so it waits for two letters and a short
+  // pause in typing.
+  const [settled, setSettled] = useState(() => initialQuery().trim());
+  useEffect(() => {
+    const id = setTimeout(() => setSettled(query.trim()), 250);
+    return () => clearTimeout(id);
+  }, [query]);
+  const searching = settled.length >= 2;
+
+  useEffect(() => syncUrl(tab, settled), [tab, settled]);
 
   const toggleDark = () => {
+    // Light is now an EXPLICIT `light` class, not the absence of `dark` — tokens.css defaults bare
+    // `:root` to dark. Toggling only `dark` would leave this switch stuck on dark forever.
     document.documentElement.classList.toggle('dark', !dark);
+    document.documentElement.classList.toggle('light', dark);
     setDark(!dark);
   };
 
-  const ActiveTab = TABS.find(([id]) => id === tab)[2];
+  const openTab = (id) => {
+    setTab(id);
+    setQuery('');
+    setSettled('');
+    window.scrollTo(0, 0);
+  };
+  const active = TABS.find((t) => t.id === tab);
+  const ActiveTab = active.Comp;
 
   return (
-    <main style={{ maxWidth: 960, margin: '0 auto', padding: '2rem 1.5rem' }}>
-      <header
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'baseline',
-          borderBottom: '1px solid var(--border-2)',
-          paddingBottom: '1rem',
-          marginBottom: '1.5rem',
-        }}
-      >
-        <div>
-          <h1 style={{ fontSize: '1.6rem' }}>plantasia.space-design</h1>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>
-            developer UI kit — live themes from the design-config API
-          </p>
-        </div>
-        <Button variant="outline" onClick={toggleDark}>
-          {dark ? 'light' : 'dark'} mode
-        </Button>
-      </header>
-
-      <ThemePanel dark={dark} />
-
-      <nav style={{ marginBottom: '2.5rem' }}>
-        <ButtonGroup style={{ flexWrap: 'wrap' }}>
-          {TABS.map(([id, label]) => (
-            <Button key={id} variant={tab === id ? 'default' : 'ghost'} onClick={() => setTab(id)}>
-              {label}
-            </Button>
-          ))}
-        </ButtonGroup>
-      </nav>
-
-      <ActiveTab />
-    </main>
+    // The provider leaves layout to the app: sidebar and content side by side, full height.
+    <SidebarProvider style={{ display: 'flex', minHeight: '100svh', width: '100%' }}>
+      <PlaygroundNav
+        tab={tab}
+        query={query}
+        setQuery={setQuery}
+        searching={searching}
+        openTab={openTab}
+        searchRef={searchRef}
+      />
+      <SidebarInset style={{ minWidth: 0 }}>
+        <header className="playground-header">
+          <SidebarTrigger />
+          <div className="playground-crumb">
+            {searching ? (
+              <span>search</span>
+            ) : (
+              <>
+                <span className="playground-crumb-group">{active.group}</span>
+                <span aria-hidden="true">/</span>
+                <span>{active.label}</span>
+              </>
+            )}
+          </div>
+          <Button variant="outline" size="sm" onClick={toggleDark} style={{ marginLeft: 'auto' }}>
+            {dark ? 'light' : 'dark'} mode
+          </Button>
+        </header>
+        <main style={{ maxWidth: 1080, width: '100%', margin: '0 auto', padding: '1.5rem' }}>
+          <ThemePanel dark={dark} />
+          {searching ? <SearchResults query={settled} onOpen={openTab} /> : <ActiveTab />}
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
   );
+}
+
+function LicenceDemo() {
+  const [nc, setNc] = useState(false)
+  return (
+    <div style={{ display: 'grid', gap: '1.5rem', maxWidth: 640 }}>
+      <LicenceRights noncommercial={nc} onNoncommercialChange={setNc} help={<LicenceGuidance sharingHref="#sharing" labels={{ sharingRuleTitle: 'Public audio can use private or shared Worlds, Orbiters, and Collections.', sharingGuideLink: 'Learn more about sharing rules' }} />} />
+      <LicenceRights noncommercial={false} lockedNoncommercial />
+      <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <LicenseBadge code="CC-BY-4.0" />
+        <LicenseBadge licenseDetails={{ type: 'creative-commons', ccNoncommercial: true }} />
+        <LicenseBadge whenNone="hide" />
+        <LicenseBadge />
+      </div>
+      <LicenceCredits
+        title="Credits"
+        credits={[
+          { name: 'Ana', role: 'Entangled World', licenceCode: 'CC-BY-4.0' },
+          { name: 'Bo', role: 'Music', licenceCode: 'CC-BY-NC-4.0', href: '#bo' },
+        ]}
+      />
+    </div>
+  )
+}
+
+// A light's colour: temperature and hue/saturation pickers, plus painted slider tracks.
+function LightColourDemo() {
+  const [cct, setCct] = useState({ kelvin: 5600, gm: 0 })
+  const [hsi, setHsi] = useState({ hue: 200, saturation: 80 })
+  const [mix, setMix] = useState(30)
+  const [level, setLevel] = useState(72)
+  const cabin = cctColor(cct)
+  const windowColour = hsiColor(hsi)
+  return (
+    <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
+      <div style={{ width: 280 }}>
+        <ColorControl mode="cct" label="Cabin" kelvin={cct.kelvin} gm={cct.gm} onValueChange={setCct} onValueCommit={setCct} />
+      </div>
+      <div style={{ width: 280 }}>
+        <ColorControl mode="hsi" label="Window" hue={hsi.hue} saturation={hsi.saturation} onValueChange={setHsi} onValueCommit={setHsi} />
+      </div>
+      <div style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <Field label="Mix, cabin to window">
+          <ArrowSlider min={0} max={100} value={mix} trackColors={[cabin, windowColour]} onValueChange={setMix} />
+        </Field>
+        <Field label="Level, in the light's colour">
+          <ArrowSlider min={0} max={100} value={level} gradient colors={`${cabin};var(--input);var(--primary);var(--primary);var(--input)`} onValueChange={setLevel} />
+        </Field>
+        <Field label="Radix slider, painted">
+          <Slider defaultValue={[40]} trackColors={[cabin, windowColour]} />
+        </Field>
+      </div>
+    </div>
+  )
 }

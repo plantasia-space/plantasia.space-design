@@ -51,7 +51,7 @@ export function SwatchRow({
             style={{ background: color }}
             className={cn(
               "size-6 rounded-sm border transition-transform outline-none",
-              "hover:scale-110 focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+              "hover:scale-110 focus-visible:ring-highlight/50 focus-visible:ring-[3px]",
               active ? "border-2 border-foreground" : "border-border"
             )}
           />

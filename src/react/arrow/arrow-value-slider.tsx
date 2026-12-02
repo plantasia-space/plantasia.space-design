@@ -26,6 +26,8 @@ export type ValueSliderProps = {
   format?: (x: number) => string
   /** Extra classes for the value box (defaults to a compact fixed-width readout). */
   paramClassName?: string
+  /** Paint the slider's whole track with these colours (a temperature or hue strip): see Slider. */
+  trackColors?: readonly string[]
 } & ArrowGateProps &
   ArrowValueCallbacks
 
@@ -48,6 +50,7 @@ export function ValueSlider({
   defaultValue,
   format,
   paramClassName,
+  trackColors,
   onValueChange,
   onValueCommit,
   commitIfUnchanged,
@@ -81,6 +84,7 @@ export function ValueSlider({
           max={max}
           step={step}
           defaultValue={defaultValue}
+          trackColors={trackColors}
           onValueChange={preview}
           onValueCommit={commit}
           commitIfUnchanged={commitIfUnchanged}

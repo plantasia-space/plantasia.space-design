@@ -55,6 +55,19 @@ const STATIC_FILL = {
 };
 const MODES = ['light', 'dark'];
 
+// Entity colours: each preset carries its own ps-entity-* set per mode, derived from its palette by
+// scripts/derive-entity-colours.mjs. Filled only where the preset has not authored the key, so a
+// value set in presets.source.js always wins. tokens.css keeps the global fallback.
+const entityColours = JSON.parse(readFileSync(join(themeDir, 'source', 'entity-colours.source.json'), 'utf8')).presets;
+for (const p of presets) {
+  for (const m of MODES) {
+    const s = p.styles && p.styles[m];
+    const derived = entityColours[p.id] && entityColours[p.id][m];
+    if (!s || !derived) continue;
+    for (const [k, v] of Object.entries(derived)) if (!(k in s)) s[k] = v;
+  }
+}
+
 const allStyleKeys = new Set();
 for (const p of presets) {
   for (const m of MODES) {

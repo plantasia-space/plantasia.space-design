@@ -4,6 +4,9 @@ import * as React from 'react';
 import { Check, ChevronsUpDown, Loader2, Telescope, X } from 'lucide-react';
 
 import { OfficialMark } from './official-mark';
+import { WORLD_COVER_POSITION } from './entity-frames';
+import { EntityPreviewRow, EntityThumb, type EntityImageShape } from './entity-preview-row';
+import type { FrameEntity } from './four-corner-card';
 
 import { cn } from './utils';
 import { Badge } from './badge';
@@ -25,7 +28,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './popover';
 // states, single/multi selection, keyboard nav (via cmdk). Data stays
 // app-side — `search` is injected, so the package never knows about Mycelium
 // (same adapter philosophy as pagination's `linkComponent`). Each app combobox
-// is a thin wrapper: entity icon + image shape + labels + its API call mapped
+// is a thin wrapper: entity icon + entity kind + labels + its API call mapped
 // to `EntitySearchResult`.
 
 export interface EntitySearchResult {
@@ -40,12 +43,18 @@ export interface EntitySearchResult {
   /** Shown inside the image frame when there's no image — e.g. initials. Falls back to the entity icon. */
   imageFallback?: React.ReactNode;
   imageUrl?: string | null;
+  /** CSS `object-position` for the image inside its frame — for art whose subject is not centred,
+   *  like an Entangled World's portrait cover in a circle (`WORLD_COVER_POSITION`). */
+  imagePosition?: string;
   /** Renders the official mark (a leaf, not a star — stars mean bookmarks) next to the title. */
   official?: boolean;
   /** Small chip after the title in result rows (audience, status…) — not shown in the preview card. */
   badge?: React.ReactNode;
   disabled?: boolean;
 }
+
+// Re-exported where it has always been importable from; the frame facts live in entity-frames.
+export { WORLD_COVER_POSITION };
 
 /** `search` may return a flat list, or split results from zero-query suggestions. */
 export interface EntitySearchGroups {
@@ -86,11 +95,13 @@ interface EntitySearchCommonProps {
   search: (query: string) => Promise<EntitySearchResult[] | EntitySearchGroups>;
   /** Entity icon component — title rows, image fallbacks, the suggested-group heading. */
   icon?: EntityIcon;
-  /** circle for people, square for artwork-like entities. */
-  imageShape?: 'circle' | 'square';
+  /** The kind of entity searched: every image sits in that entity's frame from the shared frame table. */
+  entity?: FrameEntity;
+  /** For non-entity images (people, avatars): circle or rounded square. Ignored when `entity` is set. */
+  imageShape?: EntityImageShape;
   /** Hide the leading image frame in result rows — for entities with no imagery (e.g. exoplanets). */
   showImage?: boolean;
-  /** Draw a border around the result/preview images (default true). Set false for borderless thumbnails. */
+  /** Draw a border around non-entity images. Off by default; ignored when `entity` is set (the frame owns its edge). */
   imageBordered?: boolean;
   /** Breathe a "needs your attention" glow on the trigger while nothing is selected (call to action). */
   attention?: boolean;
@@ -131,60 +142,14 @@ interface EntitySearchMultiProps extends EntitySearchCommonProps {
 
 export type EntitySearchComboboxProps = EntitySearchSingleProps | EntitySearchMultiProps;
 
-const IMAGE_SHAPE_CLASS = { circle: 'rounded-full', square: 'rounded-md' } as const;
-
-function EntityImage({
-  entity,
-  icon: Icon,
-  shape,
-  broken,
-  onBroken,
-  bordered = true,
-  className,
-}: {
-  entity: EntitySearchResult;
-  icon?: EntityIcon;
-  shape: 'circle' | 'square';
-  broken: boolean;
-  onBroken: (id: string) => void;
-  bordered?: boolean;
-  className?: string;
-}) {
-  const shapeClass = IMAGE_SHAPE_CLASS[shape];
-  const borderClass = bordered ? 'border border-border' : '';
-  if (entity.imageUrl && !broken) {
-    return (
-      <img
-        src={entity.imageUrl}
-        alt={entity.title}
-        className={cn('object-cover', borderClass, shapeClass, className)}
-        onError={() => onBroken(entity.id)}
-      />
-    );
-  }
-  return (
-    <div
-      className={cn(
-        'flex items-center justify-center bg-muted',
-        borderClass,
-        shapeClass,
-        className,
-      )}
-    >
-      {entity.imageFallback ?? (Icon ? (
-        <Icon className="h-1/2 w-1/2 text-muted-foreground group-aria-selected:text-accent-foreground" />
-      ) : null)}
-    </div>
-  );
-}
-
 function EntitySearchCombobox(props: EntitySearchComboboxProps) {
   const {
     search,
     icon: Icon,
+    entity: frameEntity,
     imageShape = 'circle',
     showImage = true,
-    imageBordered = true,
+    imageBordered = false,
     attention = false,
     alwaysShowSuggested = false,
     labels: labelOverrides,
@@ -312,6 +277,26 @@ function EntitySearchCombobox(props: EntitySearchComboboxProps) {
     setOpen(false);
   };
 
+  const imageFallback = (item: EntitySearchResult) =>
+    item.imageFallback ?? (Icon ? (
+      <Icon className="h-1/2 w-1/2 text-muted-foreground group-aria-selected:text-accent-foreground" />
+    ) : null);
+
+  const renderImage = (item: EntitySearchResult, className: string) => (
+    <EntityThumb
+      src={item.imageUrl}
+      alt={item.title}
+      position={item.imagePosition}
+      entity={frameEntity}
+      shape={imageShape}
+      bordered={imageBordered}
+      fallback={imageFallback(item)}
+      broken={brokenImageIds.has(item.id)}
+      onBroken={() => markImageBroken(item.id)}
+      className={className}
+    />
+  );
+
   const singleValue = props.multiple ? null : props.value;
   // Emptiness per mode — drives the `attention` cue (multi-select has no `singleValue`, so test the
   // array length, otherwise the glow would never stop in multi mode).
@@ -325,17 +310,7 @@ function EntitySearchCombobox(props: EntitySearchComboboxProps) {
       onSelect={() => handleSelect(entity)}
       className="group flex items-center gap-3 px-2 py-2"
     >
-      {showImage && (
-        <EntityImage
-          entity={entity}
-          icon={Icon}
-          shape={imageShape}
-          broken={brokenImageIds.has(entity.id)}
-          onBroken={markImageBroken}
-          bordered={imageBordered}
-          className="h-10 w-10 flex-shrink-0"
-        />
-      )}
+      {showImage && renderImage(entity, 'h-10 w-10 flex-shrink-0')}
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2 text-sm font-medium">
           {Icon ? (
@@ -459,62 +434,39 @@ function EntitySearchCombobox(props: EntitySearchComboboxProps) {
       </Popover>
 
       {showPreview && singleValue && (
-        <div
-          className="mt-3 flex items-start justify-between gap-3 rounded-md border border-dashed border-muted px-3 py-3"
+        <EntityPreviewRow
           data-slot="entity-search-preview"
+          className="mt-3"
+          entity={frameEntity}
+          imageUrl={singleValue.imageUrl}
+          imageAlt={singleValue.title}
+          imagePosition={singleValue.imagePosition}
+          imageShape={imageShape}
+          imageBordered={imageBordered}
+          imageFallback={imageFallback(singleValue)}
+          title={singleValue.title}
+          official={singleValue.official}
+          subtitle={singleValue.subtitle}
+          meta={singleValue.meta}
+          description={singleValue.description}
+          trailing={
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 flex-shrink-0"
+              aria-label={labels.clear}
+              disabled={disabled}
+              onClick={() => {
+                if (!props.multiple) props.onValueChange(null);
+              }}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          }
         >
-          {!props.multiple && props.renderPreview ? (
-            props.renderPreview(singleValue)
-          ) : (
-            <div className="flex min-w-0 items-start gap-3">
-              <EntityImage
-                entity={singleValue}
-                icon={Icon}
-                shape={imageShape}
-                broken={brokenImageIds.has(singleValue.id)}
-                onBroken={markImageBroken}
-                bordered={imageBordered}
-                className="h-12 w-12 flex-shrink-0"
-              />
-              <div className="flex min-w-0 flex-col gap-1">
-                <span className="flex items-center gap-2 text-sm font-medium">
-                  {singleValue.official ? (
-                    <OfficialMark variant="inline" />
-                  ) : null}
-                  <span className="truncate">{singleValue.title}</span>
-                </span>
-                {singleValue.subtitle ? (
-                  <span className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-                    {singleValue.subtitle}
-                  </span>
-                ) : null}
-                {singleValue.meta ? (
-                  <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                    {singleValue.meta}
-                  </span>
-                ) : null}
-                {singleValue.description ? (
-                  <span className="line-clamp-2 break-words text-xs text-muted-foreground">
-                    {singleValue.description}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          )}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 flex-shrink-0"
-            aria-label={labels.clear}
-            disabled={disabled}
-            onClick={() => {
-              if (!props.multiple) props.onValueChange(null);
-            }}
-          >
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
+          {!props.multiple && props.renderPreview ? props.renderPreview(singleValue) : undefined}
+        </EntityPreviewRow>
       )}
 
       {props.multiple && props.value.length > 0 && (
@@ -525,14 +477,7 @@ function EntitySearchCombobox(props: EntitySearchComboboxProps) {
               variant="secondary"
               className="flex items-center gap-1 px-2 py-1.5"
             >
-              <EntityImage
-                entity={entity}
-                icon={Icon}
-                shape={imageShape}
-                broken={brokenImageIds.has(entity.id)}
-                onBroken={markImageBroken}
-                className="h-4 w-4 border-0"
-              />
+              {renderImage(entity, 'h-4 w-4 border-0')}
               <span className="max-w-[120px] truncate text-sm">{entity.title}</span>
               {!disabled && (
                 <button

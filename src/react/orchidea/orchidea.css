@@ -1,0 +1,97 @@
+/* The orchid character: transforms only, so every motion runs on the compositor. */
+.ps-orchidea {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.ps-orchidea path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.ps-orchidea g {
+  transform-box: view-box;
+}
+
+.ps-orchidea__all { transform-origin: 256px 500px; }
+.ps-orchidea__wingL,
+.ps-orchidea__wingR,
+.ps-orchidea__lipL,
+.ps-orchidea__lipR { transform-origin: 256px 262px; }
+.ps-orchidea__top { transform-origin: 256px 215px; }
+.ps-orchidea__lowL,
+.ps-orchidea__lowR { transform-origin: 256px 318px; }
+.ps-orchidea__heart { transform-origin: 256px 272px; }
+.ps-orchidea__stem { transform-origin: 256px 500px; }
+.ps-orchidea__leafL,
+.ps-orchidea__leafR { transform-origin: 256px 420px; }
+
+/* asleep: the same pose, dimmer, a very slow breath */
+.ps-orchidea[data-mood='asleep'] .ps-orchidea__all { opacity: 0.5; animation: ps-orchidea-doze 7s ease-in-out infinite; }
+@keyframes ps-orchidea-doze { 50% { transform: scale(1.012); } }
+
+/* idle: breathes, the leaves sway */
+.ps-orchidea[data-mood='idle'] .ps-orchidea__all { animation: ps-orchidea-breathe 4.2s ease-in-out infinite; }
+.ps-orchidea[data-mood='idle'] .ps-orchidea__leafL { animation: ps-orchidea-sway-l 5s ease-in-out infinite; }
+.ps-orchidea[data-mood='idle'] .ps-orchidea__leafR { animation: ps-orchidea-sway-r 5s ease-in-out infinite; }
+@keyframes ps-orchidea-breathe { 50% { transform: scale(1.03); } }
+@keyframes ps-orchidea-sway-l { 50% { transform: rotate(-6deg); } }
+@keyframes ps-orchidea-sway-r { 50% { transform: rotate(6deg); } }
+
+/* listening: a small opening toward the person, nothing stretches */
+.ps-orchidea[data-mood='listening'] .ps-orchidea__wingL { animation: ps-orchidea-lean-l 2.2s ease-in-out infinite alternate; }
+.ps-orchidea[data-mood='listening'] .ps-orchidea__wingR { animation: ps-orchidea-lean-r 2.2s ease-in-out infinite alternate; }
+.ps-orchidea[data-mood='listening'] .ps-orchidea__top { animation: ps-orchidea-lift 2.2s ease-in-out infinite alternate; }
+.ps-orchidea[data-mood='listening'] .ps-orchidea__lipL { transform: rotate(6deg); }
+.ps-orchidea[data-mood='listening'] .ps-orchidea__lipR { transform: rotate(-6deg); }
+@keyframes ps-orchidea-lean-l { to { transform: rotate(-3deg); } }
+@keyframes ps-orchidea-lean-r { to { transform: rotate(3deg); } }
+@keyframes ps-orchidea-lift { to { transform: translateY(-4px); } }
+
+/* thinking: the heart beats, the lips turn around it, the top petal nods */
+.ps-orchidea[data-mood='thinking'] .ps-orchidea__heart { animation: ps-orchidea-beat 0.9s ease-in-out infinite; }
+.ps-orchidea[data-mood='thinking'] .ps-orchidea__lipL { animation: ps-orchidea-orbit-l 1.2s ease-in-out infinite; }
+.ps-orchidea[data-mood='thinking'] .ps-orchidea__lipR { animation: ps-orchidea-orbit-r 1.2s ease-in-out infinite; }
+.ps-orchidea[data-mood='thinking'] .ps-orchidea__top { animation: ps-orchidea-nod 2.4s ease-in-out infinite; }
+@keyframes ps-orchidea-beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.14); } 40% { transform: scale(1.04); } }
+@keyframes ps-orchidea-orbit-l { 50% { transform: rotate(-16deg); } }
+@keyframes ps-orchidea-orbit-r { 50% { transform: rotate(16deg); } }
+@keyframes ps-orchidea-nod { 50% { transform: rotate(5deg); } }
+
+/* acting: the heart pops, the wings flutter */
+.ps-orchidea[data-mood='acting'] .ps-orchidea__heart { animation: ps-orchidea-pop 0.7s ease-out infinite; }
+.ps-orchidea[data-mood='acting'] .ps-orchidea__wingL,
+.ps-orchidea[data-mood='acting'] .ps-orchidea__lowR { animation: ps-orchidea-flutter-l 0.35s ease-in-out infinite alternate; }
+.ps-orchidea[data-mood='acting'] .ps-orchidea__wingR,
+.ps-orchidea[data-mood='acting'] .ps-orchidea__lowL { animation: ps-orchidea-flutter-r 0.35s ease-in-out infinite alternate; }
+@keyframes ps-orchidea-pop { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes ps-orchidea-flutter-l { to { transform: rotate(-4deg); } }
+@keyframes ps-orchidea-flutter-r { to { transform: rotate(4deg); } }
+
+/* asking: leans to one side, waits, leans to the other */
+.ps-orchidea[data-mood='asking'] .ps-orchidea__all { animation: ps-orchidea-hey 6s ease-in-out infinite; }
+.ps-orchidea[data-mood='asking'] .ps-orchidea__heart { animation: ps-orchidea-slow 1.8s ease-in-out infinite; }
+@keyframes ps-orchidea-hey {
+  0%, 6% { transform: rotate(0); }
+  12%, 44% { transform: rotate(9deg); }
+  56%, 88% { transform: rotate(-9deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes ps-orchidea-slow { 50% { transform: scale(1.06); opacity: 0.8; } }
+
+/* done: one bloom, then it rests */
+.ps-orchidea[data-mood='done'] .ps-orchidea__all { animation: ps-orchidea-bloom 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+/* The heart blooms in the place's colour (set through `place`), and goes back to ink with the rest. */
+.ps-orchidea__heart path { transition: fill 0.6s ease, stroke 0.6s ease; }
+.ps-orchidea[data-mood='done'] .ps-orchidea__heart path { fill: var(--ps-orchidea-place, currentColor); stroke: var(--ps-orchidea-place, currentColor); }
+.ps-orchidea[data-mood='done'] .ps-orchidea__wingL { animation: ps-orchidea-open-l 0.6s ease-out 2 alternate; }
+.ps-orchidea[data-mood='done'] .ps-orchidea__wingR { animation: ps-orchidea-open-r 0.6s ease-out 2 alternate; }
+@keyframes ps-orchidea-bloom { 0% { transform: scale(0.88); } 100% { transform: scale(1); } }
+@keyframes ps-orchidea-open-l { to { transform: rotate(-5deg); } }
+@keyframes ps-orchidea-open-r { to { transform: rotate(5deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-orchidea * { animation: none !important; }
+}

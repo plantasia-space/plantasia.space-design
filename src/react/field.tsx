@@ -28,13 +28,30 @@ export interface FieldProps extends React.ComponentProps<"div"> {
   hint?: React.ReactNode
   /** Forwarded to the label so it links to the control's id. */
   htmlFor?: string
+  /**
+   * Restyle the caption without abandoning the field. Some surfaces set their labels in a smaller,
+   * letter-spaced key — a whole page of them reads as a rail of captions rather than as a form —
+   * and without this the only way to get there was to stop using `Field` and hand-roll the pair.
+   */
+  labelClassName?: string
 }
 
-export function Field({ label, hint, htmlFor, className, children, ...props }: FieldProps) {
+export function Field({
+  label,
+  hint,
+  htmlFor,
+  className,
+  labelClassName,
+  children,
+  ...props
+}: FieldProps) {
   return (
     <div data-slot="field" className={cn("flex flex-col gap-1", className)} {...props}>
       {label != null && (
-        <Label htmlFor={htmlFor} className="text-sm font-medium text-muted-foreground">
+        <Label
+          htmlFor={htmlFor}
+          className={cn("text-sm font-medium text-muted-foreground", labelClassName)}
+        >
           {label}
         </Label>
       )}
@@ -57,7 +74,7 @@ export function PropRow({ label, htmlFor, className, children, ...props }: PropR
   return (
     <div
       data-slot="prop-row"
-      className={cn("flex items-center justify-between gap-3 py-1", className)}
+      className={cn("flex min-w-0 items-center justify-between gap-3 py-1", className)}
       {...props}
     >
       {label != null && (

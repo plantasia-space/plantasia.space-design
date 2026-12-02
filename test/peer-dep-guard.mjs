@@ -9,7 +9,7 @@
 // framework-free AND three-free. This test enforces, against the BUILT output, that:
 //
 //   1. package.json declares the clock pkg as an OPTIONAL peer, and never mentions three.
-//   2. The main `./react` surface (everything in dist EXCEPT dist/timeline/**) never
+//   2. Nothing the main `./react` surface loads (its entries and every chunk they import) ever
 //      references the clock package — so a Button consumer pulls neither it nor three.
 //   3. The timeline kit references ONLY the `…/clock*` subpaths — never the bare package
 //      main (which needs three), and nothing references `three` anywhere in dist.
@@ -69,16 +69,31 @@ if (!existsSync(dist)) {
   if (timelineFiles.length === 0) fail('no dist/timeline output found — did the build run?')
 
   console.log('\nmain ./react surface (non-timeline dist):')
-  const leaked = files.filter((p) => !isTimeline(p) && readFileSync(p, 'utf8').includes(CLOCK_PKG))
-  if (leaked.length === 0) pass(`no non-timeline file references ${CLOCK_PKG}`)
-  else leaked.forEach((p) => fail(`non-timeline file leaks ${CLOCK_PKG}: ${rel(p)}`))
+  // The bundler hoists code shared by several entries into chunks at the dist root, so a chunk's
+  // place says nothing about who loads it. What matters is what the main surface REACHES: walk the
+  // relative imports from every non-timeline entry and check each file it can load.
+  const isChunk = (p) => /^chunk-[\w-]+\.js$/.test(rel(p))
+  const importsOf = (p) =>
+    [...readFileSync(p, 'utf8').matchAll(/(?:from|import)\s*["'](\.{1,2}\/[^"']+\.js)["']/g)].map((m) => join(dirname(p), m[1]))
+  const reached = new Set()
+  const visit = (p) => {
+    if (reached.has(p) || !existsSync(p)) return
+    reached.add(p)
+    if (p.endsWith('.js')) importsOf(p).forEach(visit)
+  }
+  files.filter((p) => !isTimeline(p) && !isChunk(p)).forEach(visit)
+  const leaked = [...reached].filter((p) => readFileSync(p, 'utf8').includes(CLOCK_PKG))
+  if (leaked.length === 0) pass(`nothing the main surface loads references ${CLOCK_PKG}`)
+  else leaked.forEach((p) => fail(`the main surface loads ${rel(p)}, which references ${CLOCK_PKG}`))
+  // A root chunk only the timeline loads belongs to the kit.
+  const kitFiles = timelineFiles.concat(files.filter((p) => isChunk(p) && !reached.has(p)))
 
   console.log('\ntimeline kit imports:')
   // Every clock specifier the timeline references must be a `…/clock` or `…/clock/*` subpath.
   const specRe = new RegExp(`${CLOCK_PKG}(/[\\w./-]*)?`, 'g')
   const badSpecs = new Set()
   let sawClock = false
-  for (const p of timelineFiles) {
+  for (const p of kitFiles) {
     const txt = readFileSync(p, 'utf8')
     for (const m of txt.matchAll(specRe)) {
       const sub = m[1] || '' // '' = bare main, '/clock', '/clock/sync', …

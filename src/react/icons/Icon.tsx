@@ -116,7 +116,11 @@ export function Icon({ name, title, className, ...rest }: IconProps) {
   const [html, setHtml] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    if (!url) return;
+    // A name that resolves nowhere renders the empty placeholder, not the icon it showed before.
+    if (!url) {
+      setHtml(null);
+      return;
+    }
     let active = true;
     loadSvg(url).then(
       (svg) => active && setHtml(svg),
@@ -128,14 +132,17 @@ export function Icon({ name, title, className, ...rest }: IconProps) {
   }, [url]);
 
   const a11y = title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true };
+  // The same object while the markup is the same: React re-applies innerHTML whenever this object
+  // changes, so a fresh one per render would re-insert the SVG (and restyle around it) every render.
+  const inner = React.useMemo(() => (html ? { __html: html } : undefined), [html]);
 
   return (
     <span
       data-icon={name}
-      className={cn('ps-icon inline-flex shrink-0 size-4 [&>svg]:size-full', className)}
+      className={cn('ps-icon inline-flex shrink-0 size-[var(--button-icon-size,1rem)] [&>svg]:size-full', className)}
       {...a11y}
       {...rest}
-      {...(html ? { dangerouslySetInnerHTML: { __html: html } } : {})}
+      dangerouslySetInnerHTML={inner}
     />
   );
 }

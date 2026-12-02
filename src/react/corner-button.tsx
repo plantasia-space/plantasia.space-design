@@ -104,7 +104,7 @@ export const cornerButtonVariants = cva(
     "[--corner-color:color-mix(in_oklch,var(--foreground)_30%,transparent)] [--corner-active:var(--foreground)] " +
     "aria-pressed:text-[color:var(--corner-active)] " +
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 " +
-    "focus-visible:ring-ring/50 focus-visible:ring-[3px] " +
+    "focus-visible:ring-highlight/50 focus-visible:ring-[3px] " +
     "disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {

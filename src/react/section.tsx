@@ -39,7 +39,7 @@ export function Section({
     >
       <CollapsiblePrimitive.CollapsibleTrigger
         data-slot="section-header"
-        className="flex w-full items-center gap-2 py-2 text-left text-sm font-semibold text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+        className="flex w-full items-center gap-2 py-2 text-left text-sm font-semibold text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-highlight/50 focus-visible:ring-[3px]"
       >
         <ChevronRight
           aria-hidden

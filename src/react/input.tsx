@@ -51,7 +51,7 @@ function Input({
         "placeholder:text-gray-500",
         
         // Focus styles
-        "focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+        "focus-visible:border-highlight focus-visible:ring-highlight/50 focus-visible:ring-[3px]",
         
         // Hover styles (border-only to avoid text contrast issues)
         "hover:border-[var(--border)]",
